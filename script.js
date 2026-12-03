@@ -52,23 +52,54 @@ document.addEventListener("DOMContentLoaded", () => {
   const formFeedback = document.getElementById("formFeedback");
 
   if (joinForm && formFeedback) {
-    joinForm.addEventListener("submit", (e) => {
+    joinForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const data = new FormData(joinForm);
-      const nama = (data.get("nama") || "").toString().trim();
-      const daerah = (data.get("daerah") || "").toString().trim();
-      const pilar = (data.get("pilar") || "").toString().trim();
-      const peran = (data.get("peran") || "").toString().trim();
+      const formData = new FormData(joinForm);
+      const nama = (formData.get("nama") || "").toString().trim();
+      const daerah = (formData.get("daerah") || "").toString().trim();
+      const pilar = (formData.get("pilar") || "").toString().trim();
+      const peran = (formData.get("peran") || "").toString().trim();
 
       if (!nama || !daerah) return;
 
-      formFeedback.innerHTML =
-        `<strong>Terima kasih, ${escapeHtml(nama)}!</strong><br>` +
-        `Pendaftaran Anda sebagai <strong>${escapeHtml(peran)}</strong> untuk wilayah <strong>${escapeHtml(daerah)}</strong> ` +
-        `(fokus <em>${escapeHtml(pilar)}</em>) telah dicatat secara lokal. ` +
-        `Saat website di-deploy, formulir ini dapat langsung dihubungkan ke Formspree, Google Sheets, atau WhatsApp koordinator wilayah.`;
-      formFeedback.classList.add("is-visible");
-      joinForm.reset();
+      const submitBtn = joinForm.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Mengirim...";
+      }
+      formFeedback.classList.remove("is-visible", "is-error");
+
+      try {
+        const response = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(formData).toString(),
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        formFeedback.innerHTML =
+          `<strong>Terima kasih, ${escapeHtml(nama)}!</strong><br>` +
+          `Pendaftaran Anda sebagai <strong>${escapeHtml(peran)}</strong> untuk wilayah <strong>${escapeHtml(daerah)}</strong> ` +
+          `(fokus <em>${escapeHtml(pilar)}</em>) telah berhasil dikirim. ` +
+          `Tim simpul wilayah Beusare akan segera menghubungi Anda melalui kontak yang dicantumkan.`;
+        formFeedback.classList.add("is-visible");
+        joinForm.reset();
+      } catch (err) {
+        formFeedback.innerHTML =
+          `<strong>Maaf, pengiriman belum berhasil.</strong><br>` +
+          `Silakan coba lagi beberapa saat, atau hubungi kami langsung di ` +
+          `<a href="mailto:halo@beusare.org" style="text-decoration: underline; font-weight: 600;">halo@beusare.org</a>.`;
+        formFeedback.classList.add("is-visible", "is-error");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
     });
   }
 
