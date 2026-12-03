@@ -2236,6 +2236,248 @@ section[id] {
   }
 }
 
+/* ==========================================================================
+   RUANG BEUSARE — HOMEPAGE EDITORIAL CORNER SECTION
+   ========================================================================== */
+.rb-home-section {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+}
+
+.rb-home-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.rb-home-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.rb-home-featured {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rb-home-featured:hover {
+  transform: translateY(-3px);
+  border-color: rgba(27, 122, 84, 0.45);
+  box-shadow: var(--shadow-md);
+}
+
+.rb-home-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.rb-home-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(27, 122, 84, 0.12);
+  color: var(--emerald);
+}
+
+.rb-home-time {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.rb-home-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.68rem);
+  font-weight: 800;
+  line-height: 1.24;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.rb-home-title a:hover {
+  color: var(--emerald);
+}
+
+.rb-home-excerpt {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  line-height: 1.72;
+  margin-bottom: 24px;
+}
+
+.rb-home-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.rb-home-author {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.rb-home-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rb-home-author-name {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.rb-home-author-origin {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.rb-home-invite {
+  background: radial-gradient(circle at 85% 20%, rgba(27, 122, 84, 0.28) 0%, rgba(21, 47, 75, 0) 50%),
+              linear-gradient(155deg, var(--navy) 0%, var(--navy-deep) 100%);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(217, 162, 67, 0.35);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.rb-home-invite::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--emerald) 100%);
+}
+
+.rb-home-invite-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  background: rgba(217, 162, 67, 0.18);
+  color: #F6D58F;
+  border: 1px solid rgba(217, 162, 67, 0.45);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+
+.rb-home-invite h3 {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 800;
+  line-height: 1.24;
+  margin-bottom: 10px;
+}
+
+.rb-home-invite p {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.66;
+  margin-bottom: 18px;
+}
+
+.rb-home-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.rb-home-tags a {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.92);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.rb-home-tags a:hover {
+  background: rgba(217, 162, 67, 0.22);
+  border-color: var(--gold);
+}
+
+.rb-home-invite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rb-home-invite-actions .btn {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 1024px) {
+  .rb-home-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .rb-home-featured,
+  .rb-home-invite {
+    padding: 24px 20px;
+  }
+  .rb-home-head .btn,
+  .rb-home-invite-actions .btn {
+    width: 100%;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -2262,10 +2504,11 @@ section[id] {
       <nav aria-label="Navigasi utama">
         <ul class="nav-links" id="navLinks">
           <li><a href="#global-class" class="nav-link--bgc">Global Class</a></li>
+          <li><a href="#ruang-beusare">Ruang Beusare</a></li>
           <li><a href="#tentang">Tentang</a></li>
-          <li><a href="#visi-misi">Visi &amp; Dimensi</a></li>
-          <li><a href="#program">Pilar &amp; Program</a></li>
-          <li><a href="#jaringan">Jaringan &amp; Strategi</a></li>
+          <li><a href="#visi-misi">Visi</a></li>
+          <li><a href="#program">Program</a></li>
+          <li><a href="#jaringan">Jaringan</a></li>
           <li><a href="#deklarasi">Deklarasi</a></li>
         </ul>
       </nav>
@@ -2932,6 +3175,69 @@ section[id] {
       </div>
     </section>
 
+    <!-- ==================== RUANG BEUSARE (SUDUT TULISAN ACEH) ==================== -->
+    <section class="section rb-home-section" id="ruang-beusare" aria-labelledby="rbHomeHeading">
+      <div class="container">
+        <div class="rb-home-head">
+          <div>
+            <div class="kicker">Sudut Tulisan Warga Aceh</div>
+            <h2 class="section-title" id="rbHomeHeading">Ruang Beusare</h2>
+            <p class="section-lead">
+              Rumah terbuka bagi teman-teman yang gemar menulis tentang Aceh—mulai dari opini, gagasan pendidikan, budaya &amp; sejarah, hingga cerita kampung halaman dari 23 kabupaten/kota.
+            </p>
+          </div>
+          <a href="tulisan.html" class="btn btn--navy btn--sm">Buka Arsip Ruang Beusare &rarr;</a>
+        </div>
+
+        <div class="rb-home-grid">
+          <article class="rb-home-featured" id="rbHomeLead">
+            <div>
+              <div class="rb-home-meta">
+                <span class="rb-home-pill">Opini &amp; Gagasan</span>
+                <span class="rb-home-time">3 Desember 2026 &middot; 4 menit baca</span>
+              </div>
+              <h3 class="rb-home-title">
+                <a href="tulisan.html?slug=aceh-tidak-kekurangan-gagasan-kita-hanya-butuh-ruang">Aceh Tidak Kekurangan Gagasan, Kita Hanya Butuh Ruang untuk Menuliskannya</a>
+              </h3>
+              <p class="rb-home-excerpt">
+                Di warung kopi, ruang kelas, hingga grup percakapan rantau, percakapan tentang masa depan Aceh selalu hidup. Namun terlalu banyak ide bernas yang menguap begitu saja karena belum menemukan rumah untuk dicatat, dibaca, dan diteruskan.
+              </p>
+            </div>
+            <div class="rb-home-footer">
+              <div class="rb-home-author">
+                <span class="rb-home-avatar" aria-hidden="true">RB</span>
+                <div>
+                  <div class="rb-home-author-name">Redaksi Beusare</div>
+                  <div class="rb-home-author-origin">Banda Aceh &middot; 23 Kab/Kota Aceh</div>
+                </div>
+              </div>
+              <a href="tulisan.html?slug=aceh-tidak-kekurangan-gagasan-kita-hanya-butuh-ruang" class="btn btn--primary btn--sm">Baca Lengkap &rarr;</a>
+            </div>
+          </article>
+
+          <aside class="rb-home-invite">
+            <div>
+              <span class="rb-home-invite-badge">Open Submission · Edisi Perdana</span>
+              <h3>Suka Menulis Tentang Aceh? Sudut Ini Milikmu.</h3>
+              <p>
+                Kami sedang membuka kiriman naskah perdana dari pelajar, mahasiswa, dan warga Aceh di mana pun berada. Kirim opini, catatan daerah, atau refleksimu agar dibaca lebih luas di beusare.org.
+              </p>
+              <div class="rb-home-tags">
+                <a href="tulisan.html">Opini &amp; Gagasan</a>
+                <a href="tulisan.html">Pendidikan</a>
+                <a href="tulisan.html">Budaya &amp; Sejarah</a>
+                <a href="tulisan.html">Cerita Daerah</a>
+              </div>
+            </div>
+            <div class="rb-home-invite-actions">
+              <a href="tulisan.html#kirim-tulisan" class="btn btn--gold">Kirim Tulisan &rarr;</a>
+              <a href="tulisan.html" class="btn btn--outline-light">Jelajahi Ruang</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== DEKLARASI GERAKAN ==================== -->
     <section class="section section--navy declaration" id="deklarasi">
       <div class="container declaration-inner">
@@ -3097,6 +3403,8 @@ section[id] {
         <div class="footer-col">
           <h4>Navigasi</h4>
           <ul class="footer-links">
+            <li><a href="#global-class">Global Class Batch 1</a></li>
+            <li><a href="tulisan.html">Ruang Beusare (Tulisan)</a></li>
             <li><a href="#tentang">Tentang &amp; Nilai Dasar</a></li>
             <li><a href="#visi-misi">Visi, Misi &amp; Dimensi</a></li>
             <li><a href="#program">Lima Pilar &amp; Program</a></li>
@@ -3126,6 +3434,7 @@ section[id] {
     </div>
   </footer>
 
+  <script src="data/tulisan.js"></script>
   <script>
 // GEUTANYOE.ID — Interactive UI Behaviors (Zero dependencies)
 
@@ -3293,6 +3602,41 @@ document.addEventListener("DOMContentLoaded", () => {
       trigger.setAttribute("aria-expanded", String(willOpen));
     });
   });
+
+  // 7. Ruang Beusare Homepage Sync (loads latest featured article from data/tulisan.js)
+  const rbHomeLead = document.getElementById("rbHomeLead");
+  if (rbHomeLead && Array.isArray(window.RUANG_BEUSARE_ARTICLES) && window.RUANG_BEUSARE_ARTICLES.length > 0) {
+    const latest = window.RUANG_BEUSARE_ARTICLES[0];
+    const initials = String(latest.author || "RB")
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0].toUpperCase())
+      .join("");
+    const articleHref = `tulisan.html?slug=${encodeURIComponent(latest.slug)}`;
+    rbHomeLead.innerHTML = `
+      <div>
+        <div class="rb-home-meta">
+          <span class="rb-home-pill">${escapeHtml(latest.categoryLabel)}</span>
+          <span class="rb-home-time">${escapeHtml(latest.date)} &middot; ${escapeHtml(latest.readTime)}</span>
+        </div>
+        <h3 class="rb-home-title">
+          <a href="${articleHref}">${escapeHtml(latest.title)}</a>
+        </h3>
+        <p class="rb-home-excerpt">${escapeHtml(latest.excerpt)}</p>
+      </div>
+      <div class="rb-home-footer">
+        <div class="rb-home-author">
+          <span class="rb-home-avatar" aria-hidden="true">${escapeHtml(initials)}</span>
+          <div>
+            <div class="rb-home-author-name">${escapeHtml(latest.author)}</div>
+            <div class="rb-home-author-origin">${escapeHtml(latest.origin)}</div>
+          </div>
+        </div>
+        <a href="${articleHref}" class="btn btn--primary btn--sm">Baca Lengkap &rarr;</a>
+      </div>
+    `;
+  }
 
   function escapeHtml(str) {
     return str

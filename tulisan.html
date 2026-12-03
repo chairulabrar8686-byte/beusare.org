@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Beusare — Sudut Tulisan &amp; Gagasan Warga Aceh | beusare.org</title>
+  <meta name="description" content="Ruang Beusare adalah sudut tulisan terbuka di beusare.org bagi generasi muda dan warga Aceh untuk berbagi opini, gagasan, catatan pendidikan, budaya, dan cerita daerah.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* ==========================================================================
+   RUANG BEUSARE — Editorial Corner Design System (Matching beusare.org)
+   Palette: Biru Navy (#152F4B) · Hijau Zamrud (#1B7A54) · Emas (#D9A243)
+   ========================================================================== */
+:root {
+  --navy: #152F4B;
+  --navy-deep: #0E2136;
+  --navy-mid: #1F4063;
+  --emerald: #1B7A54;
+  --emerald-dark: #146042;
+  --gold: #D9A243;
+  --gold-soft: #FBF4E6;
+  --white: #FFFFFF;
+  --surface: #F5F7FA;
+  --surface-alt: #EDF2F7;
+  --border: #D9E2EC;
+  --text: #152F4B;
+  --text-muted: #4A6078;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 2px 10px rgba(21, 47, 75, 0.05);
+  --shadow-md: 0 12px 32px rgba(21, 47, 75, 0.09);
+  --font-display: 'Plus Jakarta Sans', 'Bahnschrift', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --max-w: 1180px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Typography & Buttons */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  margin-bottom: 12px;
+}
+
+.kicker::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.kicker--light {
+  color: var(--gold);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  background: var(--emerald);
+  color: var(--white);
+}
+
+.btn--primary:hover {
+  background: var(--emerald-dark);
+}
+
+.btn--navy {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.btn--navy:hover {
+  background: var(--navy-deep);
+}
+
+.btn--gold {
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+
+.btn--gold:hover {
+  background: #E5B356;
+}
+
+.btn--outline {
+  background: var(--white);
+  color: var(--navy);
+  border-color: var(--border);
+}
+
+.btn--outline:hover {
+  border-color: var(--navy);
+  background: var(--surface);
+}
+
+.btn--outline-light {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.btn--outline-light:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--white);
+}
+
+.btn--sm {
+  padding: 9px 16px;
+  font-size: 0.84rem;
+}
+
+/* Header / Navbar */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  gap: 20px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  height: 36px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.is-current {
+  color: var(--navy);
+}
+
+.nav-links a.is-current {
+  font-weight: 800;
+  color: var(--emerald);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--navy);
+}
+
+/* Masthead (Archive Hero) */
+.rb-masthead {
+  background: radial-gradient(circle at 85% 25%, rgba(27, 122, 84, 0.28) 0%, rgba(21, 47, 75, 0) 46%),
+              linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 62%, #143A4E 100%);
+  color: var(--white);
+  padding: 64px 0 56px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 4px solid var(--gold);
+}
+
+.rb-masthead-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.rb-masthead h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+
+.rb-masthead h1 span {
+  color: var(--gold);
+}
+
+.rb-masthead p {
+  font-size: 1.04rem;
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 640px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.rb-masthead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rb-masthead-note {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  backdrop-filter: blur(8px);
+}
+
+.rb-masthead-note-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--navy-deep);
+  background: var(--gold);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.rb-masthead-note h2 {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.rb-masthead-note p {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+/* Archive Workspace */
+.rb-main {
+  padding: 48px 0 72px;
+  background: var(--surface);
+}
+
+.rb-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.rb-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rb-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-family: var(--font-display);
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.rb-filter-btn:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.rb-filter-btn.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.rb-filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  background: var(--surface-alt);
+  color: var(--navy);
+}
+
+.rb-filter-btn.is-active .rb-filter-count {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--gold);
+}
+
+.rb-search-wrap {
+  position: relative;
+  min-width: 260px;
+  flex: 0 1 320px;
+}
+
+.rb-search-wrap svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.rb-search-input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--navy);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.rb-search-input:focus {
+  border-color: var(--emerald);
+}
+
+/* Article Grid */
+.rb-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.rb-card {
+  grid-column: span 7;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.rb-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(27, 122, 84, 0.45);
+}
+
+.rb-card--compact {
+  grid-column: span 6;
+  padding: 26px;
+}
+
+.rb-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.rb-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(27, 122, 84, 0.1);
+  color: var(--emerald);
+}
+
+.rb-meta-time {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.rb-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.rb-card-title a:hover {
+  color: var(--emerald);
+}
+
+.rb-card-excerpt {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.rb-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.rb-author {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.rb-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rb-author-name {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.rb-author-origin {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Open Submission Invitation Card */
+.rb-invite-card {
+  grid-column: span 5;
+  background: linear-gradient(155deg, var(--navy) 0%, var(--navy-deep) 100%);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(217, 162, 67, 0.35);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.rb-invite-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--emerald) 100%);
+}
+
+.rb-invite-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  background: rgba(217, 162, 67, 0.18);
+  color: #F6D58F;
+  border: 1px solid rgba(217, 162, 67, 0.45);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+
+.rb-invite-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.rb-invite-card p {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.66;
+  margin-bottom: 18px;
+}
+
+.rb-topic-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.rb-topic-tags span {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Empty Category State */
+.rb-empty-state {
+  grid-column: span 12;
+  background: var(--white);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: 44px 28px;
+  text-align: center;
+}
+
+.rb-empty-state h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.rb-empty-state p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin: 0 auto 20px;
+}
+
+/* Full Article Reader View */
+.rb-reader-view {
+  display: none;
+  background: var(--white);
+  padding: 40px 0 72px;
+}
+
+.rb-reader-view.is-active {
+  display: block;
+}
+
+.rb-archive-view.is-hidden {
+  display: none;
+}
+
+.rb-reader-shell {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.rb-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--emerald);
+  margin-bottom: 26px;
+}
+
+.rb-back-link:hover {
+  color: var(--emerald-dark);
+}
+
+.rb-reader-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.rb-reader-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+
+.rb-reader-subtitle {
+  font-size: 1.08rem;
+  color: var(--text-muted);
+  line-height: 1.68;
+  margin-bottom: 24px;
+}
+
+.rb-reader-byline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+
+.rb-share-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rb-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rb-share-btn:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.rb-article-body {
+  font-size: 1.06rem;
+  color: #1F354D;
+  line-height: 1.88;
+}
+
+.rb-article-body p {
+  margin-bottom: 22px;
+}
+
+.rb-article-body p:first-child::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  font-weight: 800;
+  float: left;
+  line-height: 0.92;
+  padding-right: 10px;
+  padding-top: 4px;
+  color: var(--emerald);
+}
+
+.rb-reader-cta {
+  margin-top: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.rb-reader-cta h3 {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.rb-reader-cta p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 480px;
+}
+
+/* Submission Guide Section */
+.rb-submit-section {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 68px 0;
+}
+
+.rb-submit-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.rb-submit-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.rb-submit-lead {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.rb-guide-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.rb-guide-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.rb-guide-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rb-guide-item h4 {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.rb-guide-item p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.52;
+}
+
+.rb-submit-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-sm);
+}
+
+.rb-submit-box h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.rb-submit-box p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.62;
+  margin-bottom: 20px;
+}
+
+.rb-submit-channels {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.rb-submit-channels .btn {
+  width: 100%;
+}
+
+.rb-submit-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  line-height: 1.55;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--navy-deep);
+  color: rgba(255, 255, 255, 0.78);
+  padding: 48px 0 28px;
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-logo {
+  height: 32px;
+  width: auto;
+  margin-bottom: 8px;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  list-style: none;
+  font-size: 0.88rem;
+}
+
+.footer-nav a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .rb-masthead-grid,
+  .rb-submit-grid {
+    grid-template-columns: 1fr;
+  }
+  .rb-card,
+  .rb-card--compact,
+  .rb-invite-card {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-logo {
+    height: 30px;
+  }
+  .nav-links,
+  .nav-actions .btn {
+    display: none;
+  }
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .nav-links.is-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    gap: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .rb-masthead {
+    padding: 44px 0 40px;
+  }
+  .rb-masthead-actions .btn {
+    width: 100%;
+  }
+  .rb-search-wrap {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .rb-card,
+  .rb-invite-card,
+  .rb-submit-box {
+    padding: 24px 20px;
+  }
+  .rb-reader-cta {
+    padding: 20px;
+  }
+  .rb-reader-cta .btn {
+    width: 100%;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" aria-label="Beranda beusare.org">
+        <img src="assets/logo-horizontal.svg" alt="beusare.org" class="brand-logo">
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="index.html#global-class">Global Class</a></li>
+          <li><a href="tulisan.html" class="is-current">Ruang Beusare</a></li>
+          <li><a href="index.html#program">Pilar &amp; Program</a></li>
+          <li><a href="index.html#gabung">Gabung Gerakan</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#kirim-tulisan" class="btn btn--primary btn--sm">Kirim Tulisan</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== ARCHIVE VIEW ==================== -->
+    <div class="rb-archive-view" id="archiveView">
+      <section class="rb-masthead">
+        <div class="container rb-masthead-grid">
+          <div>
+            <div class="kicker kicker--light">Sudut Tulisan Warga Aceh</div>
+            <h1>Ruang <span>Beusare</span></h1>
+            <p>
+              Sudut terbuka bagi pelajar, mahasiswa, dan masyarakat dari seluruh 23 kabupaten/kota di Aceh untuk berbagi opini, gagasan, catatan pendidikan, kisah budaya, dan cerita daerah.
+            </p>
+            <div class="rb-masthead-actions">
+              <a href="#kirim-tulisan" class="btn btn--gold">Kirim Naskah Kamu &rarr;</a>
+              <a href="index.html" class="btn btn--outline-light">Kembali ke Beranda</a>
+            </div>
+          </div>
+
+          <aside class="rb-masthead-note">
+            <span class="rb-masthead-note-tag">Open Submission · Edisi Perdana</span>
+            <h2>Punya tulisan atau keresahan tentang Aceh?</h2>
+            <p>
+              Ruang Beusare sedang membuka kiriman naskah perdana dari teman-teman se-Aceh maupun perantauan. Tidak harus sempurna—yang terpenting jujur, orisinal, dan bermanfaat bagi pembaca.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="rb-main" aria-label="Daftar Tulisan Ruang Beusare">
+        <div class="container">
+          <div class="rb-controls">
+            <div class="rb-filters" id="categoryFilters" role="tablist" aria-label="Filter kategori tulisan"></div>
+
+            <div class="rb-search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="searchInput" class="rb-search-input" placeholder="Cari judul, topik, atau penulis..." aria-label="Cari tulisan">
+            </div>
+          </div>
+
+          <div class="rb-grid" id="articlesGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== FULL ARTICLE READER VIEW ==================== -->
+    <article class="rb-reader-view" id="readerView" aria-live="polite">
+      <div class="container">
+        <div class="rb-reader-shell" id="readerContent"></div>
+      </div>
+    </article>
+
+    <!-- ==================== PANDUAN KIRIM TULISAN ==================== -->
+    <section class="rb-submit-section" id="kirim-tulisan" aria-labelledby="submitHeading">
+      <div class="container rb-submit-grid">
+        <div>
+          <div class="kicker">Open Submission · Kontributor Aceh</div>
+          <h2 class="rb-submit-title" id="submitHeading">Kirim Tulisanmu ke Ruang Beusare</h2>
+          <p class="rb-submit-lead">
+            Suka menulis tentang Aceh? Kirimkan esai, opini, ulasan buku, catatan perjalanan daerah, atau refleksi pendidikanmu agar bisa dibaca lebih luas di <strong>beusare.org</strong>.
+          </p>
+
+          <ol class="rb-guide-list">
+            <li class="rb-guide-item">
+              <span class="rb-guide-num">1</span>
+              <div>
+                <h4>Tema Seputar Aceh &amp; Kemajuan Bersama</h4>
+                <p>Opini &amp; gagasan, pendidikan &amp; literasi, budaya &amp; sejarah Aceh, cerita daerah/kampung halaman, lingkungan, atau UMKM lokal.</p>
+              </div>
+            </li>
+            <li class="rb-guide-item">
+              <span class="rb-guide-num">2</span>
+              <div>
+                <h4>Panjang 400 – 1.500 Kata</h4>
+                <p>Ditulis dalam bahasa Indonesia yang mengalir (boleh menyisipkan istilah bahasa Aceh dengan arti singkat), santun, dan konstruktif.</p>
+              </div>
+            </li>
+            <li class="rb-guide-item">
+              <span class="rb-guide-num">3</span>
+              <div>
+                <h4>Karya Orisinal (Bukan Plagiasi)</h4>
+                <p>Merupakan tulisan sendiri dan bukan hasil salin-tempel media lain. Boleh mengirim dalam format Word (.docx), Google Docs, atau teks langsung.</p>
+              </div>
+            </li>
+            <li class="rb-guide-item">
+              <span class="rb-guide-num">4</span>
+              <div>
+                <h4>Lengkapi Biodata Singkat Penulis</h4>
+                <p>Cantumkan nama lengkap/nama pena, asal kabupaten/kota di Aceh (atau lokasi rantau), akun Instagram (opsional), dan bio singkat 1–2 kalimat.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="rb-submit-box">
+          <h3>Saluran Pengiriman Naskah</h3>
+          <p>
+            Kirimkan naskahmu langsung ke Redaksi Beusare melalui Email atau WhatsApp di bawah ini. Tim redaksi akan meninjau dan mengabari sebelum tulisan ditayangkan.
+          </p>
+
+          <div class="rb-submit-channels">
+            <a href="mailto:halo@beusare.org?subject=%5BRuang%20Beusare%5D%20Kiriman%20Tulisan%20-%20Judul%20Tulisan&body=Halo%20Redaksi%20Ruang%20Beusare%2C%0A%0ASaya%20ingin%20mengirimkan%20tulisan%20untuk%20ditayangkan%20di%20Ruang%20Beusare%3A%0A-%20Nama%20Penulis%3A%20%0A-%20Asal%20Kab%2FKota%3A%20%0A-%20Kategori%20(Opini%2FPendidikan%2FBudaya%2FCerita%20Daerah)%3A%20%0A-%20Judul%20Tulisan%3A%20%0A-%20Bio%20Singkat%3A%20%0A%0ANaskah%20terlampir%20%2F%20ditulis%20di%20bawah%20ini%3A%0A" class="btn btn--primary">
+              Kirim Naskah via Email (halo@beusare.org)
+            </a>
+            <a href="https://wa.me/6285297766778?text=Halo%20Redaksi%20Ruang%20Beusare%2C%20saya%20ingin%20mengirimkan%20tulisan%20tentang%20Aceh%20untuk%20beusare.org." target="_blank" rel="noopener noreferrer" class="btn btn--navy">
+              Kirim / Tanya via WhatsApp Redaksi
+            </a>
+            <a href="https://www.instagram.com/beusare_org/" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+              DM Instagram @beusare_org
+            </a>
+          </div>
+
+          <div class="rb-submit-note">
+            <strong>Catatan Redaksi:</strong> Setiap tulisan yang tayang tetap mencantumkan nama penuh penulis, asal daerah, dan hak cipta sepenuhnya milik penulis.
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <img src="assets/logo-horizontal-white.svg" alt="beusare.org" class="footer-logo">
+          <div style="font-size: 0.85rem; color: rgba(255,255,255,0.68);">Dari Kita, Oleh Kita, Untuk Aceh.</div>
+        </div>
+        <ul class="footer-nav">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="index.html#global-class">Global Class</a></li>
+          <li><a href="tulisan.html">Ruang Beusare</a></li>
+          <li><a href="#kirim-tulisan">Kirim Tulisan</a></li>
+          <li><a href="mailto:halo@beusare.org">halo@beusare.org</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 beusare.org — Ruang Beusare · Gerakan Kolektif Masyarakat Aceh.</span>
+        <span>Banda Aceh &amp; 23 Kabupaten/Kota Aceh</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/tulisan.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Mobile nav
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  const categories = window.RUANG_BEUSARE_CATEGORIES || [];
+  const articles = window.RUANG_BEUSARE_ARTICLES || [];
+
+  const archiveView = document.getElementById("archiveView");
+  const readerView = document.getElementById("readerView");
+  const readerContent = document.getElementById("readerContent");
+  const categoryFilters = document.getElementById("categoryFilters");
+  const searchInput = document.getElementById("searchInput");
+  const articlesGrid = document.getElementById("articlesGrid");
+
+  let activeCategory = "all";
+  let searchQuery = "";
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function getInitials(name) {
+    return String(name || "RB")
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0].toUpperCase())
+      .join("");
+  }
+
+  function renderFilters() {
+    if (!categoryFilters) return;
+    categoryFilters.innerHTML = categories
+      .map((cat) => {
+        const count =
+          cat.id === "all"
+            ? articles.length
+            : articles.filter((a) => a.category === cat.id).length;
+        const activeClass = cat.id === activeCategory ? " is-active" : "";
+        return `
+          <button type="button" class="rb-filter-btn${activeClass}" data-cat="${escapeHtml(cat.id)}" role="tab" aria-selected="${cat.id === activeCategory}">
+            <span>${escapeHtml(cat.label)}</span>
+            <span class="rb-filter-count">${count}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    categoryFilters.querySelectorAll("[data-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.cat;
+        renderFilters();
+        renderArchive();
+      });
+    });
+  }
+
+  function renderArchive() {
+    if (!articlesGrid) return;
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = articles.filter((a) => {
+      const catOk = activeCategory === "all" || a.category === activeCategory;
+      if (!catOk) return false;
+      if (!q) return true;
+      return (
+        a.title.toLowerCase().includes(q) ||
+        a.excerpt.toLowerCase().includes(q) ||
+        a.author.toLowerCase().includes(q) ||
+        a.categoryLabel.toLowerCase().includes(q)
+      );
+    });
+
+    if (filtered.length === 0) {
+      const activeCatObj = categories.find((c) => c.id === activeCategory);
+      const catName = activeCatObj ? activeCatObj.label : "kategori ini";
+      articlesGrid.innerHTML = `
+        <div class="rb-empty-state">
+          <h3>Belum ada tulisan di ${q ? `pencarian "${escapeHtml(searchQuery)}"` : escapeHtml(catName)}</h3>
+          <p>
+            Ruang Beusare baru saja dibuka untuk kontributor dari 23 kabupaten/kota Aceh. Jadilah penulis pertama yang mengisi sudut ini dengan gagasan atau ceritamu!
+          </p>
+          <a href="#kirim-tulisan" class="btn btn--primary">Kirim Tulisan untuk Sudut Ini &rarr;</a>
+        </div>
+      `;
+      return;
+    }
+
+    const useCompact = filtered.length > 1;
+    const cardsHtml = filtered
+      .map((a) => {
+        const cardClass = useCompact ? "rb-card rb-card--compact" : "rb-card";
+        return `
+          <article class="${cardClass}">
+            <div>
+              <div class="rb-card-top">
+                <span class="rb-cat-pill">${escapeHtml(a.categoryLabel)}</span>
+                <span class="rb-meta-time">${escapeHtml(a.date)} &middot; ${escapeHtml(a.readTime)}</span>
+              </div>
+              <h2 class="rb-card-title">
+                <a href="tulisan.html?slug=${encodeURIComponent(a.slug)}" data-open-slug="${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a>
+              </h2>
+              <p class="rb-card-excerpt">${escapeHtml(a.excerpt)}</p>
+            </div>
+
+            <div class="rb-card-footer">
+              <div class="rb-author">
+                <span class="rb-avatar" aria-hidden="true">${escapeHtml(getInitials(a.author))}</span>
+                <div>
+                  <div class="rb-author-name">${escapeHtml(a.author)}</div>
+                  <div class="rb-author-origin">${escapeHtml(a.origin)}</div>
+                </div>
+              </div>
+              <a href="tulisan.html?slug=${encodeURIComponent(a.slug)}" data-open-slug="${escapeHtml(a.slug)}" class="btn btn--navy btn--sm">Baca Lengkap &rarr;</a>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    const inviteHtml = `
+      <aside class="rb-invite-card"${useCompact ? ' style="grid-column: span 12;"' : ""}>
+        <div>
+          <span class="rb-invite-badge">Open Submission · Penulis Aceh</span>
+          <h3>Tulisanmu Bisa Tampil di Ruang Beusare!</h3>
+          <p>
+            Punya opini tentang pendidikan, cerita kampung halaman, refleksi pemuda, atau kisah budaya Aceh? Kirimkan naskahmu dan jadilah bagian dari kontributor perdana Ruang Beusare.
+          </p>
+          <div class="rb-topic-tags">
+            <span>Opini &amp; Gagasan</span>
+            <span>Pendidikan</span>
+            <span>Budaya &amp; Sejarah</span>
+            <span>Cerita Daerah</span>
+          </div>
+        </div>
+        <a href="#kirim-tulisan" class="btn btn--gold" style="width: 100%;">Lihat Panduan &amp; Kirim Tulisan &rarr;</a>
+      </aside>
+    `;
+
+    articlesGrid.innerHTML = cardsHtml + inviteHtml;
+
+    articlesGrid.querySelectorAll("[data-open-slug]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openArticle(el.dataset.openSlug, true);
+      });
+    });
+  }
+
+  function openArticle(slug, pushUrl) {
+    const article = articles.find((a) => a.slug === slug);
+    if (!article || !readerView || !archiveView || !readerContent) {
+      showArchive(false);
+      return;
+    }
+
+    if (pushUrl) {
+      const nextUrl = `${window.location.pathname}?slug=${encodeURIComponent(slug)}`;
+      window.history.pushState({ slug }, "", nextUrl);
+    }
+
+    document.title = `${article.title} — Ruang Beusare | beusare.org`;
+
+    const shareUrl = window.location.href;
+    const waText = encodeURIComponent(`Baca tulisan di Ruang Beusare: "${article.title}" — ${shareUrl}`);
+
+    const paragraphsHtml = (article.paragraphs || [])
+      .map((p) => `<p>${escapeHtml(p)}</p>`)
+      .join("");
+
+    readerContent.innerHTML = `
+      <a href="tulisan.html" class="rb-back-link" id="backToArchive">&larr; Kembali ke Semua Tulisan di Ruang Beusare</a>
+
+      <div class="rb-reader-meta">
+        <span class="rb-cat-pill">${escapeHtml(article.categoryLabel)}</span>
+        <span class="rb-meta-time">${escapeHtml(article.date)} &middot; ${escapeHtml(article.readTime)}</span>
+      </div>
+
+      <h1 class="rb-reader-title">${escapeHtml(article.title)}</h1>
+      <p class="rb-reader-subtitle">${escapeHtml(article.subtitle || article.excerpt)}</p>
+
+      <div class="rb-reader-byline">
+        <div class="rb-author">
+          <span class="rb-avatar" aria-hidden="true">${escapeHtml(getInitials(article.author))}</span>
+          <div>
+            <div class="rb-author-name">${escapeHtml(article.author)}</div>
+            <div class="rb-author-origin">${escapeHtml(article.authorRole || "Kontributor Ruang Beusare")} &middot; ${escapeHtml(article.origin)}</div>
+          </div>
+        </div>
+
+        <div class="rb-share-actions">
+          <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener noreferrer" class="rb-share-btn">Bagikan ke WhatsApp</a>
+          <button type="button" class="rb-share-btn" id="copyArticleLink">Salin Tautan</button>
+        </div>
+      </div>
+
+      <div class="rb-article-body">
+        ${paragraphsHtml}
+      </div>
+
+      <div class="rb-reader-cta">
+        <div>
+          <h3>Ingin menanggapi atau mengirim tulisanmu sendiri?</h3>
+          <p>Ruang Beusare terbuka bagi seluruh warga dan pemuda Aceh untuk berbagi gagasan, opini, dan cerita daerah.</p>
+        </div>
+        <a href="#kirim-tulisan" class="btn btn--primary">Kirim Tulisan ke Ruang Beusare &rarr;</a>
+      </div>
+    `;
+
+    archiveView.classList.add("is-hidden");
+    readerView.classList.add("is-active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    const backBtn = document.getElementById("backToArchive");
+    if (backBtn) {
+      backBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        showArchive(true);
+      });
+    }
+
+    const copyBtn = document.getElementById("copyArticleLink");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          copyBtn.textContent = "Tautan Disalin!";
+          setTimeout(() => {
+            copyBtn.textContent = "Salin Tautan";
+          }, 2200);
+        } catch {
+          copyBtn.textContent = "Salin URL dari browser";
+        }
+      });
+    }
+  }
+
+  function showArchive(pushUrl) {
+    if (pushUrl) {
+      window.history.pushState({}, "", window.location.pathname);
+    }
+    document.title = "Ruang Beusare — Sudut Tulisan & Gagasan Warga Aceh | beusare.org";
+    if (readerView) readerView.classList.remove("is-active");
+    if (archiveView) archiveView.classList.remove("is-hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      renderArchive();
+    });
+  }
+
+  window.addEventListener("popstate", () => {
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("slug");
+    if (slug) {
+      openArticle(slug, false);
+    } else {
+      showArchive(false);
+    }
+  });
+
+  renderFilters();
+  renderArchive();
+
+  const initialParams = new URLSearchParams(window.location.search);
+  const initialSlug = initialParams.get("slug");
+  if (initialSlug) {
+    openArticle(initialSlug, false);
+  }
+});
+  </script>
+</body>
+</html>
