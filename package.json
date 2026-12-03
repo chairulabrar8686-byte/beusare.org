@@ -1,0 +1,9 @@
+{
+  "name": "geutanyoe-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website resmi geutanyoe.id — Dari Kita, Oleh Kita, Untuk Aceh.",
+  "devDependencies": {
+    "@netlify/edge-functions": "^2.15.0"
+  }
+}
