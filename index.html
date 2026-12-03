@@ -232,15 +232,16 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
   list-style: none;
 }
 
 .nav-links a {
   font-family: var(--font-display);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-muted);
+  white-space: nowrap;
   transition: color 0.15s ease;
 }
 
@@ -253,6 +254,11 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
+}
+
+.nav-actions .btn {
+  white-space: nowrap;
 }
 
 .nav-toggle {
@@ -1227,6 +1233,22 @@ a {
   display: block;
 }
 
+.form-feedback.is-error {
+  background: #FDF2F2;
+  border-color: #C53030;
+  color: #742A2A;
+}
+
+.sr-only-honeypot {
+  display: none;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
 /* ==========================================================================
    FOOTER
    ========================================================================== */
@@ -1395,9 +1417,840 @@ a {
   }
 }
 
+/* ==========================================================================
+   TOP ANNOUNCEMENT BAR & BEUSARE GLOBAL CLASS — BATCH 1 SPOTLIGHT
+   ========================================================================== */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+.promo-bar {
+  background: linear-gradient(90deg, var(--navy-deep) 0%, var(--navy) 55%, #16443A 100%);
+  color: var(--white);
+  border-bottom: 1px solid rgba(217, 162, 67, 0.35);
+  font-size: 0.86rem;
+  position: relative;
+  z-index: 110;
+}
+
+.promo-bar.is-dismissed {
+  display: none;
+}
+
+.promo-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 44px 10px 24px;
+  flex-wrap: wrap;
+  text-align: center;
+  position: relative;
+}
+
+.promo-bar__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.promo-bar__badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--navy-deep);
+}
+
+.promo-bar__text {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 500;
+}
+
+.promo-bar__text strong {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.promo-bar__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(217, 162, 67, 0.55);
+  color: var(--gold-soft);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.promo-bar__cta:hover {
+  background: var(--gold);
+  color: var(--navy-deep);
+  transform: translateY(-1px);
+}
+
+.promo-bar__close {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.promo-bar__close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+
+.nav-links a.nav-link--bgc {
+  color: var(--emerald);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-links a.nav-link--bgc::after {
+  content: "OPEN";
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: var(--gold-soft);
+  color: #9A6B16;
+  border: 1px solid rgba(217, 162, 67, 0.45);
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.nav-links a.nav-link--bgc:hover {
+  color: var(--emerald-dark);
+}
+
+/* Main Section Container */
+.bgc-section {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--white) 100%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+/* Spotlight Hero Card */
+.bgc-spotlight {
+  background: radial-gradient(circle at 82% 28%, rgba(27, 122, 84, 0.32) 0%, rgba(21, 47, 75, 0) 48%),
+              radial-gradient(circle at 18% 85%, rgba(217, 162, 67, 0.18) 0%, rgba(21, 47, 75, 0) 42%),
+              linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 58%, #143A4E 100%);
+  border-radius: var(--radius-lg);
+  padding: 44px;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(14, 33, 54, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bgc-spotlight::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--emerald) 0%, var(--gold) 50%, var(--emerald) 100%);
+}
+
+.bgc-spotlight-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.85fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.bgc-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.bgc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.bgc-pill--gold {
+  background: rgba(217, 162, 67, 0.18);
+  color: #F6D58F;
+  border: 1px solid rgba(217, 162, 67, 0.45);
+}
+
+.bgc-pill--emerald {
+  background: rgba(27, 122, 84, 0.28);
+  color: #9EE8C8;
+  border: 1px solid rgba(158, 232, 200, 0.32);
+}
+
+.bgc-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+
+.bgc-title span {
+  color: var(--gold);
+}
+
+.bgc-lead {
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.68;
+  max-width: 580px;
+  margin-bottom: 22px;
+}
+
+.bgc-quick-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.bgc-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 10px;
+}
+
+.bgc-meta-chip svg {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+/* Countdown Timer */
+.bgc-countdown-wrap {
+  background: rgba(8, 20, 34, 0.48);
+  border: 1px solid rgba(217, 162, 67, 0.3);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 26px;
+  max-width: 520px;
+}
+
+.bgc-countdown-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F6D58F;
+  margin-bottom: 12px;
+}
+
+.bgc-countdown-deadline {
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.bgc-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.bgc-cd-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.bgc-cd-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+
+.bgc-cd-unit {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.68);
+  margin-top: 4px;
+}
+
+.bgc-countdown-closed {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #F6D58F;
+  padding: 6px 0;
+}
+
+.bgc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn--gold {
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+
+.btn--gold:hover {
+  background: #E5B356;
+}
+
+/* Mascot Stage */
+.bgc-mascot-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 12px 12px;
+}
+
+.bgc-mascot-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 162, 67, 0.24) 0%, rgba(27, 122, 84, 0.16) 45%, rgba(21, 47, 75, 0) 72%);
+  pointer-events: none;
+}
+
+.bgc-mascot-pair {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.bgc-mascot-img {
+  height: 270px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 24px rgba(8, 18, 30, 0.45));
+  transition: transform 0.28s ease;
+}
+
+.bgc-mascot-img--po {
+  margin-right: -12px;
+}
+
+.bgc-mascot-img--cicem {
+  height: 256px;
+}
+
+.bgc-mascot-img:hover {
+  transform: translateY(-6px);
+}
+
+.bgc-mascot-caption {
+  position: relative;
+  z-index: 3;
+  margin-top: 14px;
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  text-align: center;
+  line-height: 1.45;
+}
+
+.bgc-mascot-caption span {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Highlights Grid */
+.bgc-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.bgc-feature-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bgc-feature-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(27, 122, 84, 0.45);
+  box-shadow: var(--shadow-md);
+}
+
+.bgc-feature-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--emerald);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+}
+
+.bgc-feature-card h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.bgc-feature-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.58;
+}
+
+/* Timeline + Requirements Split */
+.bgc-details-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.bgc-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.bgc-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.bgc-panel-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.bgc-panel-tag {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--emerald);
+  background: rgba(27, 122, 84, 0.1);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Timeline List */
+.bgc-timeline {
+  list-style: none;
+  position: relative;
+  display: grid;
+  gap: 16px;
+}
+
+.bgc-timeline::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--border);
+}
+
+.bgc-timeline-item {
+  position: relative;
+  padding-left: 36px;
+}
+
+.bgc-timeline-dot {
+  position: absolute;
+  left: 4px;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--emerald);
+}
+
+.bgc-timeline-item--active .bgc-timeline-dot {
+  background: var(--gold);
+  border-color: var(--navy);
+  box-shadow: 0 0 0 4px rgba(217, 162, 67, 0.22);
+}
+
+.bgc-timeline-date {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--emerald);
+  margin-bottom: 2px;
+}
+
+.bgc-timeline-item--active .bgc-timeline-date {
+  color: #9A6B16;
+}
+
+.bgc-timeline-item h4 {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.bgc-timeline-item p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Registration Checklist */
+.bgc-steps {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.bgc-step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.bgc-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bgc-step-text {
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.bgc-step-text strong {
+  color: var(--navy);
+}
+
+.bgc-step-note {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.bgc-panel-cta {
+  width: 100%;
+}
+
+/* FAQ Accordion */
+.bgc-faq-wrap {
+  margin-top: 28px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.bgc-faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.bgc-faq-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+
+.bgc-faq-item.is-open {
+  border-color: rgba(27, 122, 84, 0.5);
+  background: #FAFDFB;
+}
+
+.bgc-faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.bgc-faq-trigger:hover {
+  color: var(--emerald);
+}
+
+.bgc-faq-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.bgc-faq-item.is-open .bgc-faq-icon {
+  transform: rotate(45deg);
+  background: var(--emerald);
+  color: var(--white);
+}
+
+.bgc-faq-content {
+  display: none;
+  padding: 0 20px 18px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.bgc-faq-item.is-open .bgc-faq-content {
+  display: block;
+}
+
+.bgc-faq-footer {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.bgc-faq-footer a {
+  color: var(--emerald);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+  .nav-links {
+    gap: 14px;
+  }
+  .nav-links a {
+    font-size: 0.82rem;
+  }
+  .bgc-spotlight {
+    padding: 32px 26px;
+  }
+  .bgc-spotlight-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .bgc-highlights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bgc-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .promo-bar__inner {
+    padding: 10px 16px;
+    gap: 8px;
+    font-size: 0.79rem;
+  }
+  .promo-bar__close {
+    top: 8px;
+    right: 10px;
+    transform: none;
+  }
+  .bgc-spotlight {
+    padding: 24px 18px;
+  }
+  .bgc-countdown-wrap {
+    padding: 14px 14px;
+  }
+  .bgc-mascot-pair {
+    max-width: 310px;
+  }
+  .bgc-mascot-img {
+    height: auto;
+    max-height: 195px;
+    max-width: 49%;
+  }
+  .bgc-mascot-img--po {
+    margin-right: -8px;
+  }
+  .bgc-mascot-img--cicem {
+    max-height: 185px;
+  }
+  .bgc-mascot-caption {
+    font-size: 0.74rem;
+    padding: 6px 12px;
+    border-radius: 14px;
+  }
+  .bgc-countdown {
+    gap: 6px;
+  }
+  .bgc-cd-box {
+    padding: 8px 4px;
+  }
+  .bgc-cd-num {
+    font-size: 1.25rem;
+  }
+  .bgc-cd-unit {
+    font-size: 0.66rem;
+  }
+  .bgc-actions .btn {
+    width: 100%;
+  }
+  .bgc-highlights {
+    grid-template-columns: 1fr;
+  }
+  .bgc-panel,
+  .bgc-faq-wrap {
+    padding: 22px 18px;
+  }
+  .bgc-faq-trigger {
+    padding: 14px 16px;
+    font-size: 0.92rem;
+  }
+  .bgc-faq-content {
+    padding: 0 16px 16px;
+  }
+}
+
   </style>
 </head>
 <body>
+
+  <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+  <div class="promo-bar" id="promoBar" role="region" aria-label="Pengumuman Beusare Global Class">
+    <div class="container promo-bar__inner">
+      <span class="promo-bar__badge">Batch 1 Dibuka</span>
+      <span class="promo-bar__text">
+        <strong>Beusare Global Class</strong> — 100% Gratis untuk 30 Pemuda/i Aceh (15–25 Th) · Pendaftaran hingga 17 Des 2026
+      </span>
+      <a href="#global-class" class="promo-bar__cta">Lihat Info &amp; Daftar &rarr;</a>
+      <button type="button" class="promo-bar__close" id="promoBarClose" aria-label="Tutup pengumuman">&times;</button>
+    </div>
+  </div>
 
   <!-- ==================== HEADER / NAVBAR ==================== -->
   <header class="site-header">
@@ -1408,6 +2261,7 @@ a {
 
       <nav aria-label="Navigasi utama">
         <ul class="nav-links" id="navLinks">
+          <li><a href="#global-class" class="nav-link--bgc">Global Class</a></li>
           <li><a href="#tentang">Tentang</a></li>
           <li><a href="#visi-misi">Visi &amp; Dimensi</a></li>
           <li><a href="#program">Pilar &amp; Program</a></li>
@@ -1485,6 +2339,268 @@ a {
               <h3>Gerakan Gagasan</h3>
               <p>Ruang rembuk, riset sederhana, kepemimpinan, dan advokasi solusi untuk masa depan Aceh.</p>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED: BEUSARE GLOBAL CLASS — BATCH 1 ==================== -->
+    <section class="section bgc-section" id="global-class" aria-labelledby="bgcHeading">
+      <div class="container">
+        <div class="bgc-spotlight">
+          <div class="bgc-spotlight-grid">
+            <div class="bgc-copy">
+              <div class="bgc-eyebrow">
+                <span class="bgc-pill bgc-pill--gold">Program Perdana · Beusare Cerdas</span>
+                <span class="bgc-pill bgc-pill--emerald">100% Gratis · Beasiswa Penuh</span>
+              </div>
+              <h2 class="bgc-title" id="bgcHeading">Beusare Global Class <span>— Batch 1</span></h2>
+              <p class="bgc-lead">
+                Program intensif 1 bulan untuk membuka akses bahasa Inggris aktif dan jejaring global bagi putra-putri Aceh dari seluruh 23 kabupaten/kota—dipandu tutor Kampung Inggris Pare &amp; mahasiswa Indonesia di luar negeri.
+              </p>
+
+              <div class="bgc-quick-meta">
+                <span class="bgc-meta-chip">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  Kuota 30 Peserta Aceh
+                </span>
+                <span class="bgc-meta-chip">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Usia 15–25 Tahun
+                </span>
+                <span class="bgc-meta-chip">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  Online via Zoom Premium
+                </span>
+              </div>
+
+              <div class="bgc-countdown-wrap" aria-live="polite">
+                <div class="bgc-countdown-label">
+                  <span>Hitung Mundur Penutupan Pendaftaran</span>
+                  <span class="bgc-countdown-deadline">17 Des 2026 · 23.59 WIB</span>
+                </div>
+                <div class="bgc-countdown" id="bgcCountdown">
+                  <div class="bgc-cd-box">
+                    <span class="bgc-cd-num" id="cdDays">--</span>
+                    <span class="bgc-cd-unit">Hari</span>
+                  </div>
+                  <div class="bgc-cd-box">
+                    <span class="bgc-cd-num" id="cdHours">--</span>
+                    <span class="bgc-cd-unit">Jam</span>
+                  </div>
+                  <div class="bgc-cd-box">
+                    <span class="bgc-cd-num" id="cdMinutes">--</span>
+                    <span class="bgc-cd-unit">Menit</span>
+                  </div>
+                  <div class="bgc-cd-box">
+                    <span class="bgc-cd-num" id="cdSeconds">--</span>
+                    <span class="bgc-cd-unit">Detik</span>
+                  </div>
+                </div>
+                <div class="bgc-countdown-closed" id="bgcCountdownClosed">
+                  Pendaftaran Batch 1 telah ditutup. Nantikan pengumuman seleksi &amp; info Batch selanjutnya di @beusare_org!
+                </div>
+              </div>
+
+              <div class="bgc-actions">
+                <a href="https://forms.gle/jn5SShsekhTY79Jr7" target="_blank" rel="noopener noreferrer" class="btn btn--gold">
+                  Daftar Batch 1 Sekarang (Gratis)
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="https://www.instagram.com/beusare_org/" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light">
+                  Info Resmi @beusare_org
+                </a>
+              </div>
+            </div>
+
+            <div class="bgc-mascot-stage">
+              <div class="bgc-mascot-glow" aria-hidden="true"></div>
+              <div class="bgc-mascot-pair">
+                <img src="assets/mascots/po-meurah.png" alt="Po Meurah — Maskot Beusare" class="bgc-mascot-img bgc-mascot-img--po" width="411" height="520">
+                <img src="assets/mascots/cicem.png" alt="Cicem Pala Kuneng — Maskot Beusare" class="bgc-mascot-img bgc-mascot-img--cicem" width="475" height="520">
+              </div>
+              <div class="bgc-mascot-caption">
+                Ditemani <span>Po Meurah</span> &amp; <span>Cicem Pala Kuneng</span> — Dari Aceh untuk Dunia
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program Highlights -->
+        <div class="bgc-highlights">
+          <article class="bgc-feature-card">
+            <div class="bgc-feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>8&times; Kelas Praktik Speaking</h3>
+            <p>Intensif 1 bulan bersama 2 tutor Kampung Inggris Pare (4 sesi/tutor), fokus praktik berbicara percaya diri tanpa takut salah.</p>
+          </article>
+
+          <article class="bgc-feature-card">
+            <div class="bgc-feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>4&times; Sesi Global Sharing</h3>
+            <p>Bincang langsung bersama mahasiswa Indonesia di luar negeri tentang beasiswa, budaya belajar global, dan jejaring internasional.</p>
+          </article>
+
+          <article class="bgc-feature-card">
+            <div class="bgc-feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3>Pre-Test FGD &amp; Showcase 1 Menit</h3>
+            <p>Progres peserta dipantau dari awal hingga akhir program melalui FGD terukur dan tantangan presentasi bahasa Inggris 1 menit.</p>
+          </article>
+
+          <article class="bgc-feature-card">
+            <div class="bgc-feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3>E-Sertifikat Resmi &amp; Modul</h3>
+            <p>Peserta yang menuntaskan program mendapatkan e-sertifikat resmi beusare.org beserta rangkuman materi pembelajaran.</p>
+          </article>
+        </div>
+
+        <!-- Timeline & Requirements -->
+        <div class="bgc-details-grid">
+          <div class="bgc-panel">
+            <div class="bgc-panel-header">
+              <h3 class="bgc-panel-title">Linimasa Seleksi Batch 1</h3>
+              <span class="bgc-panel-tag">Desember 2026</span>
+            </div>
+            <ol class="bgc-timeline">
+              <li class="bgc-timeline-item bgc-timeline-item--active">
+                <span class="bgc-timeline-dot" aria-hidden="true"></span>
+                <span class="bgc-timeline-date">3 – 17 Desember 2026</span>
+                <h4>Pendaftaran Online</h4>
+                <p>Lengkapi persyaratan media sosial dan isi Google Form pendaftaran sebelum 23.59 WIB.</p>
+              </li>
+              <li class="bgc-timeline-item">
+                <span class="bgc-timeline-dot" aria-hidden="true"></span>
+                <span class="bgc-timeline-date">18 Desember 2026 · 16.00 WIB</span>
+                <h4>Pengumuman Seleksi Administrasi</h4>
+                <p>Daftar peserta yang lolos tahap berkas sekaligus pembagian jadwal sesi FGD.</p>
+              </li>
+              <li class="bgc-timeline-item">
+                <span class="bgc-timeline-dot" aria-hidden="true"></span>
+                <span class="bgc-timeline-date">20 Desember 2026</span>
+                <h4>Interview &amp; Pre-Test Speaking (FGD)</h4>
+                <p>Sesi daring kelompok kecil (&plusmn;5–7 menit/peserta) mengukur <em>Fluency</em>, <em>Pronunciation</em>, dan <em>Grammar</em>.</p>
+              </li>
+              <li class="bgc-timeline-item">
+                <span class="bgc-timeline-dot" aria-hidden="true"></span>
+                <span class="bgc-timeline-date">23 Desember 2026 · 20.00 WIB</span>
+                <h4>Pengumuman 30 Peserta Terpilih</h4>
+                <p>Daftar resmi peserta Beusare Global Class Batch 1 diumumkan melalui kanal resmi Beusare.</p>
+              </li>
+              <li class="bgc-timeline-item">
+                <span class="bgc-timeline-dot" aria-hidden="true"></span>
+                <span class="bgc-timeline-date">25 Desember 2026</span>
+                <h4>Technical Meeting (TM)</h4>
+                <p>Pembekalan teknis Zoom, aturan belajar, dan kesepakatan jadwal kelas intensif 1 bulan.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="bgc-panel">
+            <div class="bgc-panel-header">
+              <h3 class="bgc-panel-title">Cara &amp; Syarat Mendaftar</h3>
+              <span class="bgc-panel-tag">4 Langkah</span>
+            </div>
+            <ol class="bgc-steps">
+              <li class="bgc-step">
+                <span class="bgc-step-num">1</span>
+                <div class="bgc-step-text">
+                  <strong>Follow akun Instagram resmi</strong> <a href="https://www.instagram.com/beusare_org/" target="_blank" rel="noopener noreferrer" style="color: var(--emerald); font-weight: 700;">@beusare_org</a> dan simpan tangkapan layar buktinya.
+                </div>
+              </li>
+              <li class="bgc-step">
+                <span class="bgc-step-num">2</span>
+                <div class="bgc-step-text">
+                  <strong>Komentar &amp; tag 5 teman</strong> di postingan resmi pembukaan Beusare Global Class Batch 1.
+                </div>
+              </li>
+              <li class="bgc-step">
+                <span class="bgc-step-num">3</span>
+                <div class="bgc-step-text">
+                  <strong>Share info pendaftaran ke 3 grup WhatsApp</strong> agar kesempatan belajar gratis ini menjangkau lebih luas.
+                </div>
+              </li>
+              <li class="bgc-step">
+                <span class="bgc-step-num">4</span>
+                <div class="bgc-step-text">
+                  <strong>Isi Google Form &amp; unggah seluruh bukti</strong> melalui tautan resmi di bawah ini.
+                  <span class="bgc-step-note">Pastikan login akun Google/Gmail agar kolom upload bukti dapat digunakan.</span>
+                </div>
+              </li>
+            </ol>
+            <a href="https://forms.gle/jn5SShsekhTY79Jr7" target="_blank" rel="noopener noreferrer" class="btn btn--primary bgc-panel-cta">
+              Buka Formulir Pendaftaran &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive FAQ Accordion -->
+        <div class="bgc-faq-wrap">
+          <div class="bgc-panel-header">
+            <h3 class="bgc-panel-title">Pertanyaan yang Sering Diajukan (FAQ)</h3>
+            <span class="bgc-panel-tag">Info Peserta</span>
+          </div>
+          <div class="bgc-faq-list" id="bgcFaqList">
+            <div class="bgc-faq-item is-open">
+              <button type="button" class="bgc-faq-trigger" aria-expanded="true">
+                <span>Siapa saja yang boleh mendaftar Beusare Global Class Batch 1?</span>
+                <span class="bgc-faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="bgc-faq-content">
+                Program ini terbuka bagi putra-putri Aceh dari seluruh 23 kabupaten/kota berusia <strong>15–25 tahun</strong>—baik pelajar SMA/SMK/MA, mahasiswa, lulusan baru, maupun umum—yang memiliki komitmen mengikuti kelas intensif selama 1 bulan penuh.
+              </div>
+            </div>
+
+            <div class="bgc-faq-item">
+              <button type="button" class="bgc-faq-trigger" aria-expanded="false">
+                <span>Apakah program ini benar-benar 100% gratis?</span>
+                <span class="bgc-faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="bgc-faq-content">
+                Ya, <strong>100% gratis tanpa biaya pendaftaran maupun biaya kelas</strong> (beasiswa penuh dari gerakan beusare.org). Kuota dibatasi hanya untuk <strong>30 peserta terpilih</strong> agar setiap peserta mendapat ruang praktik speaking yang intensif.
+              </div>
+            </div>
+
+            <div class="bgc-faq-item">
+              <button type="button" class="bgc-faq-trigger" aria-expanded="false">
+                <span>Bagaimana teknis Interview &amp; Pre-Test Speaking via FGD?</span>
+                <span class="bgc-faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="bgc-faq-content">
+                Sesi seleksi dilaksanakan daring via Zoom pada <strong>20 Desember 2026</strong> dalam kelompok kecil (<em>Focus Group Discussion</em>) berdurasi sekitar 5–7 menit per orang. Aspek yang dipetakan meliputi <em>Fluency</em>, <em>Pronunciation</em>, dan <em>Grammar</em>—tidak perlu sudah fasih, yang terpenting keberanian mencoba dan motivasi belajar.
+              </div>
+            </div>
+
+            <div class="bgc-faq-item">
+              <button type="button" class="bgc-faq-trigger" aria-expanded="false">
+                <span>Apakah jadwal kelas bentrok dengan jam sekolah atau kuliah?</span>
+                <span class="bgc-faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="bgc-faq-content">
+                Tidak. Seluruh kelas berlangsung daring via Zoom Premium di luar jam sibuk sekolah/kuliah. Jadwal rinci kelas praktik dan sesi Global Sharing akan disepakati bersama peserta terpilih saat <strong>Technical Meeting (25 Desember 2026)</strong>.
+              </div>
+            </div>
+
+            <div class="bgc-faq-item">
+              <button type="button" class="bgc-faq-trigger" aria-expanded="false">
+                <span>Kenapa tautan formulir pendaftaran meminta login akun Google/Gmail?</span>
+                <span class="bgc-faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="bgc-faq-content">
+                Formulir pendaftaran dilengkapi fitur unggah bukti persyaratan (<em>screenshot</em> follow IG, komentar tag 5 teman, dan share 3 grup WA). Sistem Google Form secara otomatis mewajibkan login akun Google agar berkas yang diunggah tersimpan aman dan terhubung ke data pendaftar.
+              </div>
+            </div>
+          </div>
+
+          <div class="bgc-faq-footer">
+            <span>Masih ada pertanyaan lain terkait pendaftaran Batch 1?</span>
+            <span>Hubungi DM <a href="https://www.instagram.com/beusare_org/" target="_blank" rel="noopener noreferrer">@beusare_org</a> atau Admin WA <a href="https://wa.me/6285297766778" target="_blank" rel="noopener noreferrer">+62 852-9776-6778</a></span>
           </div>
         </div>
       </div>
@@ -1879,7 +2995,12 @@ a {
           <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; margin-bottom: 6px;">Formulir Gabung &amp; Kolaborasi</h3>
           <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 22px;">Isi data singkat di bawah ini untuk terhubung dengan simpul penggerak di wilayah Anda.</p>
 
-          <form id="joinForm">
+          <form id="joinForm" name="gabung-beusare" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="gabung-beusare">
+            <input type="hidden" name="subject" value="Pendaftaran Baru Beusare — %{formName} (#%{submissionId})">
+            <p class="sr-only-honeypot" hidden aria-hidden="true">
+              <label>Jangan isi kolom ini: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+            </p>
             <div class="form-grid">
               <div class="form-group">
                 <label for="nama">Nama Lengkap</label>
@@ -2060,25 +3181,118 @@ document.addEventListener("DOMContentLoaded", () => {
   const formFeedback = document.getElementById("formFeedback");
 
   if (joinForm && formFeedback) {
-    joinForm.addEventListener("submit", (e) => {
+    joinForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const data = new FormData(joinForm);
-      const nama = (data.get("nama") || "").toString().trim();
-      const daerah = (data.get("daerah") || "").toString().trim();
-      const pilar = (data.get("pilar") || "").toString().trim();
-      const peran = (data.get("peran") || "").toString().trim();
+      const formData = new FormData(joinForm);
+      const nama = (formData.get("nama") || "").toString().trim();
+      const daerah = (formData.get("daerah") || "").toString().trim();
+      const pilar = (formData.get("pilar") || "").toString().trim();
+      const peran = (formData.get("peran") || "").toString().trim();
 
       if (!nama || !daerah) return;
 
-      formFeedback.innerHTML =
-        `<strong>Terima kasih, ${escapeHtml(nama)}!</strong><br>` +
-        `Pendaftaran Anda sebagai <strong>${escapeHtml(peran)}</strong> untuk wilayah <strong>${escapeHtml(daerah)}</strong> ` +
-        `(fokus <em>${escapeHtml(pilar)}</em>) telah dicatat secara lokal. ` +
-        `Saat website di-deploy, formulir ini dapat langsung dihubungkan ke Formspree, Google Sheets, atau WhatsApp koordinator wilayah.`;
-      formFeedback.classList.add("is-visible");
-      joinForm.reset();
+      const submitBtn = joinForm.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Mengirim...";
+      }
+      formFeedback.classList.remove("is-visible", "is-error");
+
+      try {
+        const response = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(formData).toString(),
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        formFeedback.innerHTML =
+          `<strong>Terima kasih, ${escapeHtml(nama)}!</strong><br>` +
+          `Pendaftaran Anda sebagai <strong>${escapeHtml(peran)}</strong> untuk wilayah <strong>${escapeHtml(daerah)}</strong> ` +
+          `(fokus <em>${escapeHtml(pilar)}</em>) telah berhasil dikirim. ` +
+          `Tim simpul wilayah Beusare akan segera menghubungi Anda melalui kontak yang dicantumkan.`;
+        formFeedback.classList.add("is-visible");
+        joinForm.reset();
+      } catch (err) {
+        formFeedback.innerHTML =
+          `<strong>Maaf, pengiriman belum berhasil.</strong><br>` +
+          `Silakan coba lagi beberapa saat, atau hubungi kami langsung di ` +
+          `<a href="mailto:halo@beusare.org" style="text-decoration: underline; font-weight: 600;">halo@beusare.org</a>.`;
+        formFeedback.classList.add("is-visible", "is-error");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
     });
   }
+
+  // 4. Top Announcement Bar Dismiss
+  const promoBar = document.getElementById("promoBar");
+  const promoBarClose = document.getElementById("promoBarClose");
+  if (promoBar && promoBarClose) {
+    promoBarClose.addEventListener("click", () => {
+      promoBar.classList.add("is-dismissed");
+    });
+  }
+
+  // 5. Beusare Global Class Batch 1 Live Countdown (17 Des 2026 23:59:59 WIB)
+  const cdDays = document.getElementById("cdDays");
+  const cdHours = document.getElementById("cdHours");
+  const cdMinutes = document.getElementById("cdMinutes");
+  const cdSeconds = document.getElementById("cdSeconds");
+  const bgcCountdown = document.getElementById("bgcCountdown");
+  const bgcCountdownClosed = document.getElementById("bgcCountdownClosed");
+
+  if (cdDays && cdHours && cdMinutes && cdSeconds && bgcCountdown) {
+    const deadlineMs = new Date("2026-12-17T23:59:59+07:00").getTime();
+
+    function pad2(n) {
+      return String(Math.max(0, n)).padStart(2, "0");
+    }
+
+    function tickCountdown() {
+      const diff = deadlineMs - Date.now();
+      if (diff <= 0) {
+        bgcCountdown.style.display = "none";
+        if (bgcCountdownClosed) bgcCountdownClosed.style.display = "block";
+        return false;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      cdDays.textContent = pad2(days);
+      cdHours.textContent = pad2(hours);
+      cdMinutes.textContent = pad2(minutes);
+      cdSeconds.textContent = pad2(seconds);
+      return true;
+    }
+
+    if (tickCountdown()) {
+      const timerId = setInterval(() => {
+        if (!tickCountdown()) clearInterval(timerId);
+      }, 1000);
+    }
+  }
+
+  // 6. Beusare Global Class FAQ Accordion
+  const faqTriggers = document.querySelectorAll(".bgc-faq-trigger");
+  faqTriggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const item = trigger.closest(".bgc-faq-item");
+      if (!item) return;
+      const willOpen = !item.classList.contains("is-open");
+      item.classList.toggle("is-open", willOpen);
+      trigger.setAttribute("aria-expanded", String(willOpen));
+    });
+  });
 
   function escapeHtml(str) {
     return str
