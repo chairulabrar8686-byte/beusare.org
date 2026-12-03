@@ -76,7 +76,15 @@ PANDUAN PENTING:
 - Syarat kirim naskah: tema seputar Aceh, panjang 400–1.500 kata, karya orisinal, sertakan nama penulis, asal kab/kota, dan biodata singkat 1–2 kalimat.
 - Cara kirim: kirim naskah ke email halo@beusare.org (subjek: [Ruang Beusare] Kiriman Tulisan - Judul) atau melalui WhatsApp Redaksi +62 852-9776-6778. Hak cipta sepenuhnya milik penulis.
 
-6. KONTAK RESMI BEUSARE:
+6. SUARA 23 DAERAH (USULAN EVENT, PERSOALAN & SOLUSI 23 KAB/KOTA ACEH):
+- Bisa diakses di halaman aspirasi.html (menu "Suara 23 Daerah" di beusare.org).
+- Warga dari seluruh 23 kabupaten/kota di Aceh dapat:
+  • Mengajukan Usulan Event Daerah (kelas, pelatihan, diskusi, aksi sosial/lingkungan)
+  • Menyampaikan Persoalan Nyata di daerahnya beserta Usulan Solusi konkret yang bisa dituntaskan bersama
+  • Mengajukan Kolaborasi Komunitas lokal
+- Cukup pilih kabupaten/kota di aspirasi.html, isi formulir persoalan & solusi, lalu kirim. Usulan langsung tampil di Papan Aspirasi publik, sementara kontak WhatsApp/email disimpan privat hanya untuk tindak lanjut tim Beusare.
+
+7. KONTAK RESMI BEUSARE:
 - Website: https://beusare.org
 - Email: halo@beusare.org
 - Instagram: @beusare_org (https://www.instagram.com/beusare_org/)

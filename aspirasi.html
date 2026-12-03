@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suara 23 Daerah — Usulan Event, Persoalan &amp; Solusi Aceh | beusare.org</title>
+  <meta name="description" content="Sudut partisipasi warga 23 kabupaten/kota di Aceh untuk mengajukan usulan event daerah, menyampaikan persoalan nyata, dan menawarkan solusi yang dituntaskan bersama beusare.org.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* ==========================================================================
+   SUARA 23 DAERAH — Civic Participation & Event Proposal Hub (beusare.org)
+   Palette: Biru Navy (#152F4B) · Hijau Zamrud (#1B7A54) · Emas (#D9A243)
+   ========================================================================== */
+:root {
+  --navy: #152F4B;
+  --navy-deep: #0E2136;
+  --navy-mid: #1F4063;
+  --emerald: #1B7A54;
+  --emerald-dark: #146042;
+  --gold: #D9A243;
+  --gold-soft: #FBF4E6;
+  --white: #FFFFFF;
+  --surface: #F5F7FA;
+  --surface-alt: #EDF2F7;
+  --border: #D9E2EC;
+  --text: #152F4B;
+  --text-muted: #4A6078;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 2px 10px rgba(21, 47, 75, 0.05);
+  --shadow-md: 0 12px 32px rgba(21, 47, 75, 0.09);
+  --font-display: 'Plus Jakarta Sans', 'Bahnschrift', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --max-w: 1180px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+section[id], div[id] {
+  scroll-margin-top: 88px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Helpers */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  margin-bottom: 12px;
+}
+
+.kicker::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.kicker--light {
+  color: var(--gold);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--emerald);
+  color: var(--white);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--emerald-dark);
+}
+
+.btn--navy {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.btn--navy:hover:not(:disabled) {
+  background: var(--navy-deep);
+}
+
+.btn--gold {
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+
+.btn--gold:hover:not(:disabled) {
+  background: #E5B356;
+}
+
+.btn--outline-light {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.btn--outline-light:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--white);
+}
+
+.btn--sm {
+  padding: 9px 16px;
+  font-size: 0.84rem;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  gap: 20px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  height: 36px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.is-current {
+  color: var(--navy);
+}
+
+.nav-links a.is-current {
+  font-weight: 800;
+  color: var(--emerald);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--navy);
+}
+
+/* Hero Masthead */
+.sd-hero {
+  background: radial-gradient(circle at 84% 25%, rgba(27, 122, 84, 0.3) 0%, rgba(21, 47, 75, 0) 48%),
+              linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #143A4E 100%);
+  color: var(--white);
+  padding: 58px 0 52px;
+  border-bottom: 4px solid var(--gold);
+}
+
+.sd-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.sd-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+
+.sd-hero h1 span {
+  color: var(--gold);
+}
+
+.sd-hero p {
+  font-size: 1.03rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 650px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.sd-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sd-stats-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.sd-stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.sd-stat-label {
+  display: block;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 6px;
+  line-height: 1.35;
+}
+
+/* 23 Regions Interactive Strip */
+.sd-regions-section {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 36px 0;
+}
+
+.sd-regions-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.sd-regions-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.sd-regions-head p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.sd-region-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sd-region-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sd-region-chip:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+  background: var(--white);
+}
+
+.sd-region-chip.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.sd-region-chip.has-items {
+  border-color: rgba(27, 122, 84, 0.45);
+  background: #F1FAF6;
+}
+
+.sd-region-chip.has-items.is-active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: var(--white);
+}
+
+.sd-region-count {
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(21, 47, 75, 0.08);
+  color: var(--navy);
+  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sd-region-chip.is-active .sd-region-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--gold-soft);
+}
+
+/* Main Workspace (Form + Board) */
+.sd-workspace {
+  background: var(--surface);
+  padding: 48px 0 76px;
+}
+
+.sd-workspace-grid {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.sd-form-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 94px;
+}
+
+.sd-form-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.sd-form-lead {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.sd-type-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.sd-type-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sd-type-option label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  line-height: 1.3;
+  min-height: 48px;
+  transition: all 0.15s ease;
+}
+
+.sd-type-option input:checked + label {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--gold-soft);
+  box-shadow: 0 4px 12px rgba(21, 47, 75, 0.15);
+}
+
+.sd-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.sd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sd-field--full {
+  grid-column: span 2;
+}
+
+.sd-field label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.sd-field input,
+.sd-field select,
+.sd-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--navy);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.sd-field input:focus,
+.sd-field select:focus,
+.sd-field textarea:focus {
+  border-color: var(--emerald);
+}
+
+.sd-field textarea {
+  resize: vertical;
+  min-height: 88px;
+  line-height: 1.55;
+}
+
+.sd-privacy-note {
+  font-size: 0.74rem;
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.sd-submit-row {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sd-feedback {
+  display: none;
+  padding: 13px 15px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  background: #EDF9F3;
+  border: 1px solid rgba(27, 122, 84, 0.4);
+  color: #104A32;
+}
+
+.sd-feedback.is-visible {
+  display: block;
+}
+
+.sd-feedback.is-error {
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+  color: #991B1B;
+}
+
+/* Public Board */
+.sd-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.sd-board-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.sd-pilar-select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy);
+  outline: none;
+}
+
+.sd-board-list {
+  display: grid;
+  gap: 18px;
+}
+
+.sd-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sd-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.sd-badge {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.sd-badge--region {
+  background: var(--navy);
+  color: var(--gold-soft);
+}
+
+.sd-badge--jenis {
+  background: var(--gold-soft);
+  color: #8C6014;
+  border: 1px solid rgba(217, 162, 67, 0.4);
+}
+
+.sd-badge--pilar {
+  background: rgba(27, 122, 84, 0.12);
+  color: var(--emerald);
+}
+
+.sd-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+.sd-block {
+  padding: 13px 15px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.sd-block--issue {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.sd-block--solution {
+  background: #F1FAF6;
+  border: 1px solid rgba(27, 122, 84, 0.28);
+}
+
+.sd-block-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+}
+
+.sd-block--solution .sd-block-label {
+  color: var(--emerald);
+}
+
+.sd-block p {
+  font-size: 0.89rem;
+  color: var(--text);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.sd-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.sd-card-meta strong {
+  color: var(--navy);
+}
+
+.sd-empty {
+  background: var(--white);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-md);
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.sd-empty h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.sd-empty p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 460px;
+  margin: 0 auto 18px;
+  line-height: 1.6;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--navy-deep);
+  color: rgba(255, 255, 255, 0.78);
+  padding: 46px 0 28px;
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-logo {
+  height: 32px;
+  width: auto;
+  margin-bottom: 8px;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  list-style: none;
+  font-size: 0.88rem;
+}
+
+.footer-nav a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+@media (max-width: 1024px) {
+  .sd-hero-grid,
+  .sd-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+  .sd-form-card {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-logo {
+    height: 30px;
+  }
+  .nav-links,
+  .nav-actions .btn {
+    display: none;
+  }
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .nav-links.is-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    gap: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .sd-hero {
+    padding: 42px 0 38px;
+  }
+  .sd-hero-actions .btn {
+    width: 100%;
+  }
+  .sd-stats-card {
+    padding: 18px 14px;
+  }
+  .sd-stat-num {
+    font-size: 1.45rem;
+  }
+  .sd-form-card,
+  .sd-card {
+    padding: 22px 18px;
+  }
+  .sd-type-group,
+  .sd-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .sd-field--full {
+    grid-column: span 1;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" aria-label="Beranda beusare.org">
+        <img src="assets/logo-horizontal.svg" alt="beusare.org" class="brand-logo">
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="index.html#global-class">Global Class</a></li>
+          <li><a href="tulisan.html">Ruang Beusare</a></li>
+          <li><a href="aspirasi.html" class="is-current">Suara 23 Daerah</a></li>
+          <li><a href="index.html#gabung">Gabung Gerakan</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#form-aspirasi" class="btn btn--primary btn--sm">Ajukan Usulan</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="sd-hero">
+      <div class="container sd-hero-grid">
+        <div>
+          <div class="kicker kicker--light">Aspirasi &amp; Usulan Event · 23 Kab/Kota Aceh</div>
+          <h1>Suara <span>23 Daerah</span></h1>
+          <p>
+            Setiap daerah di Aceh memahami kebutuhannya sendiri. Lewat sudut ini, warga dari 23 kabupaten/kota bisa mengajukan usulan event ke daerahnya, menyampaikan persoalan nyata yang mendesak, sekaligus menawarkan ide solusi untuk kita tuntaskan bersama.
+          </p>
+          <div class="sd-hero-actions">
+            <a href="#form-aspirasi" class="btn btn--gold">Ajukan Event / Solusi Daerahmu &rarr;</a>
+            <a href="#papan-aspirasi" class="btn btn--outline-light">Lihat Papan Aspirasi</a>
+          </div>
+        </div>
+
+        <aside class="sd-stats-card" aria-label="Ringkasan partisipasi 23 daerah">
+          <div>
+            <span class="sd-stat-num">23</span>
+            <span class="sd-stat-label">Kabupaten &amp; Kota Aceh</span>
+          </div>
+          <div>
+            <span class="sd-stat-num" id="statActiveRegions">0</span>
+            <span class="sd-stat-label">Daerah Sudah Bersuara</span>
+          </div>
+          <div>
+            <span class="sd-stat-num" id="statTotalIdeas">0</span>
+            <span class="sd-stat-label">Usulan &amp; Solusi Masuk</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 23 KABUPATEN / KOTA SELECTOR ==================== -->
+    <section class="sd-regions-section" aria-label="Pilih Kabupaten atau Kota di Aceh">
+      <div class="container">
+        <div class="sd-regions-head">
+          <div>
+            <h2>Pilih Daerahmu di 23 Kabupaten/Kota Aceh</h2>
+            <p>Klik salah satu daerah untuk memfilter papan aspirasi sekaligus memilihnya otomatis di formulir usulan.</p>
+          </div>
+        </div>
+        <div class="sd-region-grid" id="regionGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== WORKSPACE: FORM + PUBLIC BOARD ==================== -->
+    <section class="sd-workspace">
+      <div class="container sd-workspace-grid">
+
+        <!-- Submission Form -->
+        <div class="sd-form-card" id="form-aspirasi">
+          <h2>Sampaikan Usulan Event, Persoalan &amp; Solusi</h2>
+          <p class="sd-form-lead">
+            Bukan sekadar keluhan—bagikan juga gagasan solusi atau kegiatan konkret yang ingin kamu hadirkan bersama Beusare di daerahmu.
+          </p>
+
+          <form id="aspirasiForm">
+            <!-- Honeypot anti-spam -->
+            <p hidden aria-hidden="true">
+              <label>Website: <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </p>
+
+            <div class="sd-type-group" role="radiogroup" aria-label="Jenis masukan">
+              <div class="sd-type-option">
+                <input type="radio" id="jenisEvent" name="jenis" value="Usulan Event Daerah" checked>
+                <label for="jenisEvent">Usulan Event Daerah</label>
+              </div>
+              <div class="sd-type-option">
+                <input type="radio" id="jenisSolusi" name="jenis" value="Persoalan & Solusi">
+                <label for="jenisSolusi">Persoalan &amp; Solusi</label>
+              </div>
+              <div class="sd-type-option">
+                <input type="radio" id="jenisKolab" name="jenis" value="Kolaborasi Komunitas">
+                <label for="jenisKolab">Kolaborasi Komunitas</label>
+              </div>
+            </div>
+
+            <div class="sd-form-grid">
+              <div class="sd-field">
+                <label for="sdDaerah">Kabupaten / Kota (Wajib)</label>
+                <select id="sdDaerah" name="daerah" required>
+                  <option value="">Pilih 1 dari 23 Kab/Kota...</option>
+                </select>
+              </div>
+
+              <div class="sd-field">
+                <label for="sdKecamatan">Kecamatan / Gampong (Opsional)</label>
+                <input id="sdKecamatan" name="kecamatan" type="text" maxlength="80" placeholder="Contoh: Sigli / Meulaboh">
+              </div>
+
+              <div class="sd-field sd-field--full">
+                <label for="sdPilar">Pilar Beusare yang Paling Sesuai</label>
+                <select id="sdPilar" name="pilar" required>
+                  <option value="Beusare Cerdas">Beusare Cerdas (Pendidikan, Literasi &amp; Bahasa)</option>
+                  <option value="Beusare Peduli">Beusare Peduli (Sosial &amp; Kemanusiaan)</option>
+                  <option value="Beusare Berdaya">Beusare Berdaya (UMKM, Skill &amp; Ekonomi Kreatif)</option>
+                  <option value="Beusare Sinergi">Beusare Sinergi (Gagasan, Riset &amp; Komunitas)</option>
+                  <option value="Beusare Lestari">Beusare Lestari (Lingkungan &amp; Alam Aceh)</option>
+                </select>
+              </div>
+
+              <div class="sd-field sd-field--full">
+                <label for="sdJudul">Judul Singkat Usulan Event / Isu Daerah</label>
+                <input id="sdJudul" name="judul" type="text" maxlength="140" required placeholder="Contoh: Kelas Bahasa Inggris &amp; Persiapan Beasiswa untuk Pelajar Pidie">
+              </div>
+
+              <div class="sd-field sd-field--full">
+                <label for="sdPersoalan">Persoalan atau Kebutuhan Nyata di Daerahmu</label>
+                <textarea id="sdPersoalan" name="persoalan" maxlength="900" required placeholder="Ceritakan persoalan nyata yang sedang dihadapi warga atau pemuda di daerahmu..."></textarea>
+              </div>
+
+              <div class="sd-field sd-field--full">
+                <label for="sdSolusi">Usulan Solusi / Event yang Ingin Kita Selesaikan Bersama</label>
+                <textarea id="sdSolusi" name="solusi" maxlength="900" required placeholder="Menurutmu solusi, aksi, atau bentuk event apa yang paling tepat dijalankan bersama di daerahmu?"></textarea>
+              </div>
+
+              <div class="sd-field">
+                <label for="sdNama">Nama Pengusul</label>
+                <input id="sdNama" name="nama" type="text" maxlength="80" required placeholder="Nama lengkap / panggilan">
+              </div>
+
+              <div class="sd-field">
+                <label for="sdPeran">Peran / Latar Belakang</label>
+                <select id="sdPeran" name="peran">
+                  <option value="Pelajar / Mahasiswa">Pelajar / Mahasiswa</option>
+                  <option value="Pemuda Daerah">Pemuda Daerah</option>
+                  <option value="Penggerak Komunitas">Penggerak Komunitas</option>
+                  <option value="Warga Umum">Warga Umum</option>
+                </select>
+              </div>
+
+              <div class="sd-field sd-field--full">
+                <label for="sdKontak">WhatsApp / Email untuk Tindak Lanjut</label>
+                <input id="sdKontak" name="kontak" type="text" maxlength="100" required placeholder="08xx-xxxx-xxxx atau email@domain.com">
+                <span class="sd-privacy-note">Privat — hanya dibaca tim Beusare untuk koordinasi, tidak ditampilkan di papan publik.</span>
+              </div>
+            </div>
+
+            <div class="sd-submit-row">
+              <button type="submit" class="btn btn--primary" id="sdSubmitBtn" style="width: 100%;">
+                Kirim Usulan &amp; Solusi ke Papan Aspirasi &rarr;
+              </button>
+              <div class="sd-feedback" id="sdFeedback" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Public Board -->
+        <div id="papan-aspirasi">
+          <div class="sd-board-head">
+            <h2 id="boardTitle">Papan Aspirasi — Semua 23 Daerah</h2>
+            <select id="pilarFilter" class="sd-pilar-select" aria-label="Filter berdasarkan pilar">
+              <option value="all">Semua Pilar</option>
+              <option value="Beusare Cerdas">Beusare Cerdas</option>
+              <option value="Beusare Peduli">Beusare Peduli</option>
+              <option value="Beusare Berdaya">Beusare Berdaya</option>
+              <option value="Beusare Sinergi">Beusare Sinergi</option>
+              <option value="Beusare Lestari">Beusare Lestari</option>
+            </select>
+          </div>
+
+          <div class="sd-board-list" id="boardList"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <img src="assets/logo-horizontal-white.svg" alt="beusare.org" class="footer-logo">
+          <div style="font-size: 0.85rem; color: rgba(255,255,255,0.68);">Dari Kita, Oleh Kita, Untuk Aceh.</div>
+        </div>
+        <ul class="footer-nav">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="index.html#global-class">Global Class</a></li>
+          <li><a href="tulisan.html">Ruang Beusare</a></li>
+          <li><a href="aspirasi.html">Suara 23 Daerah</a></li>
+          <li><a href="mailto:halo@beusare.org">halo@beusare.org</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 beusare.org — Suara 23 Daerah · Gerakan Kolektif Masyarakat Aceh.</span>
+        <span>23 Kabupaten &amp; Kota se-Aceh</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const ACEH_23 = [
+    "Kota Banda Aceh",
+    "Kabupaten Aceh Besar",
+    "Kota Sabang",
+    "Kabupaten Pidie",
+    "Kabupaten Pidie Jaya",
+    "Kabupaten Bireuen",
+    "Kota Lhokseumawe",
+    "Kabupaten Aceh Utara",
+    "Kabupaten Aceh Timur",
+    "Kota Langsa",
+    "Kabupaten Aceh Tamiang",
+    "Kabupaten Bener Meriah",
+    "Kabupaten Aceh Tengah",
+    "Kabupaten Gayo Lues",
+    "Kabupaten Aceh Tenggara",
+    "Kabupaten Aceh Jaya",
+    "Kabupaten Aceh Barat",
+    "Kabupaten Nagan Raya",
+    "Kabupaten Aceh Barat Daya",
+    "Kabupaten Aceh Selatan",
+    "Kota Subulussalam",
+    "Kabupaten Aceh Singkil",
+    "Kabupaten Simeulue"
+  ];
+
+  // Mobile Nav
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  const LOCAL_STORAGE_KEY = "beusare_aspirasi_local_v1";
+  const regionGrid = document.getElementById("regionGrid");
+  const sdDaerah = document.getElementById("sdDaerah");
+  const pilarFilter = document.getElementById("pilarFilter");
+  const boardList = document.getElementById("boardList");
+  const boardTitle = document.getElementById("boardTitle");
+  const statActiveRegions = document.getElementById("statActiveRegions");
+  const statTotalIdeas = document.getElementById("statTotalIdeas");
+  const form = document.getElementById("aspirasiForm");
+  const submitBtn = document.getElementById("sdSubmitBtn");
+  const feedback = document.getElementById("sdFeedback");
+
+  let allItems = [];
+  let selectedRegion = "all";
+  let selectedPilar = "all";
+
+  // Populate 23 regions dropdown
+  ACEH_23.forEach((name) => {
+    const opt = document.createElement("option");
+    opt.value = name;
+    opt.textContent = name;
+    sdDaerah.appendChild(opt);
+  });
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function shortRegion(name) {
+    return name.replace(/^Kabupaten\s+/, "Kab. ");
+  }
+
+  function formatDateId(iso) {
+    try {
+      const d = new Date(iso);
+      return d.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    } catch {
+      return "";
+    }
+  }
+
+  function readLocalFallback() {
+    try {
+      const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveLocalFallback(item) {
+    try {
+      const prev = readLocalFallback();
+      prev.unshift(item);
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(prev.slice(0, 50)));
+    } catch {}
+  }
+
+  function renderStats() {
+    const regionSet = new Set(allItems.map((i) => i.daerah));
+    statActiveRegions.textContent = String(regionSet.size);
+    statTotalIdeas.textContent = String(allItems.length);
+  }
+
+  function renderRegions() {
+    const counts = {};
+    allItems.forEach((item) => {
+      counts[item.daerah] = (counts[item.daerah] || 0) + 1;
+    });
+
+    const allBtn =
+      '<button type="button" class="sd-region-chip' +
+      (selectedRegion === "all" ? " is-active" : "") +
+      '" data-region="all"><span>Semua 23 Daerah</span><span class="sd-region-count">' +
+      allItems.length +
+      "</span></button>";
+
+    const chips = ACEH_23.map((region) => {
+      const count = counts[region] || 0;
+      const cls =
+        "sd-region-chip" +
+        (count > 0 ? " has-items" : "") +
+        (selectedRegion === region ? " is-active" : "");
+      return (
+        '<button type="button" class="' +
+        cls +
+        '" data-region="' +
+        escapeHtml(region) +
+        '"><span>' +
+        escapeHtml(shortRegion(region)) +
+        '</span><span class="sd-region-count">' +
+        count +
+        "</span></button>"
+      );
+    }).join("");
+
+    regionGrid.innerHTML = allBtn + chips;
+
+    regionGrid.querySelectorAll("[data-region]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedRegion = btn.dataset.region;
+        if (selectedRegion !== "all") {
+          sdDaerah.value = selectedRegion;
+        }
+        renderRegions();
+        renderBoard();
+      });
+    });
+  }
+
+  function renderBoard() {
+    boardTitle.textContent =
+      selectedRegion === "all"
+        ? "Papan Aspirasi — Semua 23 Daerah"
+        : "Papan Aspirasi — " + selectedRegion;
+
+    const filtered = allItems.filter((item) => {
+      const okRegion = selectedRegion === "all" || item.daerah === selectedRegion;
+      const okPilar = selectedPilar === "all" || item.pilar === selectedPilar;
+      return okRegion && okPilar;
+    });
+
+    if (filtered.length === 0) {
+      const areaLabel = selectedRegion === "all" ? "23 Kabupaten/Kota Aceh" : selectedRegion;
+      boardList.innerHTML = `
+        <div class="sd-empty">
+          <h3>Belum ada kiriman untuk ${escapeHtml(areaLabel)}</h3>
+          <p>
+            Jadilah suara pertama dari <strong>${escapeHtml(areaLabel)}</strong>! Ajukan usulan event daerah, sampaikan persoalan yang mendesak, dan tawarkan ide solusi untuk kita tuntaskan bersama.
+          </p>
+          <a href="#form-aspirasi" class="btn btn--primary btn--sm" id="focusRegionBtn">Tulis Usulan Pertama &rarr;</a>
+        </div>
+      `;
+      const focusBtn = document.getElementById("focusRegionBtn");
+      if (focusBtn) {
+        focusBtn.addEventListener("click", () => {
+          if (selectedRegion !== "all") sdDaerah.value = selectedRegion;
+          setTimeout(() => document.getElementById("sdJudul").focus(), 200);
+        });
+      }
+      return;
+    }
+
+    boardList.innerHTML = filtered
+      .map((item) => {
+        const loc = item.kecamatan
+          ? `${item.daerah} · ${item.kecamatan}`
+          : item.daerah;
+        return `
+          <article class="sd-card">
+            <div class="sd-card-badges">
+              <span class="sd-badge sd-badge--region">${escapeHtml(loc)}</span>
+              <span class="sd-badge sd-badge--jenis">${escapeHtml(item.jenis)}</span>
+              <span class="sd-badge sd-badge--pilar">${escapeHtml(item.pilar)}</span>
+            </div>
+            <h3>${escapeHtml(item.judul)}</h3>
+            <div class="sd-block sd-block--issue">
+              <span class="sd-block-label">Persoalan / Kebutuhan Daerah</span>
+              <p>${escapeHtml(item.persoalan)}</p>
+            </div>
+            <div class="sd-block sd-block--solution">
+              <span class="sd-block-label">Usulan Solusi / Bentuk Event</span>
+              <p>${escapeHtml(item.solusi)}</p>
+            </div>
+            <div class="sd-card-meta">
+              <span>Diusulkan oleh <strong>${escapeHtml(item.nama)}</strong> (${escapeHtml(item.peran)})</span>
+              <span>${escapeHtml(formatDateId(item.createdAt))}</span>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  async function loadAspirasi() {
+    if (window.location.protocol === "file:") {
+      allItems = readLocalFallback();
+      renderStats();
+      renderRegions();
+      renderBoard();
+      return;
+    }
+
+    try {
+      const res = await fetch("/api/aspirasi", { headers: { Accept: "application/json" } });
+      if (res.ok) {
+        const data = await res.json();
+        allItems = Array.isArray(data.items) ? data.items : [];
+      } else {
+        allItems = readLocalFallback();
+      }
+    } catch {
+      allItems = readLocalFallback();
+    }
+
+    renderStats();
+    renderRegions();
+    renderBoard();
+  }
+
+  pilarFilter.addEventListener("change", () => {
+    selectedPilar = pilarFilter.value;
+    renderBoard();
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    feedback.classList.remove("is-visible", "is-error");
+
+    const fd = new FormData(form);
+    const payload = {
+      website: (fd.get("website") || "").toString(),
+      jenis: (fd.get("jenis") || "Usulan Event Daerah").toString(),
+      daerah: (fd.get("daerah") || "").toString(),
+      kecamatan: (fd.get("kecamatan") || "").toString().trim(),
+      pilar: (fd.get("pilar") || "Beusare Cerdas").toString(),
+      judul: (fd.get("judul") || "").toString().trim(),
+      persoalan: (fd.get("persoalan") || "").toString().trim(),
+      solusi: (fd.get("solusi") || "").toString().trim(),
+      nama: (fd.get("nama") || "").toString().trim(),
+      peran: (fd.get("peran") || "Warga Umum").toString(),
+      kontak: (fd.get("kontak") || "").toString().trim()
+    };
+
+    const origLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Mengirim usulan...";
+
+    try {
+      let savedItem = null;
+
+      if (window.location.protocol === "file:") {
+        savedItem = {
+          id: String(Date.now()),
+          daerah: payload.daerah,
+          kecamatan: payload.kecamatan,
+          jenis: payload.jenis,
+          pilar: payload.pilar,
+          judul: payload.judul,
+          persoalan: payload.persoalan,
+          solusi: payload.solusi,
+          nama: payload.nama,
+          peran: payload.peran,
+          createdAt: new Date().toISOString()
+        };
+        saveLocalFallback(savedItem);
+      } else {
+        const res = await fetch("/api/aspirasi", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || "Pengiriman belum berhasil. Periksa kembali isian formulir.");
+        }
+        savedItem = data.item;
+      }
+
+      if (savedItem) {
+        allItems.unshift(savedItem);
+        selectedRegion = savedItem.daerah;
+        selectedPilar = "all";
+        pilarFilter.value = "all";
+        renderStats();
+        renderRegions();
+        renderBoard();
+      }
+
+      feedback.innerHTML =
+        `<strong>Terima kasih, ${escapeHtml(payload.nama)}!</strong><br>` +
+        `Usulan <strong>${escapeHtml(payload.jenis)}</strong> untuk <strong>${escapeHtml(payload.daerah)}</strong> telah masuk ke Papan Aspirasi. ` +
+        `Kontak Anda tersimpan privat untuk tindak lanjut tim simpul Beusare.`;
+      feedback.classList.add("is-visible");
+      form.reset();
+      sdDaerah.value = payload.daerah;
+    } catch (err) {
+      feedback.textContent = err.message || "Gagal mengirim usulan. Silakan coba lagi.";
+      feedback.classList.add("is-visible", "is-error");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origLabel;
+    }
+  });
+
+  // Support deep link ?daerah=Kabupaten+Pidie
+  const urlDaerah = new URLSearchParams(window.location.search).get("daerah");
+  if (urlDaerah && ACEH_23.includes(urlDaerah)) {
+    selectedRegion = urlDaerah;
+    sdDaerah.value = urlDaerah;
+  }
+
+  loadAspirasi();
+});
+  </script>
+  <script src="assets/beusare-ai-widget.js" defer></script>
+</body>
+</html>

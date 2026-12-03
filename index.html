@@ -2478,6 +2478,74 @@ section[id] {
   }
 }
 
+/* Suara 23 Daerah Homepage Band */
+.sd-home-band {
+  margin-top: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--emerald);
+  border-radius: var(--radius-lg);
+  padding: 30px 32px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.sd-home-band h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+
+.sd-home-band p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  line-height: 1.66;
+  margin-bottom: 14px;
+}
+
+.sd-home-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sd-home-pills span {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.sd-home-band-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+@media (max-width: 900px) {
+  .sd-home-band {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+  }
+  .sd-home-band-cta {
+    align-items: stretch;
+  }
+  .sd-home-band-cta .btn {
+    width: 100%;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -2505,8 +2573,8 @@ section[id] {
         <ul class="nav-links" id="navLinks">
           <li><a href="#global-class" class="nav-link--bgc">Global Class</a></li>
           <li><a href="#ruang-beusare">Ruang Beusare</a></li>
+          <li><a href="aspirasi.html">Suara 23 Daerah</a></li>
           <li><a href="#tentang">Tentang</a></li>
-          <li><a href="#visi-misi">Visi</a></li>
           <li><a href="#program">Program</a></li>
           <li><a href="#jaringan">Jaringan</a></li>
           <li><a href="#deklarasi">Deklarasi</a></li>
@@ -3235,6 +3303,26 @@ section[id] {
             </div>
           </aside>
         </div>
+
+        <!-- Suara 23 Daerah Callout -->
+        <div class="sd-home-band" id="suara-daerah">
+          <div>
+            <div class="kicker">Aspirasi &amp; Usulan Event · 23 Kab/Kota Aceh</div>
+            <h3>Suara 23 Daerah: Ajukan Event, Persoalan &amp; Solusi Daerahmu</h3>
+            <p>
+              Punya usulan kegiatan untuk daerahmu atau persoalan nyata yang harus kita tuntaskan bersama? Pilih kabupaten/kotamu di <strong>Suara 23 Daerah</strong>, sampaikan masalahnya, dan tawarkan ide solusi konkret.
+            </p>
+            <div class="sd-home-pills">
+              <span>Usulan Event Daerah</span>
+              <span>Persoalan &amp; Solusi</span>
+              <span>Kolaborasi 23 Kab/Kota</span>
+            </div>
+          </div>
+          <div class="sd-home-band-cta">
+            <a href="aspirasi.html" class="btn btn--primary">Buka Suara 23 Daerah &rarr;</a>
+            <a href="aspirasi.html#form-aspirasi" class="btn btn--navy btn--sm">Ajukan Event / Solusi Sekarang</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -3405,6 +3493,7 @@ section[id] {
           <ul class="footer-links">
             <li><a href="#global-class">Global Class Batch 1</a></li>
             <li><a href="tulisan.html">Ruang Beusare (Tulisan)</a></li>
+            <li><a href="aspirasi.html">Suara 23 Daerah (Event &amp; Solusi)</a></li>
             <li><a href="#tentang">Tentang &amp; Nilai Dasar</a></li>
             <li><a href="#visi-misi">Visi, Misi &amp; Dimensi</a></li>
             <li><a href="#program">Lima Pilar &amp; Program</a></li>

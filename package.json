@@ -6,6 +6,7 @@
   "description": "Website resmi beusare.org — Dari Kita, Oleh Kita, Untuk Aceh.",
   "dependencies": {
     "@google/genai": "^3.7.0",
+    "@netlify/blobs": "^11.1.12",
     "@netlify/functions": "^6.1.2"
   },
   "devDependencies": {

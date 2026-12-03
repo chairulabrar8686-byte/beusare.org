@@ -9,12 +9,12 @@
   const QUICK_PROMPTS = [
     "Apa itu Beusare?",
     "Cara gabung simpul gerakan?",
-    "Info Beusare Global Class",
-    "Cara kirim tulisan ke Ruang Beusare"
+    "Ajukan event & solusi daerah",
+    "Info Beusare Global Class"
   ];
 
   const WELCOME_TEXT =
-    "Saleum! Saya **Asisten AI Beusare**. Tanyakan apa saja tentang **beusare.org**, cara gabung **simpul gerakan 23 kab/kota**, pendaftaran **Beusare Global Class Batch 1**, atau cara kirim naskah ke **Ruang Beusare**!";
+    "Saleum! Saya **Asisten AI Beusare**. Tanyakan apa saja tentang **beusare.org**, cara gabung **simpul gerakan**, usulan event di **Suara 23 Daerah**, **Beusare Global Class**, atau kirim naskah ke **Ruang Beusare**!";
 
   // Smart local fallback when opened offline (file://) or while AI Gateway initializes
   function getLocalFallbackReply(query) {
@@ -35,6 +35,24 @@
         "- **Syarat:** Follow @beusare_org, komentar & tag 5 teman, share ke 3 grup WA, lalu isi form (login Gmail untuk upload bukti).\n" +
         "- **Batas Daftar:** 17 Desember 2026 (23.59 WIB) di https://forms.gle/jn5SShsekhTY79Jr7\n" +
         "- **Linimasa:** 18 Des (Admin) · 20 Des (FGD Speaking ±5–7 menit) · 23 Des (Pengumuman 30 peserta) · 25 Des (TM)."
+      );
+    }
+
+    if (
+      q.includes("event") ||
+      q.includes("persoalan") ||
+      q.includes("masalah") ||
+      q.includes("solusi") ||
+      q.includes("aspirasi") ||
+      q.includes("usulan") ||
+      q.includes("23 daerah") ||
+      q.includes("suara 23")
+    ) {
+      return (
+        "Kamu bisa langsung mengajukan usulan event, persoalan nyata daerah, sekaligus ide solusinya lewat halaman **Suara 23 Daerah** di aspirasi.html!\n\n" +
+        "- **Pilih Daerahmu:** Tersedia seluruh 23 kabupaten/kota di Aceh.\n" +
+        "- **3 Jenis Masukan:** Usulan Event Daerah, Persoalan & Solusi, atau Kolaborasi Komunitas.\n" +
+        "- **Privasi Aman:** Usulan & solusi tampil di Papan Aspirasi publik, sementara kontak WA/emailmu disimpan privat untuk tindak lanjut tim Beusare."
       );
     }
 
@@ -162,15 +180,16 @@
 
     // Local links
     html = html.replace(
-      /\b(tulisan\.html)\b/g,
-      '<a href="tulisan.html">tulisan.html</a>'
+      /\b(tulisan\.html|aspirasi\.html)\b/g,
+      '<a href="$1">$1</a>'
     );
     html = html.replace(
-      /(^|\s)(#gabung|#global-class|#ruang-beusare)\b/g,
+      /(^|\s)(#gabung|#global-class|#ruang-beusare|#suara-daerah)\b/g,
       function (_, pre, hash) {
-        const target = window.location.pathname.endsWith("tulisan.html")
-          ? "index.html" + hash
-          : hash;
+        const isSubPage =
+          window.location.pathname.endsWith("tulisan.html") ||
+          window.location.pathname.endsWith("aspirasi.html");
+        const target = isSubPage ? "index.html" + hash : hash;
         return pre + '<a href="' + target + '">' + hash + "</a>";
       }
     );
