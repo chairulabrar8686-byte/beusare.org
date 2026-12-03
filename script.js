@@ -1,4 +1,4 @@
-// GEUTANYOE.ID — Interactive UI Behaviors (Zero dependencies)
+// BEUSARE.ORG — Interactive UI Behaviors (Zero dependencies)
 
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Mobile Navigation Drawer
