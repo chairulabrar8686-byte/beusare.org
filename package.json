@@ -1,8 +1,13 @@
 {
-  "name": "geutanyoe-web",
-  "version": "1.0.0",
+  "name": "beusare-org",
+  "version": "1.1.0",
   "private": true,
-  "description": "Website resmi geutanyoe.id — Dari Kita, Oleh Kita, Untuk Aceh.",
+  "type": "module",
+  "description": "Website resmi beusare.org — Dari Kita, Oleh Kita, Untuk Aceh.",
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "@netlify/functions": "^6.1.2"
+  },
   "devDependencies": {
     "@netlify/edge-functions": "^2.15.0"
   }
