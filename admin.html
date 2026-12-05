@@ -715,6 +715,7 @@ a { color: inherit; text-decoration: none; }
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="assets/cover-helper.js"></script>
   <script>
 document.addEventListener("DOMContentLoaded", () => {
   const SESSION_KEY = "beusare_admin_token_v1";
@@ -1050,6 +1051,12 @@ document.addEventListener("DOMContentLoaded", () => {
           .map((f) => `<span class="pill pill--flag">Periksa: ${escapeHtml(f)}</span>`)
           .join("");
         const paragraphsHtml = (t.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+        const coverPreviewHtml = window.BeusareCover
+          ? `<div style="margin: 10px 0 12px;">${window.BeusareCover.renderCoverHtml(t, { size: "admin" })}</div>`
+          : "";
+        const coverTag = t.coverImage
+          ? `<span class="pill pill--approved">Ada Gambar Sampul</span>`
+          : `<span class="pill">Sampul Visual Otomatis</span>`;
 
         return `
           <article class="entry-card ${cardTone}">
@@ -1059,13 +1066,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 <span class="pill">${escapeHtml(t.categoryLabel)}</span>
                 <span class="pill">${escapeHtml(t.origin)}</span>
                 <span class="pill">${escapeHtml(t.readTime)}</span>
+                ${coverTag}
                 ${flagsHtml}
               </div>
               <span class="entry-date">${escapeHtml(formatDateTime(t.createdAt))}</span>
             </div>
 
+            ${coverPreviewHtml}
+
             <h3 class="entry-title">${escapeHtml(t.title)}</h3>
             <p style="font-size: 0.88rem; color: var(--text-muted);">${escapeHtml(t.subtitle || t.excerpt)}</p>
+            ${
+              t.coverCaption
+                ? `<p style="font-size: 0.8rem; color: var(--emerald); margin-top: 4px;">Keterangan foto: ${escapeHtml(t.coverCaption)}</p>`
+                : ""
+            }
 
             <div class="contact-strip">
               <div class="contact-info">
@@ -1090,6 +1105,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 ${
                   t.status !== "rejected"
                     ? `<button type="button" class="btn btn--warn btn--sm" data-action="patch" data-type="tulisan" data-key="${escapeHtml(t.key)}" data-status="rejected">Tolak / Tarik</button>`
+                    : ""
+                }
+                <label class="btn btn--outline btn--sm" style="cursor:pointer;">
+                  ${t.coverImage ? "Ganti Gambar" : "Upload Gambar"}
+                  <input type="file" accept="image/jpeg,image/png,image/webp" data-cover-upload-key="${escapeHtml(t.key)}" style="display:none;">
+                </label>
+                ${
+                  t.coverImage
+                    ? `<button type="button" class="btn btn--outline btn--sm" data-action="remove-cover" data-key="${escapeHtml(t.key)}">Hapus Gambar</button>`
                     : ""
                 }
               </div>
@@ -1156,6 +1180,20 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    if (action === "remove-cover") {
+      if (!confirm("Hapus gambar sampul? Artikel akan kembali memakai sampul visual otomatis.")) return;
+      btn.disabled = true;
+      try {
+        await apiFetch("PATCH", { type: "tulisan", key, removeCover: true });
+        showToast("Gambar sampul dihapus.");
+        await loadDashboard();
+      } catch (err) {
+        showToast(err.message || "Gagal menghapus gambar.");
+        btn.disabled = false;
+      }
+      return;
+    }
+
     if (action === "patch") {
       const status = btn.dataset.status;
       btn.disabled = true;
@@ -1171,6 +1209,25 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   cardsList.addEventListener("change", async (e) => {
+    const fileInput = e.target.closest("input[data-cover-upload-key]");
+    if (fileInput && window.BeusareCover) {
+      const file = fileInput.files && fileInput.files[0];
+      const key = fileInput.dataset.coverUploadKey;
+      if (!file || !key) return;
+      showToast("Mengompresi & mengunggah gambar sampul...");
+      try {
+        const coverImageData = await window.BeusareCover.compressImage(file, 1200, 0.82);
+        await apiFetch("PATCH", { type: "tulisan", key, coverImageData });
+        showToast("Gambar sampul berhasil diperbarui!");
+        await loadDashboard();
+      } catch (err) {
+        showToast(err.message || "Gagal mengunggah gambar sampul.");
+      } finally {
+        fileInput.value = "";
+      }
+      return;
+    }
+
     const sel = e.target.closest("select[data-progress-key]");
     if (!sel) return;
     const key = sel.dataset.progressKey;

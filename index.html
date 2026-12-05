@@ -3521,6 +3521,7 @@ section[id] {
     </div>
   </footer>
 
+  <script src="assets/cover-helper.js"></script>
   <script src="data/tulisan.js"></script>
   <script>
 // BEUSARE.ORG — Interactive UI Behaviors (Zero dependencies)
@@ -3713,8 +3714,12 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((w) => w[0].toUpperCase())
       .join("");
     const articleHref = `tulisan.html?slug=${encodeURIComponent(latest.slug)}`;
+    const homeCover = window.BeusareCover
+      ? `<a href="${articleHref}" style="display:block;margin-bottom:18px;">${window.BeusareCover.renderCoverHtml(latest, { size: "home" })}</a>`
+      : "";
     rbHomeLead.innerHTML = `
       <div>
+        ${homeCover}
         <div class="rb-home-meta">
           <span class="rb-home-pill">${escapeHtml(latest.categoryLabel)}</span>
           <span class="rb-home-time">${escapeHtml(latest.date)} &middot; ${escapeHtml(latest.readTime)}</span>

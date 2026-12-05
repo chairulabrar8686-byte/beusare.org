@@ -61,7 +61,7 @@ export const TULISAN_CATEGORY_LABELS: Record<string, string> = {
   daerah: "Cerita Daerah",
 };
 
-export type StoreKind = "aspirasi" | "gabung" | "tulisan";
+export type StoreKind = "aspirasi" | "gabung" | "tulisan" | "media";
 
 export function getBeusareStore(context: Context, kind: StoreKind) {
   const isProd = context.deploy?.context === "production";
@@ -69,9 +69,68 @@ export function getBeusareStore(context: Context, kind: StoreKind) {
     aspirasi: ["beusare-aspirasi-23-daerah", "beusare-aspirasi-preview"],
     gabung: ["beusare-gabung-relawan", "beusare-gabung-preview"],
     tulisan: ["beusare-ruang-tulisan", "beusare-tulisan-preview"],
+    media: ["beusare-ruang-media", "beusare-media-preview"],
   };
   const [prodName, previewName] = names[kind];
   return getStore({ name: isProd ? prodName : previewName, consistency: "strong" });
+}
+
+export interface ParsedImageUpload {
+  buffer: Buffer;
+  contentType: "image/jpeg" | "image/png" | "image/webp";
+  ext: "jpg" | "png" | "webp";
+}
+
+const MAX_IMAGE_BYTES = 1_500_000; // 1.5 MB max after client compression
+
+export function parseAndValidateImageDataUrl(input: unknown): ParsedImageUpload {
+  if (typeof input !== "string" || !input.startsWith("data:image/")) {
+    throw new Error("Format gambar tidak valid. Gunakan JPG, PNG, atau WebP.");
+  }
+
+  const match = input.match(/^data:(image\/(?:jpeg|jpg|png|webp));base64,([A-Za-z0-9+/=\s]+)$/i);
+  if (!match) {
+    throw new Error("Format gambar tidak didukung. Gunakan file JPG, PNG, atau WebP.");
+  }
+
+  const base64Body = match[2].replace(/\s+/g, "");
+  const buffer = Buffer.from(base64Body, "base64");
+
+  if (buffer.length < 32) {
+    throw new Error("File gambar terlalu kecil atau rusak.");
+  }
+  if (buffer.length > MAX_IMAGE_BYTES) {
+    throw new Error("Ukuran gambar terlalu besar (maksimal 1,5 MB setelah kompresi).");
+  }
+
+  // Verify actual binary magic bytes (prevent spoofed MIME types / XSS)
+  const isPng =
+    buffer.length >= 8 &&
+    buffer[0] === 0x89 &&
+    buffer[1] === 0x50 &&
+    buffer[2] === 0x4e &&
+    buffer[3] === 0x47;
+  const isJpeg =
+    buffer.length >= 3 &&
+    buffer[0] === 0xff &&
+    buffer[1] === 0xd8 &&
+    buffer[2] === 0xff;
+  const isWebp =
+    buffer.length >= 12 &&
+    buffer.subarray(0, 4).toString("ascii") === "RIFF" &&
+    buffer.subarray(8, 12).toString("ascii") === "WEBP";
+
+  if (isWebp) {
+    return { buffer, contentType: "image/webp", ext: "webp" };
+  }
+  if (isJpeg) {
+    return { buffer, contentType: "image/jpeg", ext: "jpg" };
+  }
+  if (isPng) {
+    return { buffer, contentType: "image/png", ext: "png" };
+  }
+
+  throw new Error("File tidak dikenali sebagai gambar JPG, PNG, atau WebP yang valid.");
 }
 
 export function cleanText(value: unknown, maxLen: number): string {

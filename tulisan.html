@@ -1304,6 +1304,26 @@ section[id] {
               </div>
 
               <div class="rb-field rb-field--full">
+                <label for="rbCoverInput">Gambar Sampul / Ilustrasi (Opsional — JPG/PNG/WebP)</label>
+                <input id="rbCoverInput" type="file" accept="image/jpeg,image/png,image/webp">
+                <span style="font-size: 0.76rem; color: var(--text-muted);">
+                  Jika tidak mengunggah gambar, Ruang Beusare otomatis membuatkan sampul visual unik sesuai judul &amp; kategori.
+                </span>
+                <div id="rbCoverPreviewWrap" style="display: none; margin-top: 8px;">
+                  <img id="rbCoverPreviewImg" alt="Pratinjau gambar sampul" style="width: 100%; max-height: 200px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border);">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 8px;">
+                    <span id="rbCoverInfo" style="font-size: 0.76rem; color: var(--emerald); font-weight: 600;"></span>
+                    <button type="button" id="rbCoverClearBtn" class="btn btn--outline" style="padding: 5px 10px; font-size: 0.76rem;">Hapus Gambar</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rb-field rb-field--full">
+                <label for="rbCoverCaption">Keterangan / Kredit Foto (Opsional)</label>
+                <input id="rbCoverCaption" name="coverCaption" type="text" maxlength="140" placeholder="Contoh: Dokumentasi pribadi / Suasana belajar di Banda Aceh">
+              </div>
+
+              <div class="rb-field rb-field--full">
                 <label for="rbContent">Isi Naskah (Minimal 200 karakter, pisahkan paragraf dengan Enter)</label>
                 <textarea id="rbContent" name="content" maxlength="16000" required placeholder="Tulis atau tempel naskahmu di sini..."></textarea>
               </div>
@@ -1360,6 +1380,7 @@ section[id] {
     </div>
   </footer>
 
+  <script src="assets/cover-helper.js"></script>
   <script src="data/tulisan.js"></script>
   <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -1472,9 +1493,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const cardsHtml = filtered
       .map((a) => {
         const cardClass = useCompact ? "rb-card rb-card--compact" : "rb-card";
+        const coverHtml = window.BeusareCover
+          ? `<a href="tulisan.html?slug=${encodeURIComponent(a.slug)}" data-open-slug="${escapeHtml(a.slug)}" style="display:block;margin-bottom:16px;">${window.BeusareCover.renderCoverHtml(a, { size: "card" })}</a>`
+          : "";
         return `
           <article class="${cardClass}">
             <div>
+              ${coverHtml}
               <div class="rb-card-top">
                 <span class="rb-cat-pill">${escapeHtml(a.categoryLabel)}</span>
                 <span class="rb-meta-time">${escapeHtml(a.date)} &middot; ${escapeHtml(a.readTime)}</span>
@@ -1576,6 +1601,8 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       </div>
 
+      ${window.BeusareCover ? `<div style="margin-bottom: 28px;">${window.BeusareCover.renderCoverHtml(article, { size: "reader" })}</div>` : ""}
+
       <div class="rb-article-body">
         ${paragraphsHtml}
       </div>
@@ -1648,6 +1675,47 @@ document.addEventListener("DOMContentLoaded", () => {
   const tulisanForm = document.getElementById("tulisanForm");
   const rbSubmitBtn = document.getElementById("rbSubmitBtn");
   const rbFormFeedback = document.getElementById("rbFormFeedback");
+  const rbCoverInput = document.getElementById("rbCoverInput");
+  const rbCoverPreviewWrap = document.getElementById("rbCoverPreviewWrap");
+  const rbCoverPreviewImg = document.getElementById("rbCoverPreviewImg");
+  const rbCoverInfo = document.getElementById("rbCoverInfo");
+  const rbCoverClearBtn = document.getElementById("rbCoverClearBtn");
+
+  let compressedCoverDataUrl = "";
+
+  function resetCoverPreview() {
+    compressedCoverDataUrl = "";
+    if (rbCoverInput) rbCoverInput.value = "";
+    if (rbCoverPreviewWrap) rbCoverPreviewWrap.style.display = "none";
+    if (rbCoverPreviewImg) rbCoverPreviewImg.removeAttribute("src");
+    if (rbCoverInfo) rbCoverInfo.textContent = "";
+  }
+
+  if (rbCoverClearBtn) {
+    rbCoverClearBtn.addEventListener("click", resetCoverPreview);
+  }
+
+  if (rbCoverInput && window.BeusareCover) {
+    rbCoverInput.addEventListener("change", async () => {
+      const file = rbCoverInput.files && rbCoverInput.files[0];
+      if (!file) {
+        resetCoverPreview();
+        return;
+      }
+      rbFormFeedback.classList.remove("is-visible", "is-error");
+      try {
+        compressedCoverDataUrl = await window.BeusareCover.compressImage(file, 1200, 0.82);
+        const approxKb = Math.round((compressedCoverDataUrl.length * 3) / 4 / 1024);
+        if (rbCoverPreviewImg) rbCoverPreviewImg.src = compressedCoverDataUrl;
+        if (rbCoverInfo) rbCoverInfo.textContent = `Siap diunggah (~${approxKb} KB, terkompresi otomatis)`;
+        if (rbCoverPreviewWrap) rbCoverPreviewWrap.style.display = "block";
+      } catch (err) {
+        resetCoverPreview();
+        rbFormFeedback.textContent = err.message || "Gagal memproses gambar sampul.";
+        rbFormFeedback.classList.add("is-visible", "is-error");
+      }
+    });
+  }
 
   if (tulisanForm && rbFormFeedback) {
     tulisanForm.addEventListener("submit", async (e) => {
@@ -1664,6 +1732,8 @@ document.addEventListener("DOMContentLoaded", () => {
         author: (fd.get("author") || "").toString().trim(),
         authorRole: (fd.get("authorRole") || "").toString().trim(),
         kontak: (fd.get("kontak") || "").toString().trim(),
+        coverCaption: (fd.get("coverCaption") || "").toString().trim(),
+        coverImageData: compressedCoverDataUrl || undefined,
         content: (fd.get("content") || "").toString().trim()
       };
 
@@ -1690,6 +1760,7 @@ document.addEventListener("DOMContentLoaded", () => {
           `Setelah disetujui, tulisan akan otomatis tayang di beusare.org.`;
         rbFormFeedback.classList.add("is-visible");
         tulisanForm.reset();
+        resetCoverPreview();
       } catch (err) {
         rbFormFeedback.textContent = err.message || "Gagal mengirim naskah. Coba lagi sesaat lagi.";
         rbFormFeedback.classList.add("is-visible", "is-error");

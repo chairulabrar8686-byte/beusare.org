@@ -6,6 +6,7 @@ import {
   estimateReadTime,
   formatDateId,
   getBeusareStore,
+  parseAndValidateImageDataUrl,
   slugify,
   TULISAN_CATEGORY_LABELS,
 } from "./_shared/utils.mts";
@@ -28,6 +29,9 @@ export interface StoredTulisan {
   readTime: string;
   excerpt: string;
   paragraphs: string[];
+  coverImage?: string;
+  coverMediaKey?: string;
+  coverCaption?: string;
   status: TulisanStatus;
   moderationFlags?: string[];
   catatanAdmin?: string;
@@ -37,7 +41,7 @@ export interface StoredTulisan {
 
 type PublicTulisan = Omit<
   StoredTulisan,
-  "kontak" | "key" | "status" | "moderationFlags" | "catatanAdmin" | "reviewedAt"
+  "kontak" | "key" | "coverMediaKey" | "status" | "moderationFlags" | "catatanAdmin" | "reviewedAt"
 >;
 
 function toPublicArticle(item: StoredTulisan): PublicTulisan {
@@ -55,6 +59,8 @@ function toPublicArticle(item: StoredTulisan): PublicTulisan {
     readTime: item.readTime,
     excerpt: item.excerpt,
     paragraphs: item.paragraphs,
+    coverImage: item.coverImage || undefined,
+    coverCaption: item.coverCaption || undefined,
     createdAt: item.createdAt,
   };
 }
@@ -113,6 +119,7 @@ export default async (req: Request, context: Context): Promise<Response> => {
     const authorRole = cleanText(body.authorRole, 90) || "Kontributor Ruang Beusare";
     const origin = cleanText(body.origin, 80);
     const kontak = cleanText(body.kontak, 110);
+    const coverCaption = cleanText(body.coverCaption, 140);
     const rawContent = cleanMultiline(body.content, 16000);
 
     const categoryLabel = TULISAN_CATEGORY_LABELS[category];
@@ -144,7 +151,7 @@ export default async (req: Request, context: Context): Promise<Response> => {
       );
     }
 
-    const safety = checkContentSafety([title, subtitle, author, origin, rawContent]);
+    const safety = checkContentSafety([title, subtitle, author, origin, coverCaption, rawContent]);
     if (safety.blocked) {
       return Response.json(
         {
@@ -163,6 +170,34 @@ export default async (req: Request, context: Context): Promise<Response> => {
     const key = `entry/${now.toISOString().replace(/[:.]/g, "-")}-${rand}`;
     const excerpt = (subtitle || paragraphs[0]).slice(0, 240);
 
+    let coverImage: string | undefined;
+    let coverMediaKey: string | undefined;
+
+    if (typeof body.coverImageData === "string" && body.coverImageData.trim().length > 0) {
+      let parsed;
+      try {
+        parsed = parseAndValidateImageDataUrl(body.coverImageData);
+      } catch (imgErr) {
+        return Response.json(
+          { error: imgErr instanceof Error ? imgErr.message : "Gambar sampul tidak valid." },
+          { status: 400 }
+        );
+      }
+
+      const mediaStore = getBeusareStore(context, "media");
+      coverMediaKey = `cover/${now.getTime()}-${rand}.${parsed.ext}`;
+      try {
+        const bytes = new Uint8Array(parsed.buffer);
+        await mediaStore.set(coverMediaKey, bytes.buffer, {
+          metadata: { contentType: parsed.contentType, articleId: id },
+        });
+        coverImage = `/api/media?key=${encodeURIComponent(coverMediaKey)}`;
+      } catch (err) {
+        console.error("Upload cover image error:", err);
+        return Response.json({ error: "Gagal menyimpan gambar sampul. Coba lagi." }, { status: 500 });
+      }
+    }
+
     const record: StoredTulisan = {
       id,
       slug,
@@ -178,6 +213,9 @@ export default async (req: Request, context: Context): Promise<Response> => {
       readTime: estimateReadTime(paragraphs),
       excerpt,
       paragraphs,
+      coverImage,
+      coverMediaKey,
+      coverCaption: coverCaption || undefined,
       status: "pending", // Wajib disetujui redaksi di Panel Admin sebelum tayang
       moderationFlags: safety.reasons.length > 0 ? safety.reasons : undefined,
       createdAt: now.toISOString(),

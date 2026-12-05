@@ -2,6 +2,7 @@ import type { Config, Context } from "@netlify/functions";
 import {
   cleanText,
   getBeusareStore,
+  parseAndValidateImageDataUrl,
   type StoreKind,
   verifyAdminAuth,
 } from "./_shared/utils.mts";
@@ -162,6 +163,42 @@ export default async (req: Request, context: Context): Promise<Response> => {
         }
         next.status = s;
       }
+
+      if (typeof body.coverCaption === "string") {
+        next.coverCaption = cleanText(body.coverCaption, 140) || undefined;
+      }
+
+      if (body.removeCover === true) {
+        const oldMediaKey = typeof existing.coverMediaKey === "string" ? existing.coverMediaKey : "";
+        if (oldMediaKey.startsWith("cover/")) {
+          const mediaStore = getBeusareStore(context, "media");
+          await mediaStore.delete(oldMediaKey).catch(() => {});
+        }
+        delete next.coverImage;
+        delete next.coverMediaKey;
+      } else if (typeof body.coverImageData === "string" && body.coverImageData.trim().length > 0) {
+        let parsed;
+        try {
+          parsed = parseAndValidateImageDataUrl(body.coverImageData);
+        } catch (imgErr) {
+          return Response.json(
+            { error: imgErr instanceof Error ? imgErr.message : "Gambar sampul tidak valid." },
+            { status: 400, headers: NO_STORE_HEADERS }
+          );
+        }
+        const mediaStore = getBeusareStore(context, "media");
+        const oldMediaKey = typeof existing.coverMediaKey === "string" ? existing.coverMediaKey : "";
+        const newMediaKey = `cover/${Date.now()}-${crypto.randomUUID().slice(0, 6)}.${parsed.ext}`;
+        const bytes = new Uint8Array(parsed.buffer);
+        await mediaStore.set(newMediaKey, bytes.buffer, {
+          metadata: { contentType: parsed.contentType, articleKey: key },
+        });
+        next.coverMediaKey = newMediaKey;
+        next.coverImage = `/api/media?key=${encodeURIComponent(newMediaKey)}`;
+        if (oldMediaKey.startsWith("cover/")) {
+          await mediaStore.delete(oldMediaKey).catch(() => {});
+        }
+      }
     }
 
     try {
@@ -195,6 +232,13 @@ export default async (req: Request, context: Context): Promise<Response> => {
 
     try {
       const store = getBeusareStore(context, type);
+      if (type === "tulisan") {
+        const existing = (await store.get(key, { type: "json" })) as StoredTulisan | null;
+        if (existing?.coverMediaKey && existing.coverMediaKey.startsWith("cover/")) {
+          const mediaStore = getBeusareStore(context, "media");
+          await mediaStore.delete(existing.coverMediaKey).catch(() => {});
+        }
+      }
       await store.delete(key);
       return Response.json({ ok: true, deleted: key }, { status: 200, headers: NO_STORE_HEADERS });
     } catch (err) {
