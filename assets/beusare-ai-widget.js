@@ -16,10 +16,37 @@
   const WELCOME_TEXT =
     "Saleum! Saya **Asisten AI Beusare**. Tanyakan apa saja tentang **beusare.org**, cara gabung **simpul gerakan**, usulan event di **Suara 23 Daerah**, **Beusare Global Class**, atau kirim naskah ke **Ruang Beusare**!";
 
-  // Smart local fallback when opened offline (file://) or while AI Gateway initializes
+  // Smart local fallback when opened offline (file://) or if AI Gateway is temporarily busy
   function getLocalFallbackReply(query) {
-    const q = query.toLowerCase();
+    const q = query.toLowerCase().trim();
 
+    // 1. Specific Flagship Programs (answer ONLY the specific program asked)
+    if (q.includes("turun tangan")) {
+      return "**Beusare Turun Tangan** (Pilar Beusare Peduli) adalah gerakan relawan yang hadir langsung membantu masyarakat di lapangan, termasuk saat situasi bencana dan kondisi darurat.";
+    }
+    if (q.includes("beusare berbagi")) {
+      return "**Beusare Berbagi** (Pilar Beusare Peduli) adalah aksi solidaritas kolektif melalui penyaluran bantuan sosial, pangan, dan pemenuhan kebutuhan dasar warga yang membutuhkan.";
+    }
+    if (q.includes("mengajar")) {
+      return "**Beusare Mengajar** (Pilar Beusare Cerdas) berfokus pada pendampingan belajar, kelas pengayaan, dan kegiatan literasi bagi anak-anak serta pelajar di wilayah yang membutuhkan dukungan.";
+    }
+    if (q.includes("berkarya")) {
+      return "**Beusare Berkarya** (Pilar Beusare Berdaya) adalah program pelatihan keterampilan praktis, kewirausahaan, ekonomi kreatif, dan pendampingan pengembangan potensi ekonomi warga serta UMKM lokal.";
+    }
+    if (q.includes("menanam")) {
+      return "**Beusare Menanam** (Pilar Beusare Lestari) adalah gerakan penghijauan, aksi kebersihan lingkungan, pengelolaan ruang hidup, dan pelestarian alam Aceh secara berkelanjutan.";
+    }
+    if (q.includes("berdiskusi")) {
+      return "**Beusare Berdiskusi** (Pilar Beusare Sinergi) adalah ruang rembuk terbuka bagi masyarakat untuk membahas persoalan daerah secara jernih dan merumuskan solusi bersama.";
+    }
+    if (q.includes("academy")) {
+      return "**Beusare Academy** (Pilar Beusare Sinergi) adalah sekolah singkat kepemimpinan, komunikasi publik, manajemen kegiatan, dan pengembangan kapasitas penggerak komunitas.";
+    }
+    if (q.includes("connect")) {
+      return "**Beusare Connect** (Pilar Beusare Sinergi) adalah jaringan kolaborasi relawan, simpul daerah, dan lintas komunitas se-Aceh untuk memperkuat dampak kerja bersama.";
+    }
+
+    // 2. Beusare Global Class
     if (
       q.includes("global class") ||
       q.includes("bgc") ||
@@ -30,14 +57,14 @@
       q.includes("batch")
     ) {
       return (
-        "**Beusare Global Class — Batch 1** adalah program intensif 1 bulan **100% GRATIS** untuk 30 pemuda/i Aceh (usia 15–25 tahun) dari 23 kab/kota via Zoom Premium.\n\n" +
-        "- **Materi:** 8x kelas praktik speaking (2 tutor Kampung Inggris Pare) + 4x Global Sharing bersama mahasiswa Indonesia di luar negeri + E-Sertifikat resmi.\n" +
-        "- **Syarat:** Follow @beusare_org, komentar & tag 5 teman, share ke 3 grup WA, lalu isi form (login Gmail untuk upload bukti).\n" +
-        "- **Batas Daftar:** 17 Desember 2026 (23.59 WIB) di https://forms.gle/jn5SShsekhTY79Jr7\n" +
-        "- **Linimasa:** 18 Des (Admin) · 20 Des (FGD Speaking ±5–7 menit) · 23 Des (Pengumuman 30 peserta) · 25 Des (TM)."
+        "**Beusare Global Class — Batch 1** adalah program perdana Pilar Beusare Cerdas berupa kelas bahasa Inggris aktif & wawasan global **100% GRATIS** untuk 30 pemuda/i Aceh (usia 15–25 tahun) dari 23 kab/kota via Zoom Premium.\n\n" +
+        "- **Materi 1 Bulan:** 8x kelas praktik speaking bersama 2 tutor Kampung Inggris Pare + 4x Global Sharing bersama mahasiswa Indonesia di luar negeri + E-Sertifikat resmi.\n" +
+        "- **Syarat & Daftar:** Follow @beusare_org, komentar & tag 5 teman di postingan resmi, share ke 3 grup WA, lalu isi form di https://forms.gle/jn5SShsekhTY79Jr7 (login Gmail).\n" +
+        "- **Linimasa Des 2026:** Batas daftar 17 Des (23.59 WIB) · 18 Des (Admin) · 20 Des (FGD Speaking ±5–7 menit) · 23 Des (Pengumuman) · 25 Des (TM)."
       );
     }
 
+    // 3. Suara 23 Daerah
     if (
       q.includes("event") ||
       q.includes("persoalan") ||
@@ -45,17 +72,18 @@
       q.includes("solusi") ||
       q.includes("aspirasi") ||
       q.includes("usulan") ||
+      q.includes("pengaduan") ||
       q.includes("23 daerah") ||
       q.includes("suara 23")
     ) {
       return (
-        "Kamu bisa langsung mengajukan usulan event, persoalan nyata daerah, sekaligus ide solusinya lewat halaman **Suara 23 Daerah** di aspirasi.html!\n\n" +
-        "- **Pilih Daerahmu:** Tersedia seluruh 23 kabupaten/kota di Aceh.\n" +
-        "- **3 Jenis Masukan:** Usulan Event Daerah, Persoalan & Solusi, atau Kolaborasi Komunitas.\n" +
-        "- **Privasi Aman:** Usulan & solusi tampil di Papan Aspirasi publik, sementara kontak WA/emailmu disimpan privat untuk tindak lanjut tim Beusare."
+        "**Suara 23 Daerah** di aspirasi.html adalah ruang bagi warga dari seluruh 23 kabupaten/kota di Aceh untuk mengajukan **Usulan Event Daerah**, **Persoalan & Solusi**, atau **Kolaborasi Komunitas**.\n\n" +
+        "- Setiap kiriman ditinjau terlebih dahulu melalui moderasi tim Beusare agar tetap santun dan bebas spam sebelum tayang di Papan Aspirasi.\n" +
+        "- Kontak WhatsApp/email pengusul disimpan privat hanya untuk tindak lanjut tim simpul Beusare."
       );
     }
 
+    // 4. Ruang Beusare
     if (
       q.includes("tulisan") ||
       q.includes("nulis") ||
@@ -67,13 +95,32 @@
       q.includes("naskah")
     ) {
       return (
-        "**Ruang Beusare** adalah sudut tulisan terbuka bagi warga & pemuda Aceh di tulisan.html.\n\n" +
-        "- **Kategori:** Opini & Gagasan, Pendidikan, Budaya & Sejarah, dan Cerita Daerah.\n" +
-        "- **Syarat Singkat:** Tema seputar Aceh, panjang 400–1.500 kata, karya orisinal, sertakan nama penulis, asal kab/kota, dan bio 1–2 kalimat.\n" +
-        "- **Cara Kirim:** Kirim ke email halo@beusare.org atau WhatsApp Redaksi +62 852-9776-6778 (hak cipta 100% milik penulis)."
+        "**Ruang Beusare** (tulisan.html) adalah sudut tulisan terbuka bagi warga & pemuda Aceh dalam 4 kategori: *Opini & Gagasan*, *Pendidikan*, *Budaya & Sejarah*, dan *Cerita Daerah*.\n\n" +
+        "- **Cara Kirim:** Kamu bisa menulis dan mengirim naskah langsung lewat formulir di tulisan.html (sudah mendukung format Bold, Italic, Subjudul, Kutipan, Justify, dan unggah gambar sampul), atau kirim via email halo@beusare.org / WA +62 852-9776-6778.\n" +
+        "- **Kurasi:** Setiap naskah ditinjau tim Redaksi Beusare sebelum diterbitkan, dan hak cipta tetap 100% milik penulis."
       );
     }
 
+    // 5. Guidance / Confusion ("arahan", "bingung", "mulai dari mana")
+    if (
+      q.includes("arahan") ||
+      q.includes("bingung") ||
+      q.includes("mulai dari mana") ||
+      q.includes("harus gimana") ||
+      q.includes("saran") ||
+      q.includes("rekomendasi")
+    ) {
+      return (
+        "Supaya paling tepat sasaran, kamu bisa pilih jalur yang paling sesuai dengan tujuanmu saat ini:\n\n" +
+        "- **Ingin jadi relawan atau membangun simpul di daerahmu:** daftar langsung lewat formulir di #gabung.\n" +
+        "- **Ingin belajar bahasa Inggris gratis (usia 15–25 tahun):** daftar **Beusare Global Class Batch 1** di #global-class.\n" +
+        "- **Punya usulan kegiatan atau solusi persoalan di kabupatenmu:** sampaikan lewat **Suara 23 Daerah** di aspirasi.html.\n" +
+        "- **Suka menulis opini atau cerita tentang Aceh:** kirim naskahmu ke **Ruang Beusare** di tulisan.html.\n\n" +
+        "Ceritakan saja fokus atau daerahmu, nanti aku bantu arahkan langkah paling praktisnya."
+      );
+    }
+
+    // 6. Join / Simpul Wilayah
     if (
       q.includes("simpul") ||
       q.includes("gabung") ||
@@ -86,12 +133,12 @@
     ) {
       return (
         "Untuk bergabung ke **simpul gerakan Beusare** (terbuka bagi seluruh 23 kabupaten/kota di Aceh maupun diaspora):\n\n" +
-        "- **Struktur Simpul:** Tingkat Provinsi Aceh, Tingkat Kabupaten/Kota, hingga Tingkat Kecamatan/Komunitas.\n" +
         "- **Pilihan Peran:** Relawan Lapangan, Kolaborator Komunitas, Kontributor Gagasan/Pengajar, atau Mitra Program.\n" +
-        "- **Cara Daftar:** Isi Formulir Gabung & Kolaborasi di bagian #gabung pada halaman utama beusare.org (pilih kab/kota, pilar, dan peran), nanti tim simpul wilayah akan menghubungi kamu. Bisa juga koordinasi via halo@beusare.org atau WA +62 852-9776-6778."
+        "- **Cara Daftar:** Isi Formulir Gabung & Kolaborasi langsung di #gabung (pilih kab/kota, pilar yang diminati, dan peran). Data masuk ke tim Beusare dan simpul wilayah akan menghubungimu lewat kontak yang dicantumkan."
       );
     }
 
+    // 7. Pillars & Programs overview
     if (
       q.includes("pilar") ||
       q.includes("program") ||
@@ -99,15 +146,17 @@
       q.includes("fokus")
     ) {
       return (
-        "Beusare bergerak lewat **5 Pilar Program**:\n\n" +
-        "- **Beusare Peduli:** Aksi sosial & kemanusiaan berbasis kebutuhan warga.\n" +
-        "- **Beusare Cerdas:** Pendidikan, literasi & kapasitas pemuda (termasuk Beusare Global Class).\n" +
-        "- **Beusare Berdaya:** Pelatihan UMKM, keterampilan & ekonomi kreatif.\n" +
-        "- **Beusare Sinergi:** Rembuk gagasan, riset & sudut tulisan Ruang Beusare.\n" +
-        "- **Beusare Lestari:** Pelestarian lingkungan & alam Aceh."
+        "Beusare bergerak lewat **5 Pilar** dan **8 Program Unggulan**:\n\n" +
+        "- **Beusare Peduli:** *Beusare Turun Tangan* & *Beusare Berbagi* (sosial & kemanusiaan).\n" +
+        "- **Beusare Cerdas:** *Beusare Mengajar* & *Beusare Global Class* (pendidikan & bahasa).\n" +
+        "- **Beusare Berdaya:** *Beusare Berkarya* (UMKM, keterampilan & ekonomi kreatif).\n" +
+        "- **Beusare Sinergi:** *Beusare Berdiskusi*, *Beusare Academy*, *Beusare Connect*, & *Ruang Beusare*.\n" +
+        "- **Beusare Lestari:** *Beusare Menanam* (lingkungan & alam Aceh).\n\n" +
+        "Mau aku jelaskan lebih detail salah satu program di atas?"
       );
     }
 
+    // 8. Contacts
     if (
       q.includes("kontak") ||
       q.includes("wa") ||
@@ -118,13 +167,14 @@
       q.includes("admin")
     ) {
       return (
-        "Kamu bisa menghubungi tim resmi **beusare.org** lewat:\n\n" +
+        "Kontak resmi **beusare.org**:\n\n" +
         "- **Email:** halo@beusare.org\n" +
         "- **Instagram:** @beusare_org (https://www.instagram.com/beusare_org/)\n" +
         "- **WhatsApp Admin/Redaksi:** +62 852-9776-6778 (https://wa.me/6285297766778)"
       );
     }
 
+    // 9. "Apa itu Beusare?" — concise & strictly on-topic!
     if (
       q.includes("apa itu") ||
       q.includes("tentang") ||
@@ -135,18 +185,15 @@
       q.includes("visi")
     ) {
       return (
-        "**beusare.org** adalah gerakan kolektif masyarakat Aceh yang independen, non-partisan, dan terbuka. Dalam bahasa Aceh, *beusare* berarti **bersama-sama, serempak, dan setara**.\n\n" +
-        "Semboyan kami **\"Dari Kita, Oleh Kita, Untuk Aceh\"** dengan 5 nilai dasar: Kebersamaan (*Meusapat*), Kemandirian, Integritas, Kepedulian, dan Keberlanjutan. Kamu mau tahu soal **simpul gerakan**, **Global Class Batch 1**, atau **Ruang Beusare**?"
+        "**beusare.org** adalah gerakan kolektif masyarakat Aceh yang independen, non-partisan, dan terbuka bagi semua kalangan. Dalam bahasa Aceh, *beusare* berarti **bersama-sama, serempak, dan setara**.\n\n" +
+        "Dengan semboyan **\"Dari Kita, Oleh Kita, Untuk Aceh\"**, Beusare berpegang pada prinsip *meusapat dalam gagasan, bersatu dalam tindakan, dan bermanfaat bagi sesama*, bertumpu pada 5 nilai dasar: Kebersamaan (*Meusapat*), Kemandirian, Integritas, Kepedulian, dan Keberlanjutan."
       );
     }
 
+    // 10. Honest + Universal Fallback when outside official data
     return (
-      "Terima kasih sudah bertanya! Saya bisa membantu menjawab seputar:\n\n" +
-      "- **Apa itu Beusare** & 5 Pilar Program\n" +
-      "- **Cara gabung simpul gerakan** di 23 kab/kota Aceh (#gabung)\n" +
-      "- **Beusare Global Class Batch 1** (100% gratis, daftar di https://forms.gle/jn5SShsekhTY79Jr7)\n" +
-      "- **Ruang Beusare** untuk kirim tulisan tentang Aceh (tulisan.html)\n\n" +
-      "Untuk koordinasi khusus, hubungi halo@beusare.org atau WA +62 852-9776-6778."
+      "Maaf, informasi spesifik untuk pertanyaan tersebut belum tercantum di data resmi Beusare yang saya miliki.\n\n" +
+      "Sebagai langkah paling praktis, jika terkait kegiatan/kolaborasi di daerahmu kamu bisa menyampaikannya lewat aspirasi.html, atau konfirmasi langsung ke tim Beusare melalui halo@beusare.org atau WA +62 852-9776-6778."
     );
   }
 
@@ -745,7 +792,7 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               message: clean,
-              history: history.slice(-6)
+              history: history.slice(-10)
             }),
             signal: controller.signal
           });
