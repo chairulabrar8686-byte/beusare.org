@@ -8,13 +8,13 @@
 
   const QUICK_PROMPTS = [
     "Apa itu Beusare?",
-    "Cara gabung simpul gerakan?",
+    "Cara kolaborasi & hubungi tim",
     "Ajukan event & solusi daerah",
     "Info Beusare Global Class"
   ];
 
   const WELCOME_TEXT =
-    "Saleum! Saya **Asisten AI Beusare**. Tanyakan apa saja tentang **beusare.org**, cara gabung **simpul gerakan**, usulan event di **Suara 23 Daerah**, **Beusare Global Class**, atau kirim naskah ke **Ruang Beusare**!";
+    "Saleum! Saya **Asisten AI Beusare**. Tanyakan apa saja tentang **beusare.org**, cara **kolaborasi & terhubung** dengan tim, usulan event di **Suara 23 Daerah**, **Beusare Global Class**, atau kirim naskah ke **Ruang Beusare**!";
 
   // Smart local fallback when opened offline (file://) or if AI Gateway is temporarily busy
   function getLocalFallbackReply(query) {
@@ -112,29 +112,30 @@
     ) {
       return (
         "Supaya paling tepat sasaran, kamu bisa pilih jalur yang paling sesuai dengan tujuanmu saat ini:\n\n" +
-        "- **Ingin jadi relawan atau membangun simpul di daerahmu:** daftar langsung lewat formulir di #gabung.\n" +
+        "- **Punya usulan event, masalah, atau solusi di daerahmu:** sampaikan lewat **Suara 23 Daerah** di aspirasi.html.\n" +
         "- **Ingin belajar bahasa Inggris gratis (usia 15–25 tahun):** daftar **Beusare Global Class Batch 1** di #global-class.\n" +
-        "- **Punya usulan kegiatan atau solusi persoalan di kabupatenmu:** sampaikan lewat **Suara 23 Daerah** di aspirasi.html.\n" +
-        "- **Suka menulis opini atau cerita tentang Aceh:** kirim naskahmu ke **Ruang Beusare** di tulisan.html.\n\n" +
+        "- **Suka menulis opini atau cerita tentang Aceh:** kirim naskahmu ke **Ruang Beusare** di tulisan.html.\n" +
+        "- **Ingin koordinasi simpul relawan atau kemitraan:** hubungi tim langsung di #kontak (WA +62 852-9776-6778 atau halo@beusare.org).\n\n" +
         "Ceritakan saja fokus atau daerahmu, nanti aku bantu arahkan langkah paling praktisnya."
       );
     }
 
-    // 6. Join / Simpul Wilayah
+    // 6. Join / Simpul Wilayah / Kolaborasi
     if (
       q.includes("simpul") ||
       q.includes("gabung") ||
       q.includes("join") ||
       q.includes("relawan") ||
       q.includes("kolaborasi") ||
+      q.includes("hubungi") ||
       q.includes("daftar") ||
       q.includes("wilayah") ||
       q.includes("kabupaten")
     ) {
       return (
-        "Untuk bergabung ke **simpul gerakan Beusare** (terbuka bagi seluruh 23 kabupaten/kota di Aceh maupun diaspora):\n\n" +
+        "Untuk berkolaborasi atau terhubung dengan **simpul gerakan Beusare** (terbuka bagi 23 kabupaten/kota di Aceh maupun diaspora):\n\n" +
         "- **Pilihan Peran:** Relawan Lapangan, Kolaborator Komunitas, Kontributor Gagasan/Pengajar, atau Mitra Program.\n" +
-        "- **Cara Daftar:** Isi Formulir Gabung & Kolaborasi langsung di #gabung (pilih kab/kota, pilar yang diminati, dan peran). Data masuk ke tim Beusare dan simpul wilayah akan menghubungimu lewat kontak yang dicantumkan."
+        "- **Cara Terhubung:** Buka seksi #kontak untuk langsung berkoordinasi via **WhatsApp (+62 852-9776-6778)**, email **halo@beusare.org**, atau Instagram **@beusare_org**, atau ajukan inisiatif komunitasmu melalui aspirasi.html."
       );
     }
 
@@ -231,7 +232,7 @@
       '<a href="$1">$1</a>'
     );
     html = html.replace(
-      /(^|\s)(#gabung|#global-class|#ruang-beusare|#suara-daerah)\b/g,
+      /(^|\s)(#kontak|#gabung|#global-class|#ruang-beusare|#suara-daerah)\b/g,
       function (_, pre, hash) {
         const isSubPage =
           window.location.pathname.endsWith("tulisan.html") ||

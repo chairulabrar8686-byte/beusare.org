@@ -2582,7 +2582,7 @@ section[id] {
       </nav>
 
       <div class="nav-actions">
-        <a href="#gabung" class="btn btn--primary btn--sm">Gabung Gerakan</a>
+        <a href="#kontak" class="btn btn--primary btn--sm">Hubungi Kami</a>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -2613,7 +2613,7 @@ section[id] {
             <strong>beusare.org</strong> adalah ruang bersama yang independen dan terbuka bagi seluruh masyarakat Aceh untuk bertemu, bertukar gagasan, membangun kepedulian, dan mengambil peran nyata dalam menjawab persoalan bersama.
           </p>
           <div class="hero-cta">
-            <a href="#gabung" class="btn btn--primary">Gabung Jadi Penggerak</a>
+            <a href="#kontak" class="btn btn--primary">Terhubung &amp; Kolaborasi</a>
             <a href="#program" class="btn btn--outline-light">Jelajahi Program</a>
           </div>
         </div>
@@ -3349,15 +3349,16 @@ section[id] {
       </div>
     </section>
 
-    <!-- ==================== GABUNG GERAKAN ==================== -->
-    <section class="section" id="gabung">
+    <!-- ==================== TERHUBUNG & KOLABORASI ==================== -->
+    <span id="gabung" aria-hidden="true"></span>
+    <section class="section" id="kontak">
       <div class="container join-grid">
         <div>
           <div class="kicker">Mari Bergerak Bersama</div>
-          <h2 class="section-title">Ambil Peran dalam Ruang Bersama Beusare.</h2>
+          <h2 class="section-title">Terhubung &amp; Ambil Peran Bersama Beusare.</h2>
           <div class="accent-bar"><span></span><span></span><span></span></div>
           <p class="section-lead">
-            Baik Anda seorang warga yang ingin terjun langsung di lapangan, penggerak komunitas lokal, profesional yang ingin berbagi keahlian, maupun mitra kolaborasi—pintu <strong>beusare.org</strong> selalu terbuka.
+            Baik Anda ingin mengusulkan kegiatan daerah, berbagi tulisan tentang Aceh, mengikuti kelas gratis, maupun membangun kolaborasi komunitas—pintu <strong>beusare.org</strong> selalu terbuka.
           </p>
 
           <div class="join-highlights">
@@ -3372,7 +3373,7 @@ section[id] {
               <span class="join-hl-dot" style="background: var(--gold);"></span>
               <div>
                 <h4>Kolaborasi Berbasis Aksi &amp; Gagasan</h4>
-                <p>Pilih pilar yang paling sesuai dengan kepedulian dan kapasitas yang Anda miliki.</p>
+                <p>Pilih jalur kontribusi yang paling sesuai dengan minat dan kapasitas Anda.</p>
               </div>
             </div>
             <div class="join-hl">
@@ -3386,89 +3387,55 @@ section[id] {
         </div>
 
         <div class="join-form-card">
-          <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; margin-bottom: 6px;">Formulir Gabung &amp; Kolaborasi</h3>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 22px;">Isi data singkat di bawah ini untuk terhubung dengan simpul penggerak di wilayah Anda.</p>
+          <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; margin-bottom: 6px;">Pilih Jalur Partisipasi atau Hubungi Tim</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px;">
+            Langsung masuk ke ruang yang sesuai dengan kebutuhanmu, atau koordinasi langsung dengan tim Beusare.
+          </p>
 
-          <form id="joinForm" method="POST">
-            <p class="sr-only-honeypot" hidden aria-hidden="true">
-              <label>Jangan isi kolom ini: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
-            </p>
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="nama">Nama Lengkap</label>
-                <input id="nama" name="nama" type="text" placeholder="Contoh: Teuku Ardiansyah" required>
+          <div style="display: grid; gap: 11px; margin-bottom: 20px;">
+            <a href="aspirasi.html" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1.5px solid var(--border); transition: border-color 0.15s ease;">
+              <div>
+                <div style="font-family: var(--font-display); font-size: 0.94rem; font-weight: 800; color: var(--navy);">Suara 23 Daerah</div>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">Usulan event daerah, persoalan &amp; solusi, atau kolaborasi komunitas lokal.</div>
               </div>
+              <span style="font-family: var(--font-display); font-weight: 800; color: var(--emerald); flex-shrink: 0;">&rarr;</span>
+            </a>
 
-              <div class="form-group">
-                <label for="kontak">WhatsApp / Email</label>
-                <input id="kontak" name="kontak" type="text" placeholder="08xx-xxxx-xxxx atau email" required>
+            <a href="tulisan.html" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1.5px solid var(--border); transition: border-color 0.15s ease;">
+              <div>
+                <div style="font-family: var(--font-display); font-size: 0.94rem; font-weight: 800; color: var(--navy);">Ruang Beusare</div>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">Kirim opini, esai pendidikan, budaya, dan cerita daerah Aceh.</div>
               </div>
+              <span style="font-family: var(--font-display); font-weight: 800; color: var(--emerald); flex-shrink: 0;">&rarr;</span>
+            </a>
 
-              <div class="form-group">
-                <label for="daerah">Kabupaten / Kota</label>
-                <select id="daerah" name="daerah" required>
-                  <option value="">Pilih wilayah di Aceh...</option>
-                  <option>Kota Banda Aceh</option>
-                  <option>Kabupaten Aceh Besar</option>
-                  <option>Kota Sabang</option>
-                  <option>Kabupaten Pidie</option>
-                  <option>Kabupaten Pidie Jaya</option>
-                  <option>Kabupaten Bireuen</option>
-                  <option>Kota Lhokseumawe</option>
-                  <option>Kabupaten Aceh Utara</option>
-                  <option>Kabupaten Aceh Timur</option>
-                  <option>Kota Langsa</option>
-                  <option>Kabupaten Aceh Tamiang</option>
-                  <option>Kabupaten Bener Meriah</option>
-                  <option>Kabupaten Aceh Tengah</option>
-                  <option>Kabupaten Gayo Lues</option>
-                  <option>Kabupaten Aceh Tenggara</option>
-                  <option>Kabupaten Aceh Jaya</option>
-                  <option>Kabupaten Aceh Barat</option>
-                  <option>Kabupaten Nagan Raya</option>
-                  <option>Kabupaten Aceh Barat Daya</option>
-                  <option>Kabupaten Aceh Selatan</option>
-                  <option>Kota Subulussalam</option>
-                  <option>Kabupaten Aceh Singkil</option>
-                  <option>Kabupaten Simeulue</option>
-                  <option>Diaspora Aceh / Luar Aceh</option>
-                </select>
+            <a href="#global-class" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--gold-soft); border: 1.5px solid rgba(217, 162, 67, 0.55); transition: border-color 0.15s ease;">
+              <div>
+                <div style="font-family: var(--font-display); font-size: 0.94rem; font-weight: 800; color: var(--navy);">Beusare Global Class &mdash; Batch 1</div>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">Kelas bahasa Inggris aktif &amp; wawasan global 100% gratis (usia 15&ndash;25 thn).</div>
               </div>
+              <span style="font-family: var(--font-display); font-weight: 800; color: var(--navy); flex-shrink: 0;">&rarr;</span>
+            </a>
+          </div>
 
-              <div class="form-group">
-                <label for="pilar">Pilar yang Diminati</label>
-                <select id="pilar" name="pilar" required>
-                  <option value="Beusare Peduli">Beusare Peduli (Sosial &amp; Kemanusiaan)</option>
-                  <option value="Beusare Cerdas">Beusare Cerdas (Pendidikan &amp; Literasi)</option>
-                  <option value="Beusare Berdaya">Beusare Berdaya (UMKM &amp; Ekonomi)</option>
-                  <option value="Beusare Sinergi">Beusare Sinergi (Gagasan &amp; Jejaring)</option>
-                  <option value="Beusare Lestari">Beusare Lestari (Lingkungan &amp; Alam)</option>
-                </select>
-              </div>
-
-              <div class="form-group form-group--full">
-                <label for="peran">Bentuk Peran</label>
-                <select id="peran" name="peran" required>
-                  <option value="Relawan Lapangan">Relawan Lapangan &amp; Penggerak Aksi</option>
-                  <option value="Kolaborator Komunitas">Kolaborator Komunitas / Lembaga Lokal</option>
-                  <option value="Kontributor Gagasan &amp; Pengajar">Kontributor Gagasan, Riset, atau Pengajar</option>
-                  <option value="Mitra &amp; Pendukung Program">Mitra &amp; Pendukung Program</option>
-                </select>
-              </div>
-
-              <div class="form-group form-group--full">
-                <label for="pesan">Gagasan atau Keahlian yang Ingin Dibagikan (Opsional)</label>
-                <textarea id="pesan" name="pesan" rows="3" placeholder="Ceritakan singkat ketertarikan, komunitas, atau ide kolaborasi Anda..."></textarea>
+          <div style="border-top: 1px solid var(--border); padding-top: 18px;">
+            <div style="font-family: var(--font-display); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px;">
+              Koordinasi Kemitraan &amp; Simpul Wilayah
+            </div>
+            <div style="display: grid; gap: 10px;">
+              <a href="https://wa.me/6285297766778?text=Saleum%20Tim%20Beusare%2C%20saya%20ingin%20berkoordinasi%20terkait%20kolaborasi%20%2F%20simpul%20wilayah%20beusare.org." target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="width: 100%;">
+                Hubungi via WhatsApp (+62 852-9776-6778)
+              </a>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <a href="mailto:halo@beusare.org?subject=Kolaborasi%20%26%20Koordinasi%20beusare.org" class="btn btn--navy btn--sm" style="width: 100%;">
+                  Email halo@beusare.org
+                </a>
+                <a href="https://www.instagram.com/beusare_org/" target="_blank" rel="noopener noreferrer" class="btn btn--sm" style="width: 100%; background: var(--surface); color: var(--navy); border: 1.5px solid var(--border);">
+                  Instagram @beusare_org
+                </a>
               </div>
             </div>
-
-            <div class="form-submit-row">
-              <span class="form-note">Data dijaga hanya untuk koordinasi gerakan.</span>
-              <button type="submit" class="btn btn--navy">Kirim Pendaftaran</button>
-            </div>
-          </form>
-
-          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -3504,7 +3471,8 @@ section[id] {
           <h4>Kontak &amp; Kolaborasi</h4>
           <ul class="footer-links">
             <li><a href="mailto:halo@beusare.org">halo@beusare.org</a></li>
-            <li><a href="#gabung">Gabung Simpul Wilayah</a></li>
+            <li><a href="https://wa.me/6285297766778" target="_blank" rel="noopener noreferrer">WA +62 852-9776-6778</a></li>
+            <li><a href="#kontak">Hubungi &amp; Kolaborasi</a></li>
             <li><span>Banda Aceh &amp; 23 Kab/Kota Aceh</span></li>
           </ul>
         </div>
@@ -3573,75 +3541,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 3. Volunteer & Collaboration Registration Form
-  const joinForm = document.getElementById("joinForm");
-  const formFeedback = document.getElementById("formFeedback");
-
-  if (joinForm && formFeedback) {
-    joinForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const formData = new FormData(joinForm);
-      const nama = (formData.get("nama") || "").toString().trim();
-      const daerah = (formData.get("daerah") || "").toString().trim();
-      const pilar = (formData.get("pilar") || "").toString().trim();
-      const peran = (formData.get("peran") || "").toString().trim();
-
-      if (!nama || !daerah) return;
-
-      const submitBtn = joinForm.querySelector('button[type="submit"]');
-      const originalBtnText = submitBtn ? submitBtn.textContent : "";
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Mengirim...";
-      }
-      formFeedback.classList.remove("is-visible", "is-error");
-
-      try {
-        const payload = {
-          "bot-field": (formData.get("bot-field") || "").toString(),
-          nama,
-          kontak: (formData.get("kontak") || "").toString().trim(),
-          daerah,
-          pilar,
-          peran,
-          pesan: (formData.get("pesan") || "").toString().trim(),
-        };
-
-        const response = await fetch("/api/gabung", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-
-        const resJson = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          throw new Error(resJson.error || `HTTP ${response.status}`);
-        }
-
-        formFeedback.innerHTML =
-          `<strong>Terima kasih, ${escapeHtml(nama)}!</strong><br>` +
-          `Pendaftaran Anda sebagai <strong>${escapeHtml(peran)}</strong> untuk wilayah <strong>${escapeHtml(daerah)}</strong> ` +
-          `(fokus <em>${escapeHtml(pilar)}</em>) telah berhasil dikirim. ` +
-          `Tim simpul wilayah Beusare akan segera menghubungi Anda melalui kontak yang dicantumkan.`;
-        formFeedback.classList.add("is-visible");
-        joinForm.reset();
-      } catch (err) {
-        const errMsg = err && err.message && !err.message.startsWith("HTTP ")
-          ? escapeHtml(err.message)
-          : `Silakan coba lagi beberapa saat, atau hubungi kami langsung di <a href="mailto:halo@beusare.org" style="text-decoration: underline; font-weight: 600;">halo@beusare.org</a>.`;
-        formFeedback.innerHTML =
-          `<strong>Maaf, pengiriman belum berhasil.</strong><br>${errMsg}`;
-        formFeedback.classList.add("is-visible", "is-error");
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
-        }
-      }
-    });
-  }
-
-  // 4. Top Announcement Bar Dismiss
+  // 3. Top Announcement Bar Dismiss
   const promoBar = document.getElementById("promoBar");
   const promoBarClose = document.getElementById("promoBarClose");
   if (promoBar && promoBarClose) {

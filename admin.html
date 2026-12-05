@@ -736,7 +736,7 @@ a { color: inherit; text-decoration: none; }
       <span class="login-badge">Khusus Pengurus Beusare</span>
       <h1>Panel Admin &amp; Moderasi</h1>
       <p>
-        Kelola pendaftar relawan, setujui aspirasi 23 kabupaten/kota sebelum tayang, dan kurasi tulisan Ruang Beusare.
+        Setujui aspirasi 23 kabupaten/kota sebelum tayang, pantau progres tindak lanjut, serta kurasi dan edit tulisan Ruang Beusare.
       </p>
 
       <form id="loginForm">
@@ -778,11 +778,6 @@ a { color: inherit; text-decoration: none; }
     <main class="container">
       <!-- KPI Summary -->
       <section class="stats-grid" id="statsGrid">
-        <div class="stat-card">
-          <div class="stat-label">Pendaftar Gabung</div>
-          <div class="stat-value" id="statGabungTotal">0</div>
-          <div class="stat-sub"><strong id="statGabungBaru">0</strong> pendaftar baru belum dihubungi</div>
-        </div>
         <div class="stat-card stat-card--accent">
           <div class="stat-label">Aspirasi Menunggu</div>
           <div class="stat-value" id="statAspirasiPending">0</div>
@@ -796,17 +791,18 @@ a { color: inherit; text-decoration: none; }
         <div class="stat-card stat-card--accent">
           <div class="stat-label">Tulisan Menunggu</div>
           <div class="stat-value" id="statTulisanPending">0</div>
-          <div class="stat-sub"><strong id="statTulisanApproved">0</strong> naskah sudah terbit</div>
+          <div class="stat-sub">Menunggu kurasi &amp; edit Redaksi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tulisan Terbit</div>
+          <div class="stat-value" id="statTulisanApproved">0</div>
+          <div class="stat-sub">Dari total <strong id="statTulisanTotal">0</strong> naskah Ruang Beusare</div>
         </div>
       </section>
 
       <!-- Tabs -->
       <nav class="tabs-bar" role="tablist" aria-label="Kategori data admin">
-        <button type="button" class="tab-btn is-active" data-tab="gabung" role="tab">
-          <span>Pendaftar Gabung</span>
-          <span class="tab-badge" id="badgeGabung">0</span>
-        </button>
-        <button type="button" class="tab-btn" data-tab="aspirasi" role="tab">
+        <button type="button" class="tab-btn is-active" data-tab="aspirasi" role="tab">
           <span>Moderasi Suara 23 Daerah</span>
           <span class="tab-badge tab-badge--alert" id="badgeAspirasiPending">0 pending</span>
         </button>
@@ -931,7 +927,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const toastEl = document.getElementById("toast");
 
   let adminToken = sessionStorage.getItem(SESSION_KEY) || "";
-  let activeTab = "gabung";
+  let activeTab = "aspirasi";
   let state = {
     stats: {},
     gabung: [],
@@ -1058,15 +1054,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderStats() {
     const s = state.stats || {};
-    document.getElementById("statGabungTotal").textContent = String(s.gabungTotal || 0);
-    document.getElementById("statGabungBaru").textContent = String(s.gabungBaru || 0);
     document.getElementById("statAspirasiPending").textContent = String(s.aspirasiPending || 0);
     document.getElementById("statAspirasiApproved").textContent = String(s.aspirasiApproved || 0);
     document.getElementById("statAspirasiTotal").textContent = String(s.aspirasiTotal || 0);
     document.getElementById("statTulisanPending").textContent = String(s.tulisanPending || 0);
     document.getElementById("statTulisanApproved").textContent = String(s.tulisanApproved || 0);
+    document.getElementById("statTulisanTotal").textContent = String(s.tulisanTotal ?? (state.tulisan || []).length);
 
-    document.getElementById("badgeGabung").textContent = String(s.gabungTotal || 0);
     document.getElementById("badgeAspirasiPending").textContent = `${s.aspirasiPending || 0} pending`;
     document.getElementById("badgeTulisanPending").textContent = `${s.tulisanPending || 0} pending`;
   }
