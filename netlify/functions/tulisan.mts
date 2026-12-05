@@ -1,12 +1,16 @@
 import type { Config, Context } from "@netlify/functions";
 import {
+  ALLOWED_FONT_STYLES,
+  ALLOWED_TEXT_ALIGNS,
   checkContentSafety,
   cleanMultiline,
   cleanText,
   estimateReadTime,
   formatDateId,
   getBeusareStore,
+  htmlToParagraphs,
   parseAndValidateImageDataUrl,
+  sanitizeRichHtml,
   slugify,
   TULISAN_CATEGORY_LABELS,
 } from "./_shared/utils.mts";
@@ -29,6 +33,9 @@ export interface StoredTulisan {
   readTime: string;
   excerpt: string;
   paragraphs: string[];
+  contentHtml?: string;
+  fontStyle?: string;
+  textAlign?: string;
   coverImage?: string;
   coverMediaKey?: string;
   coverCaption?: string;
@@ -59,6 +66,9 @@ function toPublicArticle(item: StoredTulisan): PublicTulisan {
     readTime: item.readTime,
     excerpt: item.excerpt,
     paragraphs: item.paragraphs,
+    contentHtml: item.contentHtml || undefined,
+    fontStyle: item.fontStyle || "sans",
+    textAlign: item.textAlign || "justify",
     coverImage: item.coverImage || undefined,
     coverCaption: item.coverCaption || undefined,
     createdAt: item.createdAt,
@@ -120,6 +130,12 @@ export default async (req: Request, context: Context): Promise<Response> => {
     const origin = cleanText(body.origin, 80);
     const kontak = cleanText(body.kontak, 110);
     const coverCaption = cleanText(body.coverCaption, 140);
+    const rawFontStyle = cleanText(body.fontStyle, 20).toLowerCase();
+    const rawTextAlign = cleanText(body.textAlign, 20).toLowerCase();
+    const fontStyle = ALLOWED_FONT_STYLES.has(rawFontStyle) ? rawFontStyle : "sans";
+    const textAlign = ALLOWED_TEXT_ALIGNS.has(rawTextAlign) ? rawTextAlign : "justify";
+
+    const rawHtml = typeof body.contentHtml === "string" ? sanitizeRichHtml(body.contentHtml, 45000) : "";
     const rawContent = cleanMultiline(body.content, 16000);
 
     const categoryLabel = TULISAN_CATEGORY_LABELS[category];
@@ -139,19 +155,22 @@ export default async (req: Request, context: Context): Promise<Response> => {
       return Response.json({ error: "Kontak WhatsApp atau email wajib diisi (disimpan privat)." }, { status: 400 });
     }
 
-    const paragraphs = rawContent
-      .split(/\n{2,}|\n/)
-      .map((p) => p.replace(/\s+/g, " ").trim())
-      .filter((p) => p.length > 0);
+    const paragraphs = rawHtml
+      ? htmlToParagraphs(rawHtml)
+      : rawContent
+          .split(/\n{2,}|\n/)
+          .map((p) => p.replace(/\s+/g, " ").trim())
+          .filter((p) => p.length > 0);
 
-    if (rawContent.length < 200 || paragraphs.length < 1) {
+    const plainTextLength = paragraphs.join(" ").length;
+    if (plainTextLength < 200 || paragraphs.length < 1) {
       return Response.json(
         { error: "Isi tulisan minimal 200 karakter agar layak ditinjau redaksi Ruang Beusare." },
         { status: 400 }
       );
     }
 
-    const safety = checkContentSafety([title, subtitle, author, origin, coverCaption, rawContent]);
+    const safety = checkContentSafety([title, subtitle, author, origin, coverCaption, paragraphs.join("\n")]);
     if (safety.blocked) {
       return Response.json(
         {
@@ -213,6 +232,9 @@ export default async (req: Request, context: Context): Promise<Response> => {
       readTime: estimateReadTime(paragraphs),
       excerpt,
       paragraphs,
+      contentHtml: rawHtml || undefined,
+      fontStyle,
+      textAlign,
       coverImage,
       coverMediaKey,
       coverCaption: coverCaption || undefined,

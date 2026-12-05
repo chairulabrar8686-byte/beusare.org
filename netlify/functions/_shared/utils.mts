@@ -61,6 +61,87 @@ export const TULISAN_CATEGORY_LABELS: Record<string, string> = {
   daerah: "Cerita Daerah",
 };
 
+export const ALLOWED_FONT_STYLES = new Set(["sans", "serif", "display"]);
+export const ALLOWED_TEXT_ALIGNS = new Set(["justify", "left"]);
+
+const ALLOWED_HTML_TAGS = new Set([
+  "p",
+  "br",
+  "strong",
+  "b",
+  "em",
+  "i",
+  "u",
+  "h2",
+  "h3",
+  "blockquote",
+  "ul",
+  "ol",
+  "li",
+  "div",
+  "span",
+]);
+
+const VOID_HTML_TAGS = new Set(["br"]);
+
+export function sanitizeRichHtml(raw: unknown, maxLen = 45000): string {
+  if (typeof raw !== "string") return "";
+  let html = raw.slice(0, maxLen);
+
+  // Strip dangerous container tags and their entire contents
+  html = html.replace(/<(script|style|iframe|object|embed|svg|math|noscript)[^>]*>[\s\S]*?<\/\1>/gi, "");
+  html = html.replace(/<!--[\s\S]*?-->/g, "");
+
+  // Normalize every remaining HTML tag against strict allowlist
+  html = html.replace(/<\s*(\/?)\s*([a-z0-9]+)([^>]*)>/gi, (_match, slash: string, rawTag: string, attrs: string) => {
+    const tag = rawTag.toLowerCase();
+    if (!ALLOWED_HTML_TAGS.has(tag)) return "";
+    if (slash) {
+      return VOID_HTML_TAGS.has(tag) ? "" : `</${tag}>`;
+    }
+    if (VOID_HTML_TAGS.has(tag)) return "<br>";
+
+    // Only allow safe text-align inside style attribute
+    let safeAttr = "";
+    const styleMatch = attrs.match(/\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+    if (styleMatch) {
+      const styleBody = styleMatch[1] || styleMatch[2] || "";
+      const alignMatch = styleBody.match(/\btext-align\s*:\s*(left|center|right|justify)\b/i);
+      if (alignMatch) {
+        safeAttr = ` style="text-align:${alignMatch[1].toLowerCase()};"`;
+      }
+    } else {
+      const alignAttr = attrs.match(/\balign\s*=\s*(?:"(left|center|right|justify)"|'(left|center|right|justify)'|(left|center|right|justify))/i);
+      if (alignAttr) {
+        const val = (alignAttr[1] || alignAttr[2] || alignAttr[3] || "").toLowerCase();
+        safeAttr = ` style="text-align:${val};"`;
+      }
+    }
+
+    return `<${tag}${safeAttr}>`;
+  });
+
+  return html.trim();
+}
+
+export function htmlToParagraphs(html: string): string[] {
+  const withBreaks = html
+    .replace(/<\s*br\s*\/?>/gi, "\n")
+    .replace(/<\/\s*(p|div|h2|h3|blockquote|li)\s*>/gi, "\n\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'");
+
+  return withBreaks
+    .split(/\n{2,}|\n/)
+    .map((p) => p.replace(/\s+/g, " ").trim())
+    .filter((p) => p.length > 0);
+}
+
 export type StoreKind = "aspirasi" | "gabung" | "tulisan" | "media";
 
 export function getBeusareStore(context: Context, kind: StoreKind) {

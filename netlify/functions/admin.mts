@@ -1,9 +1,15 @@
 import type { Config, Context } from "@netlify/functions";
 import {
+  ALLOWED_FONT_STYLES,
+  ALLOWED_TEXT_ALIGNS,
   cleanText,
+  estimateReadTime,
   getBeusareStore,
+  htmlToParagraphs,
   parseAndValidateImageDataUrl,
+  sanitizeRichHtml,
   type StoreKind,
+  TULISAN_CATEGORY_LABELS,
   verifyAdminAuth,
 } from "./_shared/utils.mts";
 import type { AspirasiProgress, AspirasiStatus, StoredAspirasi } from "./aspirasi.mts";
@@ -166,6 +172,60 @@ export default async (req: Request, context: Context): Promise<Response> => {
 
       if (typeof body.coverCaption === "string") {
         next.coverCaption = cleanText(body.coverCaption, 140) || undefined;
+      }
+
+      if (typeof body.title === "string") {
+        const t = cleanText(body.title, 150);
+        if (t.length < 4) {
+          return Response.json({ error: "Judul tulisan minimal 4 karakter." }, { status: 400, headers: NO_STORE_HEADERS });
+        }
+        next.title = t;
+      }
+      if (typeof body.subtitle === "string") {
+        const sub = cleanText(body.subtitle, 240);
+        next.subtitle = sub;
+        if (sub) next.excerpt = sub;
+      }
+      if (typeof body.category === "string") {
+        const cat = cleanText(body.category, 30).toLowerCase();
+        const label = TULISAN_CATEGORY_LABELS[cat];
+        if (!label) {
+          return Response.json({ error: "Kategori tulisan tidak valid." }, { status: 400, headers: NO_STORE_HEADERS });
+        }
+        next.category = cat;
+        next.categoryLabel = label;
+      }
+      if (typeof body.author === "string") {
+        const a = cleanText(body.author, 80);
+        if (a.length >= 2) next.author = a;
+      }
+      if (typeof body.authorRole === "string") {
+        next.authorRole = cleanText(body.authorRole, 90) || "Kontributor Ruang Beusare";
+      }
+      if (typeof body.origin === "string") {
+        const o = cleanText(body.origin, 80);
+        if (o.length >= 2) next.origin = o;
+      }
+      if (typeof body.fontStyle === "string") {
+        const fs = cleanText(body.fontStyle, 20).toLowerCase();
+        if (ALLOWED_FONT_STYLES.has(fs)) next.fontStyle = fs;
+      }
+      if (typeof body.textAlign === "string") {
+        const ta = cleanText(body.textAlign, 20).toLowerCase();
+        if (ALLOWED_TEXT_ALIGNS.has(ta)) next.textAlign = ta;
+      }
+      if (typeof body.contentHtml === "string") {
+        const cleanedHtml = sanitizeRichHtml(body.contentHtml, 45000);
+        const paras = htmlToParagraphs(cleanedHtml);
+        if (paras.length === 0) {
+          return Response.json({ error: "Isi tulisan tidak boleh kosong." }, { status: 400, headers: NO_STORE_HEADERS });
+        }
+        next.contentHtml = cleanedHtml;
+        next.paragraphs = paras;
+        next.readTime = estimateReadTime(paras);
+        if (!next.subtitle || String(next.subtitle).trim().length === 0) {
+          next.excerpt = paras[0].slice(0, 240);
+        }
       }
 
       if (body.removeCover === true) {

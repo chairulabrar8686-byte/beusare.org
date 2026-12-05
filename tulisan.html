@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
 /* ==========================================================================
    RUANG BEUSARE — Editorial Corner Design System (Matching beusare.org)
@@ -768,13 +768,76 @@ section[id] {
   font-size: 1.06rem;
   color: #1F354D;
   line-height: 1.88;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
-.rb-article-body p {
-  margin-bottom: 22px;
+.rb-article-body.rb-align-left {
+  text-align: left;
 }
 
-.rb-article-body p:first-child::first-letter {
+.rb-article-body.rb-align-justify {
+  text-align: justify;
+}
+
+.rb-article-body.rb-font-sans {
+  font-family: var(--font-body);
+}
+
+.rb-article-body.rb-font-serif {
+  font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
+  font-size: 1.01rem;
+  line-height: 1.95;
+}
+
+.rb-article-body.rb-font-display {
+  font-family: var(--font-display);
+}
+
+.rb-article-body p,
+.rb-article-body div {
+  margin-bottom: 20px;
+}
+
+.rb-article-body h2,
+.rb-article-body h3 {
+  font-family: var(--font-display);
+  color: var(--navy);
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 28px 0 12px;
+  text-align: left;
+}
+
+.rb-article-body h2 { font-size: 1.35rem; }
+.rb-article-body h3 { font-size: 1.15rem; }
+
+.rb-article-body blockquote {
+  margin: 22px 0;
+  padding: 16px 20px;
+  border-left: 4px solid var(--gold);
+  background: var(--gold-soft);
+  border-radius: 0 12px 12px 0;
+  font-style: italic;
+  color: var(--navy);
+}
+
+.rb-article-body ul,
+.rb-article-body ol {
+  margin: 12px 0 22px 26px;
+}
+
+.rb-article-body li {
+  margin-bottom: 8px;
+}
+
+.rb-article-body strong,
+.rb-article-body b {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.rb-article-body > p:first-child::first-letter {
   font-family: var(--font-display);
   font-size: 3.1rem;
   font-weight: 800;
@@ -1323,9 +1386,26 @@ section[id] {
                 <input id="rbCoverCaption" name="coverCaption" type="text" maxlength="140" placeholder="Contoh: Dokumentasi pribadi / Suasana belajar di Banda Aceh">
               </div>
 
+              <div class="rb-field">
+                <label for="rbFontStyle">Pilihan Font Tulisan</label>
+                <select id="rbFontStyle" name="fontStyle">
+                  <option value="sans">Modern Sans (Inter — Bersih &amp; Nyaman)</option>
+                  <option value="serif">Editorial Serif (Merriweather — Nuansa Esai/Koran)</option>
+                  <option value="display">Jakarta Modern (Plus Jakarta Sans)</option>
+                </select>
+              </div>
+
+              <div class="rb-field">
+                <label for="rbTextAlign">Perataan Paragraf</label>
+                <select id="rbTextAlign" name="textAlign">
+                  <option value="justify" selected>Rata Kanan-Kiri (Justify)</option>
+                  <option value="left">Rata Kiri</option>
+                </select>
+              </div>
+
               <div class="rb-field rb-field--full">
-                <label for="rbContent">Isi Naskah (Minimal 200 karakter, pisahkan paragraf dengan Enter)</label>
-                <textarea id="rbContent" name="content" maxlength="16000" required placeholder="Tulis atau tempel naskahmu di sini..."></textarea>
+                <label>Isi Naskah (Minimal 200 karakter — mendukung Bold, Italic, Subjudul, Kutipan, List &amp; Justify)</label>
+                <div id="rbEditorMount"></div>
               </div>
             </div>
 
@@ -1381,6 +1461,7 @@ section[id] {
   </footer>
 
   <script src="assets/cover-helper.js"></script>
+  <script src="assets/editor-helper.js"></script>
   <script src="data/tulisan.js"></script>
   <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -1571,9 +1652,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const shareUrl = window.location.href;
     const waText = encodeURIComponent(`Baca tulisan di Ruang Beusare: "${article.title}" — ${shareUrl}`);
 
-    const paragraphsHtml = (article.paragraphs || [])
-      .map((p) => `<p>${escapeHtml(p)}</p>`)
-      .join("");
+    const bodyHtml = window.BeusareEditor
+      ? window.BeusareEditor.articleToBodyHtml(article)
+      : (article.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+    const fontClass = `rb-font-${["sans", "serif", "display"].includes(article.fontStyle) ? article.fontStyle : "sans"}`;
+    const alignClass = `rb-align-${article.textAlign === "left" ? "left" : "justify"}`;
 
     readerContent.innerHTML = `
       <a href="tulisan.html" class="rb-back-link" id="backToArchive">&larr; Kembali ke Semua Tulisan di Ruang Beusare</a>
@@ -1603,8 +1686,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       ${window.BeusareCover ? `<div style="margin-bottom: 28px;">${window.BeusareCover.renderCoverHtml(article, { size: "reader" })}</div>` : ""}
 
-      <div class="rb-article-body">
-        ${paragraphsHtml}
+      <div class="rb-article-body ${fontClass} ${alignClass}">
+        ${bodyHtml}
       </div>
 
       <div class="rb-reader-cta">
@@ -1680,6 +1763,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const rbCoverPreviewImg = document.getElementById("rbCoverPreviewImg");
   const rbCoverInfo = document.getElementById("rbCoverInfo");
   const rbCoverClearBtn = document.getElementById("rbCoverClearBtn");
+  const rbFontStyle = document.getElementById("rbFontStyle");
+  const rbTextAlign = document.getElementById("rbTextAlign");
+  const rbEditorMount = document.getElementById("rbEditorMount");
+
+  const rbEditor =
+    rbEditorMount && window.BeusareEditor
+      ? window.BeusareEditor.mount(rbEditorMount, {
+          placeholder: "Tulis atau tempel naskahmu di sini... Gunakan tombol toolbar di atas untuk Bold, Italic, Subjudul, Kutipan, List, atau Justify.",
+          minHeight: 220,
+          initialFont: rbFontStyle ? rbFontStyle.value : "sans",
+          initialAlign: rbTextAlign ? rbTextAlign.value : "justify"
+        })
+      : null;
+
+  if (rbFontStyle && rbEditor) {
+    rbFontStyle.addEventListener("change", () => rbEditor.setFontStyle(rbFontStyle.value));
+  }
+  if (rbTextAlign && rbEditor) {
+    rbTextAlign.addEventListener("change", () => rbEditor.setTextAlign(rbTextAlign.value));
+  }
 
   let compressedCoverDataUrl = "";
 
@@ -1723,6 +1826,15 @@ document.addEventListener("DOMContentLoaded", () => {
       rbFormFeedback.classList.remove("is-visible", "is-error");
 
       const fd = new FormData(tulisanForm);
+      const plainText = rbEditor ? rbEditor.getPlainText() : "";
+      const richHtml = rbEditor ? rbEditor.getHtml() : "";
+
+      if (plainText.length < 200) {
+        rbFormFeedback.textContent = "Isi tulisan minimal 200 karakter agar layak ditinjau redaksi Ruang Beusare.";
+        rbFormFeedback.classList.add("is-visible", "is-error");
+        return;
+      }
+
       const payload = {
         website: (fd.get("website") || "").toString(),
         title: (fd.get("title") || "").toString().trim(),
@@ -1734,7 +1846,10 @@ document.addEventListener("DOMContentLoaded", () => {
         kontak: (fd.get("kontak") || "").toString().trim(),
         coverCaption: (fd.get("coverCaption") || "").toString().trim(),
         coverImageData: compressedCoverDataUrl || undefined,
-        content: (fd.get("content") || "").toString().trim()
+        fontStyle: rbFontStyle ? rbFontStyle.value : "sans",
+        textAlign: rbTextAlign ? rbTextAlign.value : "justify",
+        contentHtml: richHtml,
+        content: plainText
       };
 
       const origText = rbSubmitBtn ? rbSubmitBtn.textContent : "";
@@ -1761,6 +1876,11 @@ document.addEventListener("DOMContentLoaded", () => {
         rbFormFeedback.classList.add("is-visible");
         tulisanForm.reset();
         resetCoverPreview();
+        if (rbEditor) {
+          rbEditor.clear();
+          rbEditor.setFontStyle("sans");
+          rbEditor.setTextAlign("justify");
+        }
       } catch (err) {
         rbFormFeedback.textContent = err.message || "Gagal mengirim naskah. Coba lagi sesaat lagi.";
         rbFormFeedback.classList.add("is-visible", "is-error");

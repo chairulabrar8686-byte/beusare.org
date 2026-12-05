@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
 :root {
   --navy: #152F4B;
@@ -521,10 +521,130 @@ a { color: inherit; text-decoration: none; }
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
-  font-size: 0.9rem;
-  line-height: 1.7;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.article-preview-body p,
+.article-preview-body div { margin-bottom: 12px; }
+.article-preview-body h2,
+.article-preview-body h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--navy);
+  margin: 14px 0 6px;
+  text-align: left;
+}
+.article-preview-body blockquote {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 3.5px solid var(--gold);
+  background: var(--gold-soft);
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+}
+.article-preview-body ul,
+.article-preview-body ol { margin: 8px 0 12px 22px; }
+
+/* Edit Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(14, 33, 54, 0.68);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.is-open { display: flex; }
+
+.modal-card {
+  width: 100%;
+  max-width: 860px;
+  max-height: 92vh;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 24px;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.modal-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.modal-body {
+  padding: 22px 24px;
+  overflow-y: auto;
   display: grid;
+  gap: 14px;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.modal-field--full { grid-column: 1 / -1; }
+
+.modal-field label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.modal-field input,
+.modal-field select {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  color: var(--navy);
+  background: var(--white);
+  outline: none;
+}
+
+.modal-field input:focus,
+.modal-field select:focus { border-color: var(--emerald); }
+
+.modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   gap: 10px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+@media (max-width: 640px) {
+  .modal-grid { grid-template-columns: 1fr; }
 }
 
 .entry-actions {
@@ -713,9 +833,83 @@ a { color: inherit; text-decoration: none; }
     </main>
   </div>
 
+  <!-- ==================== EDIT TULISAN MODAL ==================== -->
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="editModalTitle">Edit Naskah Ruang Beusare</h2>
+        <button type="button" class="btn topbar-btn btn--sm" id="closeEditModalBtn">Tutup &times;</button>
+      </div>
+      <form id="editTulisanForm" style="display: contents;">
+        <div class="modal-body">
+          <input type="hidden" id="editKey">
+          <div class="modal-grid">
+            <div class="modal-field modal-field--full">
+              <label for="editTitle">Judul Tulisan</label>
+              <input id="editTitle" type="text" maxlength="150" required>
+            </div>
+            <div class="modal-field modal-field--full">
+              <label for="editSubtitle">Subjudul / Ringkasan Singkat</label>
+              <input id="editSubtitle" type="text" maxlength="240">
+            </div>
+            <div class="modal-field">
+              <label for="editCategory">Kategori</label>
+              <select id="editCategory">
+                <option value="opini">Opini &amp; Gagasan</option>
+                <option value="pendidikan">Pendidikan</option>
+                <option value="budaya">Budaya &amp; Sejarah</option>
+                <option value="daerah">Cerita Daerah</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label for="editOrigin">Asal Kab/Kota / Domisili</label>
+              <input id="editOrigin" type="text" maxlength="80" required>
+            </div>
+            <div class="modal-field">
+              <label for="editAuthor">Nama Penulis</label>
+              <input id="editAuthor" type="text" maxlength="80" required>
+            </div>
+            <div class="modal-field">
+              <label for="editAuthorRole">Bio Singkat / Profesi</label>
+              <input id="editAuthorRole" type="text" maxlength="90">
+            </div>
+            <div class="modal-field modal-field--full">
+              <label for="editCoverCaption">Keterangan / Kredit Foto</label>
+              <input id="editCoverCaption" type="text" maxlength="140">
+            </div>
+            <div class="modal-field">
+              <label for="editFontStyle">Pilihan Font</label>
+              <select id="editFontStyle">
+                <option value="sans">Modern Sans (Inter)</option>
+                <option value="serif">Editorial Serif (Merriweather)</option>
+                <option value="display">Jakarta Modern (Plus Jakarta Sans)</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label for="editTextAlign">Perataan Paragraf</label>
+              <select id="editTextAlign">
+                <option value="justify">Rata Kanan-Kiri (Justify)</option>
+                <option value="left">Rata Kiri</option>
+              </select>
+            </div>
+            <div class="modal-field modal-field--full">
+              <label>Isi Naskah (Edit langsung teks, Bold, Italic, Underline, H2, Kutipan, List &amp; Justify)</label>
+              <div id="adminEditEditorMount"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn--outline" id="cancelEditBtn">Batal</button>
+          <button type="submit" class="btn btn--primary" id="saveEditBtn">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/cover-helper.js"></script>
+  <script src="assets/editor-helper.js"></script>
   <script>
 document.addEventListener("DOMContentLoaded", () => {
   const SESSION_KEY = "beusare_admin_token_v1";
@@ -1050,7 +1244,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const flagsHtml = (t.moderationFlags || [])
           .map((f) => `<span class="pill pill--flag">Periksa: ${escapeHtml(f)}</span>`)
           .join("");
-        const paragraphsHtml = (t.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+        const bodyPreviewHtml = window.BeusareEditor
+          ? window.BeusareEditor.articleToBodyHtml(t)
+          : (t.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+        const previewFont = window.BeusareEditor ? window.BeusareEditor.fontFamilyFor(t.fontStyle || "sans") : "inherit";
+        const previewAlign = t.textAlign === "left" ? "left" : "justify";
         const coverPreviewHtml = window.BeusareCover
           ? `<div style="margin: 10px 0 12px;">${window.BeusareCover.renderCoverHtml(t, { size: "admin" })}</div>`
           : "";
@@ -1066,6 +1264,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <span class="pill">${escapeHtml(t.categoryLabel)}</span>
                 <span class="pill">${escapeHtml(t.origin)}</span>
                 <span class="pill">${escapeHtml(t.readTime)}</span>
+                <span class="pill">${escapeHtml((t.fontStyle || "sans").toUpperCase())} · ${previewAlign === "justify" ? "Justify" : "Kiri"}</span>
                 ${coverTag}
                 ${flagsHtml}
               </div>
@@ -1092,7 +1291,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             <details class="article-preview">
               <summary>Baca Naskah Lengkap (${(t.paragraphs || []).length} paragraf)</summary>
-              <div class="article-preview-body">${paragraphsHtml}</div>
+              <div class="article-preview-body" style="font-family:${previewFont};text-align:${previewAlign};">${bodyPreviewHtml}</div>
             </details>
 
             <div class="entry-actions">
@@ -1102,6 +1301,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     ? `<button type="button" class="btn btn--primary btn--sm" data-action="patch" data-type="tulisan" data-key="${escapeHtml(t.key)}" data-status="approved">Terbitkan ke Ruang Beusare</button>`
                     : `<a href="tulisan.html?slug=${encodeURIComponent(t.slug)}" target="_blank" rel="noopener" class="btn btn--outline btn--sm">Buka Artikel Live &rarr;</a>`
                 }
+                <button type="button" class="btn btn--navy btn--sm" data-action="edit-tulisan" data-key="${escapeHtml(t.key)}">Edit Tulisan</button>
                 ${
                   t.status !== "rejected"
                     ? `<button type="button" class="btn btn--warn btn--sm" data-action="patch" data-type="tulisan" data-key="${escapeHtml(t.key)}" data-status="rejected">Tolak / Tarik</button>`
@@ -1177,6 +1377,12 @@ document.addEventListener("DOMContentLoaded", () => {
         showToast(err.message || "Gagal menghapus data.");
         btn.disabled = false;
       }
+      return;
+    }
+
+    if (action === "edit-tulisan") {
+      const targetArticle = (state.tulisan || []).find((item) => item.key === key);
+      if (targetArticle) openEditModal(targetArticle);
       return;
     }
 
@@ -1346,6 +1552,98 @@ document.addEventListener("DOMContentLoaded", () => {
     appShell.classList.remove("is-active");
     loginView.style.display = "flex";
     showToast("Anda telah keluar.");
+  });
+
+  // Edit Tulisan Modal Controller
+  const editModal = document.getElementById("editModal");
+  const editTulisanForm = document.getElementById("editTulisanForm");
+  const closeEditModalBtn = document.getElementById("closeEditModalBtn");
+  const cancelEditBtn = document.getElementById("cancelEditBtn");
+  const saveEditBtn = document.getElementById("saveEditBtn");
+  const editFontStyle = document.getElementById("editFontStyle");
+  const editTextAlign = document.getElementById("editTextAlign");
+  const adminEditEditorMount = document.getElementById("adminEditEditorMount");
+
+  const adminEditor =
+    adminEditEditorMount && window.BeusareEditor
+      ? window.BeusareEditor.mount(adminEditEditorMount, {
+          placeholder: "Edit isi tulisan di sini...",
+          minHeight: 260,
+          initialFont: "sans",
+          initialAlign: "justify"
+        })
+      : null;
+
+  if (editFontStyle && adminEditor) {
+    editFontStyle.addEventListener("change", () => adminEditor.setFontStyle(editFontStyle.value));
+  }
+  if (editTextAlign && adminEditor) {
+    editTextAlign.addEventListener("change", () => adminEditor.setTextAlign(editTextAlign.value));
+  }
+
+  function openEditModal(article) {
+    document.getElementById("editKey").value = article.key || "";
+    document.getElementById("editTitle").value = article.title || "";
+    document.getElementById("editSubtitle").value = article.subtitle || "";
+    document.getElementById("editCategory").value = article.category || "opini";
+    document.getElementById("editOrigin").value = article.origin || "";
+    document.getElementById("editAuthor").value = article.author || "";
+    document.getElementById("editAuthorRole").value = article.authorRole || "";
+    document.getElementById("editCoverCaption").value = article.coverCaption || "";
+    editFontStyle.value = article.fontStyle || "sans";
+    editTextAlign.value = article.textAlign || "justify";
+    if (adminEditor) {
+      adminEditor.setFromArticle(article);
+    }
+    editModal.classList.add("is-open");
+  }
+
+  function closeEditModal() {
+    editModal.classList.remove("is-open");
+  }
+
+  closeEditModalBtn.addEventListener("click", closeEditModal);
+  cancelEditBtn.addEventListener("click", closeEditModal);
+  editModal.addEventListener("click", (e) => {
+    if (e.target === editModal) closeEditModal();
+  });
+
+  editTulisanForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const key = document.getElementById("editKey").value;
+    const contentHtml = adminEditor ? adminEditor.getHtml() : "";
+    const plainText = adminEditor ? adminEditor.getPlainText() : "";
+    if (!key || plainText.length < 20) {
+      showToast("Isi tulisan terlalu pendek.");
+      return;
+    }
+
+    saveEditBtn.disabled = true;
+    saveEditBtn.textContent = "Menyimpan...";
+    try {
+      await apiFetch("PATCH", {
+        type: "tulisan",
+        key,
+        title: document.getElementById("editTitle").value.trim(),
+        subtitle: document.getElementById("editSubtitle").value.trim(),
+        category: document.getElementById("editCategory").value,
+        origin: document.getElementById("editOrigin").value.trim(),
+        author: document.getElementById("editAuthor").value.trim(),
+        authorRole: document.getElementById("editAuthorRole").value.trim(),
+        coverCaption: document.getElementById("editCoverCaption").value.trim(),
+        fontStyle: editFontStyle.value,
+        textAlign: editTextAlign.value,
+        contentHtml
+      });
+      closeEditModal();
+      showToast("Perubahan tulisan berhasil disimpan!");
+      await loadDashboard();
+    } catch (err) {
+      showToast(err.message || "Gagal menyimpan perubahan tulisan.");
+    } finally {
+      saveEditBtn.disabled = false;
+      saveEditBtn.textContent = "Simpan Perubahan";
+    }
   });
 
   // Auto-login if session token exists
