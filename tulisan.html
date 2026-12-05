@@ -913,8 +913,98 @@ section[id] {
 
 .rb-submit-channels {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 18px;
+}
+
+.rb-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rb-field--full {
+  grid-column: 1 / -1;
+}
+
+.rb-field label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.rb-field input,
+.rb-field select,
+.rb-field textarea {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  color: var(--navy);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.rb-field input:focus,
+.rb-field select:focus,
+.rb-field textarea:focus {
+  border-color: var(--emerald);
+}
+
+.rb-field textarea {
+  resize: vertical;
+  min-height: 150px;
+  line-height: 1.65;
+}
+
+.rb-form-feedback {
+  display: none;
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: #EAF6F0;
+  border: 1px solid var(--emerald);
+  color: var(--navy);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.rb-form-feedback.is-visible {
+  display: block;
+}
+
+.rb-form-feedback.is-error {
+  background: #FDF2F2;
+  border-color: #C53030;
+  color: #742A2A;
+}
+
+.rb-alt-divider {
+  margin: 20px 0 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .rb-form-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .rb-submit-channels .btn {
@@ -1163,16 +1253,75 @@ section[id] {
         </div>
 
         <aside class="rb-submit-box">
-          <h3>Saluran Pengiriman Naskah</h3>
+          <h3>Kirim Naskah Langsung di Website</h3>
           <p>
-            Kirimkan naskahmu langsung ke Redaksi Beusare melalui Email atau WhatsApp di bawah ini. Tim redaksi akan meninjau dan mengabari sebelum tulisan ditayangkan.
+            Tulisanmu akan masuk antrean kurasi Redaksi Beusare terlebih dahulu. Setelah disetujui, naskah otomatis tayang di Ruang Beusare.
           </p>
 
+          <form id="tulisanForm">
+            <p hidden aria-hidden="true">
+              <label>Website: <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </p>
+            <div class="rb-form-grid">
+              <div class="rb-field rb-field--full">
+                <label for="rbTitle">Judul Tulisan</label>
+                <input id="rbTitle" name="title" type="text" maxlength="150" required placeholder="Contoh: Menjaga Tradisi Literasi dari Warung Kopi ke Ruang Kelas">
+              </div>
+
+              <div class="rb-field rb-field--full">
+                <label for="rbSubtitle">Ringkasan Singkat / Subjudul (Opsional)</label>
+                <input id="rbSubtitle" name="subtitle" type="text" maxlength="240" placeholder="1 kalimat singkat yang menggambarkan isi tulisanmu">
+              </div>
+
+              <div class="rb-field">
+                <label for="rbCategory">Kategori</label>
+                <select id="rbCategory" name="category" required>
+                  <option value="opini">Opini &amp; Gagasan</option>
+                  <option value="pendidikan">Pendidikan</option>
+                  <option value="budaya">Budaya &amp; Sejarah</option>
+                  <option value="daerah">Cerita Daerah</option>
+                </select>
+              </div>
+
+              <div class="rb-field">
+                <label for="rbOrigin">Asal Kab/Kota / Rantau</label>
+                <input id="rbOrigin" name="origin" type="text" maxlength="80" required placeholder="Contoh: Kab. Pidie / Rantau Jakarta">
+              </div>
+
+              <div class="rb-field">
+                <label for="rbAuthor">Nama Penulis</label>
+                <input id="rbAuthor" name="author" type="text" maxlength="80" required placeholder="Nama lengkap atau nama pena">
+              </div>
+
+              <div class="rb-field">
+                <label for="rbAuthorRole">Bio Singkat / Profesi</label>
+                <input id="rbAuthorRole" name="authorRole" type="text" maxlength="90" placeholder="Contoh: Mahasiswa USK / Guru / Relawan">
+              </div>
+
+              <div class="rb-field rb-field--full">
+                <label for="rbKontak">WhatsApp / Email Penulis (Privat)</label>
+                <input id="rbKontak" name="kontak" type="text" maxlength="110" required placeholder="08xx-xxxx-xxxx atau email (hanya dibaca redaksi)">
+              </div>
+
+              <div class="rb-field rb-field--full">
+                <label for="rbContent">Isi Naskah (Minimal 200 karakter, pisahkan paragraf dengan Enter)</label>
+                <textarea id="rbContent" name="content" maxlength="16000" required placeholder="Tulis atau tempel naskahmu di sini..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary" id="rbSubmitBtn" style="width: 100%;">
+              Kirim Naskah untuk Kurasi Redaksi &rarr;
+            </button>
+            <div class="rb-form-feedback" id="rbFormFeedback" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="rb-alt-divider">Atau kirim file Word / Docs lewat saluran alternatif</div>
+
           <div class="rb-submit-channels">
-            <a href="mailto:halo@beusare.org?subject=%5BRuang%20Beusare%5D%20Kiriman%20Tulisan%20-%20Judul%20Tulisan&body=Halo%20Redaksi%20Ruang%20Beusare%2C%0A%0ASaya%20ingin%20mengirimkan%20tulisan%20untuk%20ditayangkan%20di%20Ruang%20Beusare%3A%0A-%20Nama%20Penulis%3A%20%0A-%20Asal%20Kab%2FKota%3A%20%0A-%20Kategori%20(Opini%2FPendidikan%2FBudaya%2FCerita%20Daerah)%3A%20%0A-%20Judul%20Tulisan%3A%20%0A-%20Bio%20Singkat%3A%20%0A%0ANaskah%20terlampir%20%2F%20ditulis%20di%20bawah%20ini%3A%0A" class="btn btn--primary">
+            <a href="mailto:halo@beusare.org?subject=%5BRuang%20Beusare%5D%20Kiriman%20Tulisan%20-%20Judul%20Tulisan&body=Halo%20Redaksi%20Ruang%20Beusare%2C%0A%0ASaya%20ingin%20mengirimkan%20tulisan%20untuk%20ditayangkan%20di%20Ruang%20Beusare%3A%0A-%20Nama%20Penulis%3A%20%0A-%20Asal%20Kab%2FKota%3A%20%0A-%20Kategori%20(Opini%2FPendidikan%2FBudaya%2FCerita%20Daerah)%3A%20%0A-%20Judul%20Tulisan%3A%20%0A-%20Bio%20Singkat%3A%20%0A%0ANaskah%20terlampir%20%2F%20ditulis%20di%20bawah%20ini%3A%0A" class="btn btn--navy">
               Kirim Naskah via Email (halo@beusare.org)
             </a>
-            <a href="https://wa.me/6285297766778?text=Halo%20Redaksi%20Ruang%20Beusare%2C%20saya%20ingin%20mengirimkan%20tulisan%20tentang%20Aceh%20untuk%20beusare.org." target="_blank" rel="noopener noreferrer" class="btn btn--navy">
+            <a href="https://wa.me/6285297766778?text=Halo%20Redaksi%20Ruang%20Beusare%2C%20saya%20ingin%20mengirimkan%20tulisan%20tentang%20Aceh%20untuk%20beusare.org." target="_blank" rel="noopener noreferrer" class="btn btn--outline">
               Kirim / Tanya via WhatsApp Redaksi
             </a>
             <a href="https://www.instagram.com/beusare_org/" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
@@ -1181,7 +1330,7 @@ section[id] {
           </div>
 
           <div class="rb-submit-note">
-            <strong>Catatan Redaksi:</strong> Setiap tulisan yang tayang tetap mencantumkan nama penuh penulis, asal daerah, dan hak cipta sepenuhnya milik penulis.
+            <strong>Catatan Redaksi:</strong> Setiap tulisan melewati kurasi bahasa &amp; keaslian. Nama penulis tetap dicantumkan penuh dan hak cipta sepenuhnya milik penulis.
           </div>
         </aside>
       </div>
@@ -1231,7 +1380,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const categories = window.RUANG_BEUSARE_CATEGORIES || [];
-  const articles = window.RUANG_BEUSARE_ARTICLES || [];
+  let articles = Array.isArray(window.RUANG_BEUSARE_ARTICLES)
+    ? [...window.RUANG_BEUSARE_ARTICLES]
+    : [];
 
   const archiveView = document.getElementById("archiveView");
   const readerView = document.getElementById("readerView");
@@ -1493,6 +1644,90 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // Inline Article Submission Form (queued for Redaksi approval in /admin.html)
+  const tulisanForm = document.getElementById("tulisanForm");
+  const rbSubmitBtn = document.getElementById("rbSubmitBtn");
+  const rbFormFeedback = document.getElementById("rbFormFeedback");
+
+  if (tulisanForm && rbFormFeedback) {
+    tulisanForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      rbFormFeedback.classList.remove("is-visible", "is-error");
+
+      const fd = new FormData(tulisanForm);
+      const payload = {
+        website: (fd.get("website") || "").toString(),
+        title: (fd.get("title") || "").toString().trim(),
+        subtitle: (fd.get("subtitle") || "").toString().trim(),
+        category: (fd.get("category") || "opini").toString(),
+        origin: (fd.get("origin") || "").toString().trim(),
+        author: (fd.get("author") || "").toString().trim(),
+        authorRole: (fd.get("authorRole") || "").toString().trim(),
+        kontak: (fd.get("kontak") || "").toString().trim(),
+        content: (fd.get("content") || "").toString().trim()
+      };
+
+      const origText = rbSubmitBtn ? rbSubmitBtn.textContent : "";
+      if (rbSubmitBtn) {
+        rbSubmitBtn.disabled = true;
+        rbSubmitBtn.textContent = "Mengirim naskah...";
+      }
+
+      try {
+        const res = await fetch("/api/tulisan", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || "Gagal mengirim naskah. Periksa kembali isian formulir.");
+        }
+
+        rbFormFeedback.innerHTML =
+          `<strong>Terima kasih, ${escapeHtml(payload.author)}!</strong><br>` +
+          `Naskah <em>"${escapeHtml(payload.title)}"</em> sudah masuk <strong>antrean kurasi Redaksi Ruang Beusare</strong>. ` +
+          `Setelah disetujui, tulisan akan otomatis tayang di beusare.org.`;
+        rbFormFeedback.classList.add("is-visible");
+        tulisanForm.reset();
+      } catch (err) {
+        rbFormFeedback.textContent = err.message || "Gagal mengirim naskah. Coba lagi sesaat lagi.";
+        rbFormFeedback.classList.add("is-visible", "is-error");
+      } finally {
+        if (rbSubmitBtn) {
+          rbSubmitBtn.disabled = false;
+          rbSubmitBtn.textContent = origText;
+        }
+      }
+    });
+  }
+
+  async function syncPublishedArticles() {
+    if (window.location.protocol === "file:") return;
+    try {
+      const res = await fetch("/api/tulisan", { headers: { Accept: "application/json" } });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !Array.isArray(data.articles) || data.articles.length === 0) return;
+
+      const seen = new Set();
+      const merged = [];
+      for (const item of [...data.articles, ...articles]) {
+        if (!item || !item.slug || seen.has(item.slug)) continue;
+        seen.add(item.slug);
+        merged.push(item);
+      }
+      articles = merged;
+      renderFilters();
+      renderArchive();
+
+      const slug = new URLSearchParams(window.location.search).get("slug");
+      if (slug) {
+        openArticle(slug, false);
+      }
+    } catch {}
+  }
+
   renderFilters();
   renderArchive();
 
@@ -1501,6 +1736,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (initialSlug) {
     openArticle(initialSlug, false);
   }
+
+  syncPublishedArticles();
 });
   </script>
   <script src="assets/beusare-ai-widget.js" defer></script>

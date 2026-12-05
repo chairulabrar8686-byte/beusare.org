@@ -1,11 +1,17 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  command = "mkdir -p dist && cp -r index.html tulisan.html aspirasi.html styles.css script.js assets data dist/"
+  command = "mkdir -p dist && cp -r index.html tulisan.html aspirasi.html admin.html styles.css script.js assets data dist/"
   publish = "dist"
 
 [functions]
   node_bundler = "esbuild"
+
+[[headers]]
+  for = "/admin*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
 
 [[headers]]
   for = "/*"

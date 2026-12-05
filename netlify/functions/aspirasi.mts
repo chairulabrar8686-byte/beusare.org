@@ -1,48 +1,20 @@
 import type { Config, Context } from "@netlify/functions";
-import { getStore } from "@netlify/blobs";
+import {
+  ACEH_23_REGIONS,
+  ALLOWED_JENIS,
+  ALLOWED_PILAR,
+  checkContentSafety,
+  cleanMultiline,
+  cleanText,
+  getBeusareStore,
+} from "./_shared/utils.mts";
 
-const ACEH_23_REGIONS = new Set([
-  "Kota Banda Aceh",
-  "Kabupaten Aceh Besar",
-  "Kota Sabang",
-  "Kabupaten Pidie",
-  "Kabupaten Pidie Jaya",
-  "Kabupaten Bireuen",
-  "Kota Lhokseumawe",
-  "Kabupaten Aceh Utara",
-  "Kabupaten Aceh Timur",
-  "Kota Langsa",
-  "Kabupaten Aceh Tamiang",
-  "Kabupaten Bener Meriah",
-  "Kabupaten Aceh Tengah",
-  "Kabupaten Gayo Lues",
-  "Kabupaten Aceh Tenggara",
-  "Kabupaten Aceh Jaya",
-  "Kabupaten Aceh Barat",
-  "Kabupaten Nagan Raya",
-  "Kabupaten Aceh Barat Daya",
-  "Kabupaten Aceh Selatan",
-  "Kota Subulussalam",
-  "Kabupaten Aceh Singkil",
-  "Kabupaten Simeulue",
-]);
+export type AspirasiStatus = "pending" | "approved" | "rejected";
+export type AspirasiProgress = "menunggu" | "ditinjau" | "dijadwalkan" | "tuntas";
 
-const ALLOWED_JENIS = new Set([
-  "Usulan Event Daerah",
-  "Persoalan & Solusi",
-  "Kolaborasi Komunitas",
-]);
-
-const ALLOWED_PILAR = new Set([
-  "Beusare Peduli",
-  "Beusare Cerdas",
-  "Beusare Berdaya",
-  "Beusare Sinergi",
-  "Beusare Lestari",
-]);
-
-interface StoredAspirasi {
+export interface StoredAspirasi {
   id: string;
+  key?: string;
   daerah: string;
   kecamatan: string;
   jenis: string;
@@ -53,10 +25,18 @@ interface StoredAspirasi {
   nama: string;
   peran: string;
   kontak: string; // Disimpan privat di server, tidak dikirim ke API publik
+  status: AspirasiStatus;
+  progress: AspirasiProgress;
+  moderationFlags?: string[];
+  catatanAdmin?: string;
+  reviewedAt?: string;
   createdAt: string;
 }
 
-type PublicAspirasi = Omit<StoredAspirasi, "kontak">;
+type PublicAspirasi = Omit<
+  StoredAspirasi,
+  "kontak" | "key" | "moderationFlags" | "catatanAdmin" | "reviewedAt"
+>;
 
 function toPublicItem(item: StoredAspirasi): PublicAspirasi {
   return {
@@ -70,28 +50,14 @@ function toPublicItem(item: StoredAspirasi): PublicAspirasi {
     solusi: item.solusi,
     nama: item.nama,
     peran: item.peran,
+    status: item.status || "pending",
+    progress: item.progress || "ditinjau",
     createdAt: item.createdAt,
   };
 }
 
-function getScopedStore(context: Context) {
-  const isProd = context.deploy?.context === "production";
-  const storeName = isProd ? "beusare-aspirasi-23-daerah" : "beusare-aspirasi-preview";
-  return getStore({ name: storeName, consistency: "strong" });
-}
-
-function cleanText(value: unknown, maxLen: number): string {
-  if (typeof value !== "string") return "";
-  return value.replace(/\s+/g, " ").trim().slice(0, maxLen);
-}
-
-function cleanMultiline(value: unknown, maxLen: number): string {
-  if (typeof value !== "string") return "";
-  return value.replace(/\r\n/g, "\n").trim().slice(0, maxLen);
-}
-
 export default async (req: Request, context: Context): Promise<Response> => {
-  const store = getScopedStore(context);
+  const store = getBeusareStore(context, "aspirasi");
 
   if (req.method === "GET") {
     try {
@@ -100,16 +66,19 @@ export default async (req: Request, context: Context): Promise<Response> => {
         .map((b) => b.key)
         .sort()
         .reverse()
-        .slice(0, 60);
+        .slice(0, 120);
 
       const loaded = await Promise.all(
         recentKeys.map(async (key) => {
           const item = (await store.get(key, { type: "json" })) as StoredAspirasi | null;
-          return item ? toPublicItem(item) : null;
+          if (!item) return null;
+          // Hanya tampilkan yang sudah disetujui admin (status === "approved")
+          if (item.status !== "approved") return null;
+          return toPublicItem(item);
         })
       );
 
-      const items = loaded.filter((x): x is PublicAspirasi => x !== null);
+      const items = loaded.filter((x): x is PublicAspirasi => x !== null).slice(0, 60);
       return Response.json(
         { items },
         {
@@ -133,7 +102,7 @@ export default async (req: Request, context: Context): Promise<Response> => {
 
     // Honeypot anti-spam check
     if (typeof body.website === "string" && body.website.trim().length > 0) {
-      return Response.json({ ok: true }, { status: 200 });
+      return Response.json({ ok: true, status: "pending" }, { status: 200 });
     }
 
     const daerah = cleanText(body.daerah, 60);
@@ -172,6 +141,17 @@ export default async (req: Request, context: Context): Promise<Response> => {
       return Response.json({ error: "Kontak WhatsApp atau email wajib diisi (disimpan privat)." }, { status: 400 });
     }
 
+    const safety = checkContentSafety([judul, persoalan, solusi, nama, kecamatan]);
+    if (safety.blocked) {
+      return Response.json(
+        {
+          error:
+            "Kiriman tidak dapat diproses karena terdeteksi bahasa tidak pantas atau spam. Mohon gunakan bahasa yang santun dan konstruktif.",
+        },
+        { status: 400 }
+      );
+    }
+
     const now = new Date();
     const rand = crypto.randomUUID().slice(0, 8);
     const id = `${now.getTime()}-${rand}`;
@@ -189,6 +169,9 @@ export default async (req: Request, context: Context): Promise<Response> => {
       nama,
       peran,
       kontak,
+      status: "pending", // Wajib disetujui admin sebelum tampil ke publik
+      progress: "menunggu",
+      moderationFlags: safety.reasons.length > 0 ? safety.reasons : undefined,
       createdAt: now.toISOString(),
     };
 
@@ -199,6 +182,7 @@ export default async (req: Request, context: Context): Promise<Response> => {
           daerah,
           jenis,
           pilar,
+          status: "pending",
           createdAt: record.createdAt,
         },
       });
@@ -208,7 +192,12 @@ export default async (req: Request, context: Context): Promise<Response> => {
       }
 
       return Response.json(
-        { ok: true, item: toPublicItem(record) },
+        {
+          ok: true,
+          status: "pending",
+          message:
+            "Usulan Anda telah diterima dan masuk antrean peninjauan tim moderasi Beusare sebelum ditampilkan di Papan Aspirasi.",
+        },
         {
           status: 201,
           headers: { "Cache-Control": "no-store" },

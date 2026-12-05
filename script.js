@@ -71,14 +71,25 @@ document.addEventListener("DOMContentLoaded", () => {
       formFeedback.classList.remove("is-visible", "is-error");
 
       try {
-        const response = await fetch("/", {
+        const payload = {
+          "bot-field": (formData.get("bot-field") || "").toString(),
+          nama,
+          kontak: (formData.get("kontak") || "").toString().trim(),
+          daerah,
+          pilar,
+          peran,
+          pesan: (formData.get("pesan") || "").toString().trim(),
+        };
+
+        const response = await fetch("/api/gabung", {
           method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams(formData).toString(),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
         });
 
+        const resJson = await response.json().catch(() => ({}));
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
+          throw new Error(resJson.error || `HTTP ${response.status}`);
         }
 
         formFeedback.innerHTML =
@@ -89,10 +100,11 @@ document.addEventListener("DOMContentLoaded", () => {
         formFeedback.classList.add("is-visible");
         joinForm.reset();
       } catch (err) {
+        const errMsg = err && err.message && !err.message.startsWith("HTTP ")
+          ? escapeHtml(err.message)
+          : `Silakan coba lagi beberapa saat, atau hubungi kami langsung di <a href="mailto:halo@beusare.org" style="text-decoration: underline; font-weight: 600;">halo@beusare.org</a>.`;
         formFeedback.innerHTML =
-          `<strong>Maaf, pengiriman belum berhasil.</strong><br>` +
-          `Silakan coba lagi beberapa saat, atau hubungi kami langsung di ` +
-          `<a href="mailto:halo@beusare.org" style="text-decoration: underline; font-weight: 600;">halo@beusare.org</a>.`;
+          `<strong>Maaf, pengiriman belum berhasil.</strong><br>${errMsg}`;
         formFeedback.classList.add("is-visible", "is-error");
       } finally {
         if (submitBtn) {

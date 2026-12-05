@@ -3389,9 +3389,7 @@ section[id] {
           <h3 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; margin-bottom: 6px;">Formulir Gabung &amp; Kolaborasi</h3>
           <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 22px;">Isi data singkat di bawah ini untuk terhubung dengan simpul penggerak di wilayah Anda.</p>
 
-          <form id="joinForm" name="gabung-beusare" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-            <input type="hidden" name="form-name" value="gabung-beusare">
-            <input type="hidden" name="subject" value="Pendaftaran Baru Beusare — %{formName} (#%{submissionId})">
+          <form id="joinForm" method="POST">
             <p class="sr-only-honeypot" hidden aria-hidden="true">
               <label>Jangan isi kolom ini: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
             </p>
@@ -3598,14 +3596,25 @@ document.addEventListener("DOMContentLoaded", () => {
       formFeedback.classList.remove("is-visible", "is-error");
 
       try {
-        const response = await fetch("/", {
+        const payload = {
+          "bot-field": (formData.get("bot-field") || "").toString(),
+          nama,
+          kontak: (formData.get("kontak") || "").toString().trim(),
+          daerah,
+          pilar,
+          peran,
+          pesan: (formData.get("pesan") || "").toString().trim(),
+        };
+
+        const response = await fetch("/api/gabung", {
           method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams(formData).toString(),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
         });
 
+        const resJson = await response.json().catch(() => ({}));
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
+          throw new Error(resJson.error || `HTTP ${response.status}`);
         }
 
         formFeedback.innerHTML =
@@ -3616,10 +3625,11 @@ document.addEventListener("DOMContentLoaded", () => {
         formFeedback.classList.add("is-visible");
         joinForm.reset();
       } catch (err) {
+        const errMsg = err && err.message && !err.message.startsWith("HTTP ")
+          ? escapeHtml(err.message)
+          : `Silakan coba lagi beberapa saat, atau hubungi kami langsung di <a href="mailto:halo@beusare.org" style="text-decoration: underline; font-weight: 600;">halo@beusare.org</a>.`;
         formFeedback.innerHTML =
-          `<strong>Maaf, pengiriman belum berhasil.</strong><br>` +
-          `Silakan coba lagi beberapa saat, atau hubungi kami langsung di ` +
-          `<a href="mailto:halo@beusare.org" style="text-decoration: underline; font-weight: 600;">halo@beusare.org</a>.`;
+          `<strong>Maaf, pengiriman belum berhasil.</strong><br>${errMsg}`;
         formFeedback.classList.add("is-visible", "is-error");
       } finally {
         if (submitBtn) {
@@ -3692,10 +3702,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 7. Ruang Beusare Homepage Sync (loads latest featured article from data/tulisan.js)
+  // 7. Ruang Beusare Homepage Sync (merges approved API articles + static data/tulisan.js)
   const rbHomeLead = document.getElementById("rbHomeLead");
-  if (rbHomeLead && Array.isArray(window.RUANG_BEUSARE_ARTICLES) && window.RUANG_BEUSARE_ARTICLES.length > 0) {
-    const latest = window.RUANG_BEUSARE_ARTICLES[0];
+  function renderHomeLead(latest) {
+    if (!rbHomeLead || !latest) return;
     const initials = String(latest.author || "RB")
       .split(/\s+/)
       .filter(Boolean)
@@ -3725,6 +3735,23 @@ document.addEventListener("DOMContentLoaded", () => {
         <a href="${articleHref}" class="btn btn--primary btn--sm">Baca Lengkap &rarr;</a>
       </div>
     `;
+  }
+
+  if (rbHomeLead) {
+    const staticArticles = Array.isArray(window.RUANG_BEUSARE_ARTICLES) ? window.RUANG_BEUSARE_ARTICLES : [];
+    if (staticArticles.length > 0) {
+      renderHomeLead(staticArticles[0]);
+    }
+    if (window.location.protocol !== "file:") {
+      fetch("/api/tulisan", { headers: { Accept: "application/json" } })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && Array.isArray(data.articles) && data.articles.length > 0) {
+            renderHomeLead(data.articles[0]);
+          }
+        })
+        .catch(() => {});
+    }
   }
 
   function escapeHtml(str) {

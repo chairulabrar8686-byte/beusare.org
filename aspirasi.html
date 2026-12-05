@@ -1016,8 +1016,11 @@ section[id], div[id] {
 
             <div class="sd-submit-row">
               <button type="submit" class="btn btn--primary" id="sdSubmitBtn" style="width: 100%;">
-                Kirim Usulan &amp; Solusi ke Papan Aspirasi &rarr;
+                Kirim Usulan &amp; Solusi untuk Ditinjau &rarr;
               </button>
+              <span class="sd-privacy-note" style="display: block; margin-top: 8px; text-align: center;">
+                Setiap kiriman melalui moderasi tim Beusare agar ruang publik tetap santun, bebas spam, dan konstruktif.
+              </span>
               <div class="sd-feedback" id="sdFeedback" role="status" aria-live="polite"></div>
             </div>
           </form>
@@ -1263,17 +1266,28 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const progressLabels = {
+      ditinjau: { text: "Ditinjau Tim", bg: "#EEF4FA", color: "#152F4B" },
+      dijadwalkan: { text: "Dijadwalkan", bg: "#FBF4E6", color: "#8C5D0A" },
+      tuntas: { text: "Tuntas", bg: "#EAF6F0", color: "#146042" }
+    };
+
     boardList.innerHTML = filtered
       .map((item) => {
         const loc = item.kecamatan
           ? `${item.daerah} · ${item.kecamatan}`
           : item.daerah;
+        const prog = progressLabels[item.progress];
+        const progBadge = prog
+          ? `<span class="sd-badge" style="background:${prog.bg};color:${prog.color};">${escapeHtml(prog.text)}</span>`
+          : "";
         return `
           <article class="sd-card">
             <div class="sd-card-badges">
               <span class="sd-badge sd-badge--region">${escapeHtml(loc)}</span>
               <span class="sd-badge sd-badge--jenis">${escapeHtml(item.jenis)}</span>
               <span class="sd-badge sd-badge--pilar">${escapeHtml(item.pilar)}</span>
+              ${progBadge}
             </div>
             <h3>${escapeHtml(item.judul)}</h3>
             <div class="sd-block sd-block--issue">
@@ -1349,10 +1363,8 @@ document.addEventListener("DOMContentLoaded", () => {
     submitBtn.textContent = "Mengirim usulan...";
 
     try {
-      let savedItem = null;
-
       if (window.location.protocol === "file:") {
-        savedItem = {
+        const localItem = {
           id: String(Date.now()),
           daerah: payload.daerah,
           kecamatan: payload.kecamatan,
@@ -1363,9 +1375,10 @@ document.addEventListener("DOMContentLoaded", () => {
           solusi: payload.solusi,
           nama: payload.nama,
           peran: payload.peran,
+          progress: "menunggu",
           createdAt: new Date().toISOString()
         };
-        saveLocalFallback(savedItem);
+        saveLocalFallback(localItem);
       } else {
         const res = await fetch("/api/aspirasi", {
           method: "POST",
@@ -1376,23 +1389,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!res.ok) {
           throw new Error(data.error || "Pengiriman belum berhasil. Periksa kembali isian formulir.");
         }
-        savedItem = data.item;
-      }
-
-      if (savedItem) {
-        allItems.unshift(savedItem);
-        selectedRegion = savedItem.daerah;
-        selectedPilar = "all";
-        pilarFilter.value = "all";
-        renderStats();
-        renderRegions();
-        renderBoard();
       }
 
       feedback.innerHTML =
         `<strong>Terima kasih, ${escapeHtml(payload.nama)}!</strong><br>` +
-        `Usulan <strong>${escapeHtml(payload.jenis)}</strong> untuk <strong>${escapeHtml(payload.daerah)}</strong> telah masuk ke Papan Aspirasi. ` +
-        `Kontak Anda tersimpan privat untuk tindak lanjut tim simpul Beusare.`;
+        `Usulan <strong>${escapeHtml(payload.jenis)}</strong> untuk <strong>${escapeHtml(payload.daerah)}</strong> telah berhasil diterima ` +
+        `dan sedang masuk <strong>antrean moderasi tim Beusare</strong>. Setelah disetujui, usulan akan tampil di Papan Aspirasi. ` +
+        `Kontak Anda tersimpan privat untuk tindak lanjut.`;
       feedback.classList.add("is-visible");
       form.reset();
       sdDaerah.value = payload.daerah;

@@ -1,0 +1,239 @@
+import crypto from "node:crypto";
+import type { Context } from "@netlify/functions";
+import { getStore } from "@netlify/blobs";
+
+export const ACEH_23_REGIONS = new Set([
+  "Kota Banda Aceh",
+  "Kabupaten Aceh Besar",
+  "Kota Sabang",
+  "Kabupaten Pidie",
+  "Kabupaten Pidie Jaya",
+  "Kabupaten Bireuen",
+  "Kota Lhokseumawe",
+  "Kabupaten Aceh Utara",
+  "Kabupaten Aceh Timur",
+  "Kota Langsa",
+  "Kabupaten Aceh Tamiang",
+  "Kabupaten Bener Meriah",
+  "Kabupaten Aceh Tengah",
+  "Kabupaten Gayo Lues",
+  "Kabupaten Aceh Tenggara",
+  "Kabupaten Aceh Jaya",
+  "Kabupaten Aceh Barat",
+  "Kabupaten Nagan Raya",
+  "Kabupaten Aceh Barat Daya",
+  "Kabupaten Aceh Selatan",
+  "Kota Subulussalam",
+  "Kabupaten Aceh Singkil",
+  "Kabupaten Simeulue",
+]);
+
+export const GABUNG_REGIONS = new Set([
+  ...ACEH_23_REGIONS,
+  "Diaspora Aceh / Luar Aceh",
+]);
+
+export const ALLOWED_PILAR = new Set([
+  "Beusare Peduli",
+  "Beusare Cerdas",
+  "Beusare Berdaya",
+  "Beusare Sinergi",
+  "Beusare Lestari",
+]);
+
+export const ALLOWED_JENIS = new Set([
+  "Usulan Event Daerah",
+  "Persoalan & Solusi",
+  "Kolaborasi Komunitas",
+]);
+
+export const ALLOWED_GABUNG_PERAN = new Set([
+  "Relawan Lapangan",
+  "Kolaborator Komunitas",
+  "Kontributor Gagasan & Pengajar",
+  "Mitra & Pendukung Program",
+]);
+
+export const TULISAN_CATEGORY_LABELS: Record<string, string> = {
+  opini: "Opini & Gagasan",
+  pendidikan: "Pendidikan",
+  budaya: "Budaya & Sejarah",
+  daerah: "Cerita Daerah",
+};
+
+export type StoreKind = "aspirasi" | "gabung" | "tulisan";
+
+export function getBeusareStore(context: Context, kind: StoreKind) {
+  const isProd = context.deploy?.context === "production";
+  const names: Record<StoreKind, [string, string]> = {
+    aspirasi: ["beusare-aspirasi-23-daerah", "beusare-aspirasi-preview"],
+    gabung: ["beusare-gabung-relawan", "beusare-gabung-preview"],
+    tulisan: ["beusare-ruang-tulisan", "beusare-tulisan-preview"],
+  };
+  const [prodName, previewName] = names[kind];
+  return getStore({ name: isProd ? prodName : previewName, consistency: "strong" });
+}
+
+export function cleanText(value: unknown, maxLen: number): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/\s+/g, " ").trim().slice(0, maxLen);
+}
+
+export function cleanMultiline(value: unknown, maxLen: number): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/\r\n/g, "\n").replace(/\n{4,}/g, "\n\n\n").trim().slice(0, maxLen);
+}
+
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .slice(0, 72);
+}
+
+export function formatDateId(iso: string): string {
+  try {
+    return new Date(iso).toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "Asia/Jakarta",
+    });
+  } catch {
+    return "";
+  }
+}
+
+export function estimateReadTime(paragraphs: string[]): string {
+  const words = paragraphs
+    .join(" ")
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const mins = Math.max(2, Math.ceil(words / 200));
+  return `${mins} menit baca`;
+}
+
+// ==========================================================================
+// CONTENT SAFETY: PROFANITY & SPAM FILTER (ID / ACEH / EN + JUDOL)
+// ==========================================================================
+const HARD_BLOCK_PATTERNS: Array<{ pattern: RegExp; reason: string }> = [
+  {
+    pattern:
+      /\b(anjing|anjg|anjir+|anjay|bangsat|bgst|bajingan|kontol|kntl|memek|mmk|ngentot|ngentod|entot|pepek|perek|pelacur|lonte|sundal|jalang|jembut|jancok|jancuk|cok|goblok|goblog|tolol|bego|idiot|keparat|brengsek|bajing|tai|taik|kampret|pantek|pukimak|kimak|pantat|titit|colmek|coli|bokep|porno|porn|fuck|fck|shit|bitch|asshole|cunt|dick|whore)\b/i,
+    reason: "Mengandung kata kasar atau tidak pantas",
+  },
+  {
+    pattern:
+      /\b(slot\s*gacor|judi\s*online|judol|situs\s*slot|maxwin|zeus\s*slot|togel|sbobet|bandar\s*togel|depo\s*receh|scatter\s*hitam|rtp\s*live|pragmatic\s*play|pinjol\s*ilegal)\b/i,
+    reason: "Terdeteksi spam judi online atau promosi ilegal",
+  },
+  {
+    pattern: /\b(aneuk\s*haram|aneuk\s*bui|aneuk\s*asee|asee\s*kareng|pukima|bui\s*darat|kaphe\s*laknat)\b/i,
+    reason: "Mengandung umpatan atau ujaran kasar",
+  },
+];
+
+function normalizeForModeration(input: string): string {
+  return input
+    .toLowerCase()
+    .replace(/0/g, "o")
+    .replace(/1/g, "i")
+    .replace(/3/g, "e")
+    .replace(/4/g, "a")
+    .replace(/5/g, "s")
+    .replace(/7/g, "t")
+    .replace(/@/g, "a")
+    .replace(/\$/g, "s")
+    .replace(/([a-z])\1{2,}/g, "$1$1")
+    .replace(/[^a-z0-9\s.:/]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export interface ContentSafetyResult {
+  blocked: boolean;
+  flagged: boolean;
+  reasons: string[];
+}
+
+export function checkContentSafety(texts: string[]): ContentSafetyResult {
+  const rawCombined = texts.filter(Boolean).join(" \n ");
+  const normalized = normalizeForModeration(rawCombined);
+  const reasons: string[] = [];
+  let blocked = false;
+  let flagged = false;
+
+  for (const rule of HARD_BLOCK_PATTERNS) {
+    if (rule.pattern.test(rawCombined) || rule.pattern.test(normalized)) {
+      blocked = true;
+      if (!reasons.includes(rule.reason)) {
+        reasons.push(rule.reason);
+      }
+    }
+  }
+
+  const urlMatches = rawCombined.match(/https?:\/\/[^\s]+/gi) || [];
+  if (urlMatches.length >= 3) {
+    flagged = true;
+    reasons.push("Mengandung banyak tautan (perlu cek spam)");
+  }
+
+  const lettersOnly = rawCombined.replace(/[^a-zA-Z]/g, "");
+  if (lettersOnly.length >= 30) {
+    const upperCount = (lettersOnly.match(/[A-Z]/g) || []).length;
+    if (upperCount / lettersOnly.length > 0.78) {
+      flagged = true;
+      reasons.push("Dominan huruf kapital (perlu cek nada tulisan)");
+    }
+  }
+
+  return { blocked, flagged, reasons };
+}
+
+// ==========================================================================
+// ADMIN AUTHENTICATION (FAIL-CLOSED, CONSTANT-TIME COMPARE)
+// ==========================================================================
+function sha256Buffer(value: string): Buffer {
+  return crypto.createHash("sha256").update(value, "utf8").digest();
+}
+
+export function verifyAdminAuth(req: Request): { ok: true } | { ok: false; status: number; error: string } {
+  const configuredSecret = (Netlify.env.get("BEUSARE_ADMIN_KEY") || "").trim();
+  if (!configuredSecret) {
+    return {
+      ok: false,
+      status: 503,
+      error: "BEUSARE_ADMIN_KEY belum diatur di Environment Variables Netlify.",
+    };
+  }
+
+  const authHeader = req.headers.get("authorization") || "";
+  const bearerMatch = authHeader.match(/^Bearer\s+(.+)$/i);
+  const candidate = (bearerMatch ? bearerMatch[1] : req.headers.get("x-admin-key") || "").trim();
+
+  if (!candidate) {
+    return {
+      ok: false,
+      status: 401,
+      error: "Masukkan password Admin Beusare terlebih dahulu.",
+    };
+  }
+
+  const expectedHash = sha256Buffer(configuredSecret);
+  const actualHash = sha256Buffer(candidate);
+
+  if (!crypto.timingSafeEqual(expectedHash, actualHash)) {
+    return {
+      ok: false,
+      status: 401,
+      error: "Password admin tidak sesuai.",
+    };
+  }
+
+  return { ok: true };
+}

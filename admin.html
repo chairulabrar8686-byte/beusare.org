@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel Admin &amp; Moderasi — beusare.org</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy: #152F4B;
+  --navy-deep: #0E2136;
+  --emerald: #1B7A54;
+  --emerald-dark: #146042;
+  --gold: #D9A243;
+  --gold-soft: #FBF4E6;
+  --danger: #C53030;
+  --danger-soft: #FDF2F2;
+  --white: #FFFFFF;
+  --surface: #F5F7FA;
+  --surface-alt: #EDF2F7;
+  --border: #D9E2EC;
+  --text: #152F4B;
+  --text-muted: #4A6078;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 2px 10px rgba(21, 47, 75, 0.05);
+  --shadow-md: 0 12px 32px rgba(21, 47, 75, 0.1);
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--surface);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 9px 15px;
+  border-radius: 9px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn--primary { background: var(--emerald); color: var(--white); }
+.btn--primary:hover:not(:disabled) { background: var(--emerald-dark); }
+.btn--navy { background: var(--navy); color: var(--white); }
+.btn--navy:hover:not(:disabled) { background: var(--navy-deep); }
+.btn--outline { background: var(--white); color: var(--navy); border-color: var(--border); }
+.btn--outline:hover:not(:disabled) { border-color: var(--navy); background: var(--surface); }
+.btn--wa { background: #16A34A; color: var(--white); }
+.btn--wa:hover:not(:disabled) { background: #15803D; }
+.btn--warn { background: var(--gold-soft); color: #8A5A0A; border-color: #E8C57B; }
+.btn--warn:hover:not(:disabled) { background: #F6E6C2; }
+.btn--danger { background: var(--danger-soft); color: var(--danger); border-color: #F2B8B5; }
+.btn--danger:hover:not(:disabled) { background: #FBE3E3; }
+.btn--sm { padding: 7px 12px; font-size: 0.78rem; }
+
+/* Login Gate */
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(155deg, var(--navy-deep) 0%, var(--navy) 65%, #1A435E 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.login-brand img { height: 32px; width: auto; }
+
+.login-badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--gold-soft);
+  color: #8A5A0A;
+  margin-bottom: 10px;
+}
+
+.login-card h1 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.login-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.pw-row {
+  display: flex;
+  gap: 8px;
+}
+
+.pw-row input {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+}
+
+.pw-row input:focus { border-color: var(--emerald); }
+
+.login-error {
+  display: none;
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: var(--danger-soft);
+  border: 1px solid #F2B8B5;
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+.login-error.is-visible { display: block; }
+
+.login-footer {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.login-footer a { color: var(--emerald); font-weight: 600; }
+
+/* App Shell */
+.app-shell { display: none; padding-bottom: 60px; }
+.app-shell.is-active { display: block; }
+
+.topbar {
+  background: var(--navy);
+  color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  padding: 10px 0;
+  flex-wrap: wrap;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-left img { height: 30px; width: auto; }
+
+.topbar-pill {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(217, 162, 67, 0.18);
+  color: var(--gold);
+  border: 1px solid rgba(217, 162, 67, 0.35);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.topbar-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.topbar-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+/* Stats Strip */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 24px 0 20px;
+}
+
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card--accent {
+  border-top: 3px solid var(--gold);
+}
+
+.stat-label {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.1;
+}
+
+.stat-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+/* Tabs */
+.tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 11px 18px;
+  border-radius: 11px;
+  background: var(--white);
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn:hover { border-color: var(--navy); color: var(--navy); }
+.tab-btn.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.tab-badge {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--surface-alt);
+  color: var(--navy);
+}
+
+.tab-btn.is-active .tab-badge {
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+
+.tab-badge--alert {
+  background: #FDE8E8;
+  color: var(--danger);
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.toolbar-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.toolbar input,
+.toolbar select {
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--navy);
+  outline: none;
+}
+
+.toolbar input { min-width: 220px; flex: 1; max-width: 340px; }
+.toolbar input:focus, .toolbar select:focus { border-color: var(--emerald); }
+
+/* Cards List */
+.cards-list {
+  display: grid;
+  gap: 14px;
+}
+
+.entry-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.entry-card--pending {
+  border-left: 4px solid var(--gold);
+}
+
+.entry-card--approved {
+  border-left: 4px solid var(--emerald);
+}
+
+.entry-card--rejected {
+  border-left: 4px solid var(--danger);
+  opacity: 0.82;
+}
+
+.entry-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.badges-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--surface-alt);
+  color: var(--navy);
+}
+
+.pill--pending { background: var(--gold-soft); color: #8A5A0A; }
+.pill--approved { background: #E6F6EE; color: #146042; }
+.pill--rejected { background: var(--danger-soft); color: var(--danger); }
+.pill--baru { background: #EBF4FF; color: #1D4ED8; }
+.pill--flag { background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; }
+
+.entry-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.entry-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.contact-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #F0F7F4;
+  border: 1px solid #CBE7DA;
+  margin: 10px 0 12px;
+  font-size: 0.88rem;
+}
+
+.contact-info strong { color: var(--navy); }
+
+.entry-blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.entry-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+
+.entry-block-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  margin-bottom: 4px;
+}
+
+.entry-block p { white-space: pre-line; }
+
+.article-preview {
+  margin: 10px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 10px 14px;
+}
+
+.article-preview summary {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.article-preview-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  display: grid;
+  gap: 10px;
+}
+
+.entry-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.entry-actions-left,
+.entry-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.progress-select {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--navy);
+}
+
+.empty-box {
+  background: var(--white);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-box h3 {
+  font-family: var(--font-display);
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  background: var(--navy-deep);
+  color: var(--white);
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .entry-blocks { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .login-card { padding: 28px 22px; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <section class="login-wrap" id="loginView">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="assets/logo-horizontal.svg" alt="beusare.org">
+      </div>
+      <span class="login-badge">Khusus Pengurus Beusare</span>
+      <h1>Panel Admin &amp; Moderasi</h1>
+      <p>
+        Kelola pendaftar relawan, setujui aspirasi 23 kabupaten/kota sebelum tayang, dan kurasi tulisan Ruang Beusare.
+      </p>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="adminKeyInput">Password Admin</label>
+          <div class="pw-row">
+            <input id="adminKeyInput" type="password" placeholder="Masukkan password admin..." autocomplete="current-password" required>
+            <button type="button" class="btn btn--outline" id="togglePwBtn">Lihat</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary" id="loginSubmitBtn" style="width: 100%; padding: 12px;">
+          Masuk ke Dashboard &rarr;
+        </button>
+        <div class="login-error" id="loginError" role="alert"></div>
+      </form>
+
+      <div class="login-footer">
+        <a href="index.html">&larr; Kembali ke beranda beusare.org</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DASHBOARD APP ==================== -->
+  <div class="app-shell" id="appShell">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <img src="assets/logo-horizontal-white.svg" alt="beusare.org">
+          <span class="topbar-pill">Panel Admin &amp; Moderasi</span>
+        </div>
+        <div class="topbar-actions">
+          <a href="index.html" target="_blank" rel="noopener" class="btn topbar-btn btn--sm">Lihat Website</a>
+          <button type="button" class="btn topbar-btn btn--sm" id="refreshBtn">Muat Ulang</button>
+          <button type="button" class="btn btn--warn btn--sm" id="logoutBtn">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KPI Summary -->
+      <section class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-label">Pendaftar Gabung</div>
+          <div class="stat-value" id="statGabungTotal">0</div>
+          <div class="stat-sub"><strong id="statGabungBaru">0</strong> pendaftar baru belum dihubungi</div>
+        </div>
+        <div class="stat-card stat-card--accent">
+          <div class="stat-label">Aspirasi Menunggu</div>
+          <div class="stat-value" id="statAspirasiPending">0</div>
+          <div class="stat-sub">Perlu persetujuan sebelum tayang</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Aspirasi Tayang</div>
+          <div class="stat-value" id="statAspirasiApproved">0</div>
+          <div class="stat-sub">Dari total <strong id="statAspirasiTotal">0</strong> kiriman 23 daerah</div>
+        </div>
+        <div class="stat-card stat-card--accent">
+          <div class="stat-label">Tulisan Menunggu</div>
+          <div class="stat-value" id="statTulisanPending">0</div>
+          <div class="stat-sub"><strong id="statTulisanApproved">0</strong> naskah sudah terbit</div>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <nav class="tabs-bar" role="tablist" aria-label="Kategori data admin">
+        <button type="button" class="tab-btn is-active" data-tab="gabung" role="tab">
+          <span>Pendaftar Gabung</span>
+          <span class="tab-badge" id="badgeGabung">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="aspirasi" role="tab">
+          <span>Moderasi Suara 23 Daerah</span>
+          <span class="tab-badge tab-badge--alert" id="badgeAspirasiPending">0 pending</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tulisan" role="tab">
+          <span>Moderasi Ruang Beusare</span>
+          <span class="tab-badge tab-badge--alert" id="badgeTulisanPending">0 pending</span>
+        </button>
+      </nav>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-filters">
+          <input type="search" id="searchBox" placeholder="Cari nama, nomor WA/email, daerah, atau judul...">
+          <select id="statusFilter" aria-label="Filter status"></select>
+          <select id="regionFilter" aria-label="Filter wilayah">
+            <option value="all">Semua Wilayah</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn--navy btn--sm" id="exportCsvBtn">Download CSV (Excel)</button>
+      </div>
+
+      <!-- List -->
+      <section class="cards-list" id="cardsList"></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const SESSION_KEY = "beusare_admin_token_v1";
+
+  const loginView = document.getElementById("loginView");
+  const appShell = document.getElementById("appShell");
+  const loginForm = document.getElementById("loginForm");
+  const adminKeyInput = document.getElementById("adminKeyInput");
+  const togglePwBtn = document.getElementById("togglePwBtn");
+  const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+  const loginError = document.getElementById("loginError");
+  const refreshBtn = document.getElementById("refreshBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const searchBox = document.getElementById("searchBox");
+  const statusFilter = document.getElementById("statusFilter");
+  const regionFilter = document.getElementById("regionFilter");
+  const exportCsvBtn = document.getElementById("exportCsvBtn");
+  const cardsList = document.getElementById("cardsList");
+  const toastEl = document.getElementById("toast");
+
+  let adminToken = sessionStorage.getItem(SESSION_KEY) || "";
+  let activeTab = "gabung";
+  let state = {
+    stats: {},
+    gabung: [],
+    aspirasi: [],
+    tulisan: []
+  };
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2600);
+  }
+
+  function formatDateTime(iso) {
+    if (!iso) return "-";
+    try {
+      return new Date(iso).toLocaleString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    } catch {
+      return iso;
+    }
+  }
+
+  function buildContactAction(kontak, nama, contextLabel) {
+    const raw = String(kontak || "").trim();
+    if (!raw) return "";
+    if (raw.includes("@")) {
+      const subj = encodeURIComponent(`[beusare.org] Tindak Lanjut ${contextLabel}`);
+      return `<a href="mailto:${encodeURIComponent(raw)}?subject=${subj}" class="btn btn--outline btn--sm">Kirim Email</a>`;
+    }
+    const digits = raw.replace(/\D/g, "");
+    if (digits.length >= 9) {
+      let waNum = digits;
+      if (waNum.startsWith("0")) waNum = "62" + waNum.slice(1);
+      else if (waNum.startsWith("8")) waNum = "62" + waNum;
+      const text = encodeURIComponent(
+        `Assalamualaikum / Halo ${nama || "Sahabat Beusare"}, kami dari tim beusare.org menindaklanjuti ${contextLabel} yang Anda kirimkan.`
+      );
+      return `<a href="https://wa.me/${waNum}?text=${text}" target="_blank" rel="noopener noreferrer" class="btn btn--wa btn--sm">Chat WA Langsung</a>`;
+    }
+    return "";
+  }
+
+  async function apiFetch(method, body) {
+    const opts = {
+      method,
+      headers: {
+        Authorization: `Bearer ${adminToken}`,
+        Accept: "application/json"
+      }
+    };
+    if (body) {
+      opts.headers["Content-Type"] = "application/json";
+      opts.body = JSON.stringify(body);
+    }
+    const res = await fetch("/api/admin", opts);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.error || `Error ${res.status}`);
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  function populateStatusOptions() {
+    if (activeTab === "gabung") {
+      statusFilter.innerHTML = `
+        <option value="all">Semua Status</option>
+        <option value="baru">Baru</option>
+        <option value="dihubungi">Sudah Dihubungi</option>
+        <option value="aktif">Relawan Aktif</option>
+      `;
+      statusFilter.value = "all";
+    } else if (activeTab === "aspirasi") {
+      statusFilter.innerHTML = `
+        <option value="pending">Menunggu Persetujuan (Pending)</option>
+        <option value="approved">Disetujui (Tayang)</option>
+        <option value="rejected">Ditolak</option>
+        <option value="all">Semua Status</option>
+      `;
+      statusFilter.value = "pending";
+    } else {
+      statusFilter.innerHTML = `
+        <option value="pending">Menunggu Kurasi (Pending)</option>
+        <option value="approved">Sudah Terbit</option>
+        <option value="rejected">Ditolak / Ditarik</option>
+        <option value="all">Semua Status</option>
+      `;
+      statusFilter.value = "pending";
+    }
+  }
+
+  function populateRegionOptions() {
+    const source =
+      activeTab === "gabung"
+        ? state.gabung.map((x) => x.daerah)
+        : activeTab === "aspirasi"
+        ? state.aspirasi.map((x) => x.daerah)
+        : state.tulisan.map((x) => x.origin);
+
+    const unique = Array.from(new Set(source.filter(Boolean))).sort();
+    const prev = regionFilter.value;
+    regionFilter.innerHTML =
+      `<option value="all">Semua Wilayah (${unique.length})</option>` +
+      unique.map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+    if (unique.includes(prev)) regionFilter.value = prev;
+  }
+
+  function renderStats() {
+    const s = state.stats || {};
+    document.getElementById("statGabungTotal").textContent = String(s.gabungTotal || 0);
+    document.getElementById("statGabungBaru").textContent = String(s.gabungBaru || 0);
+    document.getElementById("statAspirasiPending").textContent = String(s.aspirasiPending || 0);
+    document.getElementById("statAspirasiApproved").textContent = String(s.aspirasiApproved || 0);
+    document.getElementById("statAspirasiTotal").textContent = String(s.aspirasiTotal || 0);
+    document.getElementById("statTulisanPending").textContent = String(s.tulisanPending || 0);
+    document.getElementById("statTulisanApproved").textContent = String(s.tulisanApproved || 0);
+
+    document.getElementById("badgeGabung").textContent = String(s.gabungTotal || 0);
+    document.getElementById("badgeAspirasiPending").textContent = `${s.aspirasiPending || 0} pending`;
+    document.getElementById("badgeTulisanPending").textContent = `${s.tulisanPending || 0} pending`;
+  }
+
+  function getFilteredItems() {
+    const q = (searchBox.value || "").trim().toLowerCase();
+    const st = statusFilter.value;
+    const reg = regionFilter.value;
+
+    const list = state[activeTab] || [];
+    return list.filter((item) => {
+      if (st !== "all" && item.status !== st) return false;
+      const itemRegion = activeTab === "tulisan" ? item.origin : item.daerah;
+      if (reg !== "all" && itemRegion !== reg) return false;
+      if (!q) return true;
+      const hay = JSON.stringify(item).toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  function renderCards() {
+    const items = getFilteredItems();
+    if (items.length === 0) {
+      cardsList.innerHTML = `
+        <div class="empty-box">
+          <h3>Belum ada data pada filter ini</h3>
+          <p>Coba ubah filter status ke "Semua Status" atau klik Muat Ulang.</p>
+        </div>
+      `;
+      return;
+    }
+
+    if (activeTab === "gabung") {
+      cardsList.innerHTML = items
+        .map((g) => {
+          const statusClass =
+            g.status === "aktif" ? "pill--approved" : g.status === "dihubungi" ? "pill--pending" : "pill--baru";
+          const statusLabel =
+            g.status === "aktif" ? "Relawan Aktif" : g.status === "dihubungi" ? "Sudah Dihubungi" : "Baru";
+          const cardTone = g.status === "aktif" ? "entry-card--approved" : "entry-card--pending";
+          const contactBtn = buildContactAction(g.kontak, g.nama, "pendaftaran relawan Beusare");
+          const flagsHtml = (g.moderationFlags || [])
+            .map((f) => `<span class="pill pill--flag">${escapeHtml(f)}</span>`)
+            .join("");
+
+          return `
+            <article class="entry-card ${cardTone}">
+              <div class="entry-head">
+                <div class="badges-row">
+                  <span class="pill ${statusClass}">${statusLabel}</span>
+                  <span class="pill">${escapeHtml(g.daerah)}</span>
+                  <span class="pill">${escapeHtml(g.pilar)}</span>
+                  <span class="pill">${escapeHtml(g.peran)}</span>
+                  ${flagsHtml}
+                </div>
+                <span class="entry-date">${escapeHtml(formatDateTime(g.createdAt))}</span>
+              </div>
+
+              <h3 class="entry-title">${escapeHtml(g.nama)}</h3>
+
+              <div class="contact-strip">
+                <div class="contact-info">Kontak WA / Email: <strong>${escapeHtml(g.kontak)}</strong></div>
+                <div>${contactBtn}</div>
+              </div>
+
+              ${
+                g.pesan
+                  ? `<div class="entry-block" style="margin-bottom: 12px;"><span class="entry-block-label">Gagasan / Keahlian</span><p>${escapeHtml(g.pesan)}</p></div>`
+                  : ""
+              }
+
+              <div class="entry-actions">
+                <div class="entry-actions-left">
+                  <button type="button" class="btn btn--outline btn--sm" data-action="patch" data-type="gabung" data-key="${escapeHtml(g.key)}" data-status="dihubungi">Tandai Dihubungi</button>
+                  <button type="button" class="btn btn--primary btn--sm" data-action="patch" data-type="gabung" data-key="${escapeHtml(g.key)}" data-status="aktif">Tandai Aktif</button>
+                </div>
+                <div class="entry-actions-right">
+                  <button type="button" class="btn btn--danger btn--sm" data-action="delete" data-type="gabung" data-key="${escapeHtml(g.key)}">Hapus</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+      return;
+    }
+
+    if (activeTab === "aspirasi") {
+      cardsList.innerHTML = items
+        .map((a) => {
+          const statusClass =
+            a.status === "approved" ? "pill--approved" : a.status === "rejected" ? "pill--rejected" : "pill--pending";
+          const statusLabel =
+            a.status === "approved" ? "Tayang di Publik" : a.status === "rejected" ? "Ditolak" : "Menunggu Persetujuan";
+          const cardTone = `entry-card--${a.status}`;
+          const loc = a.kecamatan ? `${a.daerah} · ${a.kecamatan}` : a.daerah;
+          const contactBtn = buildContactAction(a.kontak, a.nama, `usulan "${a.judul}"`);
+          const flagsHtml = (a.moderationFlags || [])
+            .map((f) => `<span class="pill pill--flag">Periksa: ${escapeHtml(f)}</span>`)
+            .join("");
+
+          return `
+            <article class="entry-card ${cardTone}">
+              <div class="entry-head">
+                <div class="badges-row">
+                  <span class="pill ${statusClass}">${statusLabel}</span>
+                  <span class="pill">${escapeHtml(loc)}</span>
+                  <span class="pill">${escapeHtml(a.jenis)}</span>
+                  <span class="pill">${escapeHtml(a.pilar)}</span>
+                  ${flagsHtml}
+                </div>
+                <span class="entry-date">${escapeHtml(formatDateTime(a.createdAt))}</span>
+              </div>
+
+              <h3 class="entry-title">${escapeHtml(a.judul)}</h3>
+
+              <div class="contact-strip">
+                <div class="contact-info">
+                  Pengusul: <strong>${escapeHtml(a.nama)}</strong> (${escapeHtml(a.peran)}) &middot;
+                  Kontak: <strong>${escapeHtml(a.kontak)}</strong>
+                </div>
+                <div>${contactBtn}</div>
+              </div>
+
+              <div class="entry-blocks">
+                <div class="entry-block">
+                  <span class="entry-block-label">Persoalan / Kebutuhan Daerah</span>
+                  <p>${escapeHtml(a.persoalan)}</p>
+                </div>
+                <div class="entry-block">
+                  <span class="entry-block-label">Usulan Solusi / Event</span>
+                  <p>${escapeHtml(a.solusi)}</p>
+                </div>
+              </div>
+
+              <div class="entry-actions">
+                <div class="entry-actions-left">
+                  ${
+                    a.status !== "approved"
+                      ? `<button type="button" class="btn btn--primary btn--sm" data-action="patch" data-type="aspirasi" data-key="${escapeHtml(a.key)}" data-status="approved">Setujui &amp; Tayangkan</button>`
+                      : ""
+                  }
+                  ${
+                    a.status !== "rejected"
+                      ? `<button type="button" class="btn btn--warn btn--sm" data-action="patch" data-type="aspirasi" data-key="${escapeHtml(a.key)}" data-status="rejected">Tolak / Sembunyikan</button>`
+                      : ""
+                  }
+                  <select class="progress-select" data-progress-key="${escapeHtml(a.key)}" aria-label="Status tindak lanjut">
+                    <option value="menunggu" ${a.progress === "menunggu" ? "selected" : ""}>Progres: Menunggu</option>
+                    <option value="ditinjau" ${a.progress === "ditinjau" ? "selected" : ""}>Progres: Ditinjau Tim</option>
+                    <option value="dijadwalkan" ${a.progress === "dijadwalkan" ? "selected" : ""}>Progres: Dijadwalkan</option>
+                    <option value="tuntas" ${a.progress === "tuntas" ? "selected" : ""}>Progres: Tuntas</option>
+                  </select>
+                </div>
+                <div class="entry-actions-right">
+                  <button type="button" class="btn btn--danger btn--sm" data-action="delete" data-type="aspirasi" data-key="${escapeHtml(a.key)}">Hapus Permanen</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+      return;
+    }
+
+    // Tab: tulisan (Ruang Beusare)
+    cardsList.innerHTML = items
+      .map((t) => {
+        const statusClass =
+          t.status === "approved" ? "pill--approved" : t.status === "rejected" ? "pill--rejected" : "pill--pending";
+        const statusLabel =
+          t.status === "approved" ? "Sudah Terbit" : t.status === "rejected" ? "Ditolak" : "Menunggu Kurasi";
+        const cardTone = `entry-card--${t.status}`;
+        const contactBtn = buildContactAction(t.kontak, t.author, `naskah Ruang Beusare "${t.title}"`);
+        const flagsHtml = (t.moderationFlags || [])
+          .map((f) => `<span class="pill pill--flag">Periksa: ${escapeHtml(f)}</span>`)
+          .join("");
+        const paragraphsHtml = (t.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+
+        return `
+          <article class="entry-card ${cardTone}">
+            <div class="entry-head">
+              <div class="badges-row">
+                <span class="pill ${statusClass}">${statusLabel}</span>
+                <span class="pill">${escapeHtml(t.categoryLabel)}</span>
+                <span class="pill">${escapeHtml(t.origin)}</span>
+                <span class="pill">${escapeHtml(t.readTime)}</span>
+                ${flagsHtml}
+              </div>
+              <span class="entry-date">${escapeHtml(formatDateTime(t.createdAt))}</span>
+            </div>
+
+            <h3 class="entry-title">${escapeHtml(t.title)}</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">${escapeHtml(t.subtitle || t.excerpt)}</p>
+
+            <div class="contact-strip">
+              <div class="contact-info">
+                Penulis: <strong>${escapeHtml(t.author)}</strong> (${escapeHtml(t.authorRole)}) &middot;
+                Kontak: <strong>${escapeHtml(t.kontak)}</strong>
+              </div>
+              <div>${contactBtn}</div>
+            </div>
+
+            <details class="article-preview">
+              <summary>Baca Naskah Lengkap (${(t.paragraphs || []).length} paragraf)</summary>
+              <div class="article-preview-body">${paragraphsHtml}</div>
+            </details>
+
+            <div class="entry-actions">
+              <div class="entry-actions-left">
+                ${
+                  t.status !== "approved"
+                    ? `<button type="button" class="btn btn--primary btn--sm" data-action="patch" data-type="tulisan" data-key="${escapeHtml(t.key)}" data-status="approved">Terbitkan ke Ruang Beusare</button>`
+                    : `<a href="tulisan.html?slug=${encodeURIComponent(t.slug)}" target="_blank" rel="noopener" class="btn btn--outline btn--sm">Buka Artikel Live &rarr;</a>`
+                }
+                ${
+                  t.status !== "rejected"
+                    ? `<button type="button" class="btn btn--warn btn--sm" data-action="patch" data-type="tulisan" data-key="${escapeHtml(t.key)}" data-status="rejected">Tolak / Tarik</button>`
+                    : ""
+                }
+              </div>
+              <div class="entry-actions-right">
+                <button type="button" class="btn btn--danger btn--sm" data-action="delete" data-type="tulisan" data-key="${escapeHtml(t.key)}">Hapus Permanen</button>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  async function loadDashboard() {
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = "Memuat...";
+    try {
+      const data = await apiFetch("GET");
+      state = {
+        stats: data.stats || {},
+        gabung: data.gabung || [],
+        aspirasi: data.aspirasi || [],
+        tulisan: data.tulisan || []
+      };
+      loginView.style.display = "none";
+      appShell.classList.add("is-active");
+      renderStats();
+      populateRegionOptions();
+      renderCards();
+    } catch (err) {
+      if (err.status === 401) {
+        sessionStorage.removeItem(SESSION_KEY);
+        adminToken = "";
+        appShell.classList.remove("is-active");
+        loginView.style.display = "flex";
+      }
+      throw err;
+    } finally {
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = "Muat Ulang";
+    }
+  }
+
+  // Event Delegation for card actions
+  cardsList.addEventListener("click", async (e) => {
+    const btn = e.target.closest("button[data-action]");
+    if (!btn) return;
+
+    const action = btn.dataset.action;
+    const type = btn.dataset.type;
+    const key = btn.dataset.key;
+
+    if (action === "delete") {
+      if (!confirm("Yakin ingin menghapus data ini secara permanen?")) return;
+      btn.disabled = true;
+      try {
+        await apiFetch("DELETE", { type, key });
+        showToast("Data berhasil dihapus.");
+        await loadDashboard();
+      } catch (err) {
+        showToast(err.message || "Gagal menghapus data.");
+        btn.disabled = false;
+      }
+      return;
+    }
+
+    if (action === "patch") {
+      const status = btn.dataset.status;
+      btn.disabled = true;
+      try {
+        await apiFetch("PATCH", { type, key, status });
+        showToast("Status berhasil diperbarui!");
+        await loadDashboard();
+      } catch (err) {
+        showToast(err.message || "Gagal memperbarui status.");
+        btn.disabled = false;
+      }
+    }
+  });
+
+  cardsList.addEventListener("change", async (e) => {
+    const sel = e.target.closest("select[data-progress-key]");
+    if (!sel) return;
+    const key = sel.dataset.progressKey;
+    const progress = sel.value;
+    sel.disabled = true;
+    try {
+      await apiFetch("PATCH", { type: "aspirasi", key, progress });
+      showToast("Progres tindak lanjut diperbarui.");
+      await loadDashboard();
+    } catch (err) {
+      showToast(err.message || "Gagal memperbarui progres.");
+      sel.disabled = false;
+    }
+  });
+
+  // Tab switch
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.tab === activeTab);
+      });
+      searchBox.value = "";
+      populateStatusOptions();
+      populateRegionOptions();
+      renderCards();
+    });
+  });
+
+  searchBox.addEventListener("input", renderCards);
+  statusFilter.addEventListener("change", renderCards);
+  regionFilter.addEventListener("change", renderCards);
+
+  // CSV Export
+  exportCsvBtn.addEventListener("click", () => {
+    const rows = getFilteredItems();
+    if (rows.length === 0) {
+      showToast("Tidak ada data untuk diunduh.");
+      return;
+    }
+
+    let headers = [];
+    let mapped = [];
+
+    if (activeTab === "gabung") {
+      headers = ["Tanggal", "Status", "Nama", "Kontak WA/Email", "Kabupaten/Kota", "Pilar", "Peran", "Gagasan"];
+      mapped = rows.map((r) => [
+        r.createdAt, r.status, r.nama, r.kontak, r.daerah, r.pilar, r.peran, r.pesan
+      ]);
+    } else if (activeTab === "aspirasi") {
+      headers = ["Tanggal", "Status", "Progres", "Daerah", "Kecamatan", "Jenis", "Pilar", "Judul", "Persoalan", "Solusi", "Nama", "Peran", "Kontak WA/Email"];
+      mapped = rows.map((r) => [
+        r.createdAt, r.status, r.progress, r.daerah, r.kecamatan, r.jenis, r.pilar, r.judul, r.persoalan, r.solusi, r.nama, r.peran, r.kontak
+      ]);
+    } else {
+      headers = ["Tanggal", "Status", "Kategori", "Judul", "Penulis", "Bio", "Asal", "Kontak WA/Email", "Ringkasan"];
+      mapped = rows.map((r) => [
+        r.createdAt, r.status, r.categoryLabel, r.title, r.author, r.authorRole, r.origin, r.kontak, r.excerpt
+      ]);
+    }
+
+    const csvEscape = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const csvLines = [headers.map(csvEscape).join(","), ...mapped.map((row) => row.map(csvEscape).join(","))];
+    const blob = new Blob(["\uFEFF" + csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `beusare-${activeTab}-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("File CSV berhasil diunduh.");
+  });
+
+  // Login / Logout
+  togglePwBtn.addEventListener("click", () => {
+    const isPw = adminKeyInput.type === "password";
+    adminKeyInput.type = isPw ? "text" : "password";
+    togglePwBtn.textContent = isPw ? "Sembunyi" : "Lihat";
+  });
+
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    loginError.classList.remove("is-visible");
+    const entered = adminKeyInput.value.trim();
+    if (!entered) return;
+
+    loginSubmitBtn.disabled = true;
+    loginSubmitBtn.textContent = "Memverifikasi...";
+    adminToken = entered;
+
+    try {
+      populateStatusOptions();
+      await loadDashboard();
+      sessionStorage.setItem(SESSION_KEY, adminToken);
+      adminKeyInput.value = "";
+      showToast("Berhasil masuk ke Panel Admin Beusare.");
+    } catch (err) {
+      loginError.textContent = err.message || "Gagal masuk. Periksa password admin.";
+      loginError.classList.add("is-visible");
+      adminToken = "";
+    } finally {
+      loginSubmitBtn.disabled = false;
+      loginSubmitBtn.textContent = "Masuk ke Dashboard →";
+    }
+  });
+
+  refreshBtn.addEventListener("click", () => {
+    loadDashboard()
+      .then(() => showToast("Data diperbarui."))
+      .catch((err) => showToast(err.message || "Gagal memuat ulang."));
+  });
+
+  logoutBtn.addEventListener("click", () => {
+    sessionStorage.removeItem(SESSION_KEY);
+    adminToken = "";
+    appShell.classList.remove("is-active");
+    loginView.style.display = "flex";
+    showToast("Anda telah keluar.");
+  });
+
+  // Auto-login if session token exists
+  populateStatusOptions();
+  if (adminToken) {
+    loadDashboard().catch(() => {});
+  }
+});
+  </script>
+</body>
+</html>
