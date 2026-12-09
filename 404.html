@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halaman Tidak Ditemukan (404) — beusare.org</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #152F4B;
+      --navy-deep: #0E2136;
+      --emerald: #1B7A54;
+      --emerald-dark: #146042;
+      --gold: #D9A243;
+      --white: #FFFFFF;
+      --surface: #F5F7FA;
+      --border: #D9E2EC;
+      --text-muted: #4A6078;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at 80% 15%, rgba(27, 122, 84, 0.22) 0%, rgba(14, 33, 54, 0) 45%),
+                  linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 4px solid var(--gold);
+      border-radius: 22px;
+      padding: 40px 32px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .logo {
+      height: 36px;
+      margin: 0 auto 24px;
+      display: block;
+    }
+    .code {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 4.2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--gold);
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+    p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--gold { background: var(--gold); color: var(--navy-deep); }
+    .btn--ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .btn--ghost:hover { background: rgba(255, 255, 255, 0.15); }
+    .quick-links {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .quick-links a {
+      color: #F6D58F;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .quick-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="assets/logo-horizontal-white.svg" alt="beusare.org" class="logo">
+    <div class="code">404</div>
+    <h1>Halaman Tidak Ditemukan</h1>
+    <p>
+      Tautan yang kamu buka mungkin sudah berpindah atau salah ketik. Mari kembali ke ruang utama <strong>beusare.org</strong> untuk melihat program, tulisan warga Aceh, atau aspirasi 23 kabupaten/kota.
+    </p>
+    <div class="actions">
+      <a href="/" class="btn btn--gold">Kembali ke Beranda &rarr;</a>
+      <a href="/link" class="btn btn--ghost">Buka Semua Tautan Resmi</a>
+    </div>
+    <nav class="quick-links" aria-label="Tautan cepat">
+      <a href="/#global-class">Global Class Batch 1</a>
+      <a href="/tulisan">Ruang Beusare</a>
+      <a href="/aspirasi">Suara 23 Daerah</a>
+    </nav>
+  </main>
+</body>
+</html>

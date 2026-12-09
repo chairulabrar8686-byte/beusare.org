@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Suara 23 Daerah — Usulan Event, Persoalan &amp; Solusi Aceh | beusare.org</title>
   <meta name="description" content="Sudut partisipasi warga 23 kabupaten/kota di Aceh untuk mengajukan usulan event daerah, menyampaikan persoalan nyata, dan menawarkan solusi yang dituntaskan bersama beusare.org.">
+  <link rel="canonical" href="https://beusare.org/aspirasi">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="beusare.org">
+  <meta property="og:url" content="https://beusare.org/aspirasi">
+  <meta property="og:title" content="Suara 23 Daerah — Peta Aspirasi &amp; Usulan Event Aceh | beusare.org">
+  <meta property="og:description" content="Pilih daerahmu di peta 23 kabupaten/kota Aceh, ajukan usulan event lokal, sampaikan persoalan nyata, dan tawarkan solusi bersama beusare.org.">
+  <meta property="og:image" content="https://beusare.org/assets/og-beusare.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Suara 23 Daerah — Peta Aspirasi &amp; Usulan Event Aceh">
+  <meta name="twitter:description" content="Wadah warga 23 kabupaten/kota Aceh mengajukan event daerah, persoalan nyata, dan solusi bersama.">
+  <meta name="twitter:image" content="https://beusare.org/assets/og-beusare.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -411,6 +425,218 @@ section[id], div[id] {
 .sd-region-chip.is-active .sd-region-count {
   background: rgba(255, 255, 255, 0.22);
   color: var(--gold-soft);
+}
+
+/* Interactive 23 Kab/Kota Aceh SVG Map */
+.sd-map-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 22px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
+.sd-map-canvas {
+  position: relative;
+  background: radial-gradient(circle at 22% 20%, #F5FAFF 0%, #E8F1F8 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+}
+
+.sd-map-svg {
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  display: block;
+}
+
+.sd-map-region {
+  fill: #CBD9E6;
+  stroke: #FFFFFF;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: fill 0.16s ease, stroke 0.16s ease, filter 0.16s ease;
+}
+
+.sd-map-region:hover {
+  fill: #2B537A;
+}
+
+.sd-map-region.has-items {
+  fill: #1B7A54;
+}
+
+.sd-map-region.has-items:hover {
+  fill: #146042;
+}
+
+.sd-map-region.is-active {
+  fill: #D9A243;
+  stroke: #0E2136;
+  stroke-width: 2.2;
+}
+
+.sd-map-city-dot {
+  fill: #152F4B;
+  stroke: #FFFFFF;
+  stroke-width: 1.8;
+  cursor: pointer;
+  transition: r 0.15s ease, fill 0.15s ease;
+}
+
+.sd-map-city-dot.has-items {
+  fill: #146042;
+}
+
+.sd-map-city-dot.is-active {
+  fill: #D9A243;
+  stroke: #0E2136;
+}
+
+.sd-map-city-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.sd-map-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(14, 33, 54, 0.94);
+  color: #FFFFFF;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(217, 162, 67, 0.55);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  box-shadow: 0 10px 24px rgba(14, 33, 54, 0.25);
+  opacity: 0;
+  transform: translate(-50%, -115%);
+  transition: opacity 0.12s ease;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.sd-map-tooltip.is-visible {
+  opacity: 1;
+}
+
+.sd-map-tooltip strong {
+  display: block;
+  font-family: var(--font-display);
+  color: #F6D58F;
+  font-size: 0.82rem;
+}
+
+.sd-map-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.sd-map-panel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  background: rgba(27, 122, 84, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+  width: fit-content;
+  margin-bottom: 10px;
+}
+
+.sd-map-panel h3 {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+
+.sd-map-panel p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.58;
+}
+
+.sd-coverage-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.sd-coverage-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.sd-coverage-bar {
+  height: 8px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sd-coverage-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--emerald) 0%, var(--gold) 100%);
+  border-radius: 999px;
+  width: 0%;
+  transition: width 0.35s ease;
+}
+
+.sd-map-legend {
+  display: grid;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.sd-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sd-legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  border: 1px solid rgba(14, 33, 54, 0.15);
+}
+
+@media (max-width: 960px) {
+  .sd-map-layout {
+    grid-template-columns: 1fr;
+  }
+  .sd-map-canvas {
+    min-height: 280px;
+  }
 }
 
 /* Main Workspace (Form + Board) */
@@ -908,15 +1134,61 @@ section[id], div[id] {
       </div>
     </section>
 
-    <!-- ==================== 23 KABUPATEN / KOTA SELECTOR ==================== -->
-    <section class="sd-regions-section" aria-label="Pilih Kabupaten atau Kota di Aceh">
+    <!-- ==================== 23 KABUPATEN / KOTA SELECTOR & PETA ACEH ==================== -->
+    <section class="sd-regions-section" aria-label="Peta Interaktif 23 Kabupaten dan Kota di Aceh">
       <div class="container">
         <div class="sd-regions-head">
           <div>
-            <h2>Pilih Daerahmu di 23 Kabupaten/Kota Aceh</h2>
-            <p>Klik salah satu daerah untuk memfilter papan aspirasi sekaligus memilihnya otomatis di formulir usulan.</p>
+            <h2>Peta Interaktif 23 Kabupaten/Kota Aceh</h2>
+            <p>Arahkan kursor atau klik langsung wilayah di peta (atau pilih tombol daerah di bawah) untuk memfilter aspirasi sekaligus mengisi formulir daerahmu.</p>
           </div>
         </div>
+
+        <div class="sd-map-layout">
+          <div class="sd-map-canvas" id="acehMapCanvas">
+            <div class="sd-map-tooltip" id="acehMapTooltip" role="status" aria-live="polite"></div>
+          </div>
+
+          <aside class="sd-map-panel">
+            <div>
+              <span class="sd-map-panel-badge" id="mapFocusBadge">Se-Aceh · 23 Kab/Kota</span>
+              <h3 id="mapFocusTitle">Seluruh 23 Kabupaten/Kota</h3>
+              <p id="mapFocusDesc">
+                Klik salah satu kabupaten/kota di peta Aceh untuk melihat aspirasi yang sudah masuk atau jadilah suara pertama dari daerahmu.
+              </p>
+            </div>
+
+            <div class="sd-coverage-box">
+              <div class="sd-coverage-row">
+                <span>Cakupan Daerah Bersuara</span>
+                <span id="mapCoverageLabel">0 / 23 Daerah</span>
+              </div>
+              <div class="sd-coverage-bar">
+                <div class="sd-coverage-fill" id="mapCoverageFill"></div>
+              </div>
+            </div>
+
+            <div class="sd-map-legend" aria-label="Legenda peta">
+              <div class="sd-legend-item">
+                <span class="sd-legend-swatch" style="background: #1B7A54;"></span>
+                <span>Sudah ada usulan / solusi tayang</span>
+              </div>
+              <div class="sd-legend-item">
+                <span class="sd-legend-swatch" style="background: #CBD9E6;"></span>
+                <span>Belum ada kiriman (terbuka untuk suara pertama!)</span>
+              </div>
+              <div class="sd-legend-item">
+                <span class="sd-legend-swatch" style="background: #D9A243; border-color: #0E2136;"></span>
+                <span>Daerah yang sedang dipilih</span>
+              </div>
+            </div>
+
+            <a href="#form-aspirasi" class="btn btn--primary btn--sm" id="mapFocusCta" style="width: 100%;">
+              Ajukan Usulan untuk Daerahmu &rarr;
+            </a>
+          </aside>
+        </div>
+
         <div class="sd-region-grid" id="regionGrid"></div>
       </div>
     </section>
@@ -1070,6 +1342,7 @@ section[id], div[id] {
     </div>
   </footer>
 
+  <script src="data/aceh-map.js"></script>
   <script>
 document.addEventListener("DOMContentLoaded", () => {
   const ACEH_23 = [
@@ -1116,6 +1389,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const LOCAL_STORAGE_KEY = "beusare_aspirasi_local_v1";
   const regionGrid = document.getElementById("regionGrid");
+  const acehMapCanvas = document.getElementById("acehMapCanvas");
+  const acehMapTooltip = document.getElementById("acehMapTooltip");
+  const mapFocusBadge = document.getElementById("mapFocusBadge");
+  const mapFocusTitle = document.getElementById("mapFocusTitle");
+  const mapFocusDesc = document.getElementById("mapFocusDesc");
+  const mapCoverageLabel = document.getElementById("mapCoverageLabel");
+  const mapCoverageFill = document.getElementById("mapCoverageFill");
+  const mapFocusCta = document.getElementById("mapFocusCta");
   const sdDaerah = document.getElementById("sdDaerah");
   const pilarFilter = document.getElementById("pilarFilter");
   const boardList = document.getElementById("boardList");
@@ -1185,6 +1466,142 @@ document.addEventListener("DOMContentLoaded", () => {
     const regionSet = new Set(allItems.map((i) => i.daerah));
     statActiveRegions.textContent = String(regionSet.size);
     statTotalIdeas.textContent = String(allItems.length);
+    if (mapCoverageLabel) {
+      mapCoverageLabel.textContent = regionSet.size + " / 23 Daerah";
+    }
+    if (mapCoverageFill) {
+      const pct = Math.min(100, Math.round((regionSet.size / 23) * 100));
+      mapCoverageFill.style.width = pct + "%";
+    }
+  }
+
+  function updateMapPanel(counts) {
+    if (!mapFocusTitle || !mapFocusDesc || !mapFocusBadge || !mapFocusCta) return;
+    if (selectedRegion === "all") {
+      const activeCount = Object.keys(counts).length;
+      mapFocusBadge.textContent = "Se-Aceh · 23 Kab/Kota";
+      mapFocusTitle.textContent = "Seluruh 23 Kabupaten/Kota";
+      mapFocusDesc.textContent =
+        activeCount > 0
+          ? activeCount + " dari 23 daerah sudah bersuara dengan total " + allItems.length + " usulan. Klik wilayah di peta untuk melihat detail atau menambah suara daerahmu."
+          : "Klik salah satu kabupaten/kota di peta Aceh untuk melihat aspirasi yang masuk atau jadilah suara pertama dari daerahmu.";
+      mapFocusCta.innerHTML = "Ajukan Usulan untuk Daerahmu &rarr;";
+    } else {
+      const cnt = counts[selectedRegion] || 0;
+      mapFocusBadge.textContent = cnt > 0 ? cnt + " Usulan Tayang" : "Belum Ada Kiriman";
+      mapFocusTitle.textContent = selectedRegion;
+      mapFocusDesc.textContent =
+        cnt > 0
+          ? "Terdapat " + cnt + " usulan event/solusi dari " + selectedRegion + ". Kamu bisa ikut mengusulkan kegiatan atau gagasan tambahan."
+          : "Belum ada suara yang tayang dari " + selectedRegion + ". Jadilah warga pertama yang mengajukan usulan event atau solusi untuk daerah ini!";
+      mapFocusCta.innerHTML = "Ajukan untuk " + escapeHtml(shortRegion(selectedRegion)) + " &rarr;";
+    }
+  }
+
+  function selectRegionFromUI(regionName) {
+    selectedRegion = selectedRegion === regionName ? "all" : regionName;
+    if (selectedRegion !== "all") {
+      sdDaerah.value = selectedRegion;
+    }
+    renderRegions();
+    renderBoard();
+  }
+
+  function renderAcehMap(counts) {
+    if (!acehMapCanvas || !window.ACEH_MAP_DATA) return;
+    const data = window.ACEH_MAP_DATA;
+
+    const existingSvg = acehMapCanvas.querySelector("svg");
+    if (existingSvg) existingSvg.remove();
+
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", data.viewBox);
+    svg.setAttribute("class", "sd-map-svg");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Peta interaktif 23 Kabupaten dan Kota di Provinsi Aceh");
+
+    // Render all 23 polygons first (regencies underneath, cities on top)
+    const sorted = [...data.regions].sort((a, b) => Number(a.isCity) - Number(b.isCity));
+
+    function showTooltip(evt, region) {
+      if (!acehMapTooltip) return;
+      const cnt = counts[region.name] || 0;
+      const rect = acehMapCanvas.getBoundingClientRect();
+      const x = evt.clientX - rect.left;
+      const y = evt.clientY - rect.top;
+      acehMapTooltip.innerHTML =
+        "<strong>" + escapeHtml(region.name) + "</strong>" +
+        (cnt > 0 ? cnt + " usulan tayang" : "Belum ada usulan — klik untuk jadi yang pertama");
+      acehMapTooltip.style.left = Math.max(95, Math.min(rect.width - 95, x)) + "px";
+      acehMapTooltip.style.top = Math.max(48, y) + "px";
+      acehMapTooltip.classList.add("is-visible");
+    }
+
+    function hideTooltip() {
+      if (acehMapTooltip) acehMapTooltip.classList.remove("is-visible");
+    }
+
+    sorted.forEach((region) => {
+      const cnt = counts[region.name] || 0;
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", region.d);
+      path.setAttribute(
+        "class",
+        "sd-map-region" +
+          (cnt > 0 ? " has-items" : "") +
+          (selectedRegion === region.name ? " is-active" : "")
+      );
+      path.setAttribute("data-region", region.name);
+      path.setAttribute("tabindex", "0");
+      path.setAttribute("aria-label", region.name + " (" + cnt + " usulan)");
+
+      path.addEventListener("mousemove", (e) => showTooltip(e, region));
+      path.addEventListener("mouseleave", hideTooltip);
+      path.addEventListener("click", () => selectRegionFromUI(region.name));
+      path.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectRegionFromUI(region.name);
+        }
+      });
+      svg.appendChild(path);
+    });
+
+    // Add crisp clickable pin markers for the 5 geographically small Kota so they're super easy to tap
+    sorted
+      .filter((r) => r.isCity)
+      .forEach((region) => {
+        const cnt = counts[region.name] || 0;
+        const g = document.createElementNS(ns, "g");
+
+        const dot = document.createElementNS(ns, "circle");
+        dot.setAttribute("cx", String(region.cx));
+        dot.setAttribute("cy", String(region.cy));
+        dot.setAttribute("r", selectedRegion === region.name ? "7" : "5.5");
+        dot.setAttribute(
+          "class",
+          "sd-map-city-dot" +
+            (cnt > 0 ? " has-items" : "") +
+            (selectedRegion === region.name ? " is-active" : "")
+        );
+
+        const hit = document.createElementNS(ns, "circle");
+        hit.setAttribute("cx", String(region.cx));
+        hit.setAttribute("cy", String(region.cy));
+        hit.setAttribute("r", "13");
+        hit.setAttribute("class", "sd-map-city-hit");
+
+        hit.addEventListener("mousemove", (e) => showTooltip(e, region));
+        hit.addEventListener("mouseleave", hideTooltip);
+        hit.addEventListener("click", () => selectRegionFromUI(region.name));
+
+        g.appendChild(dot);
+        g.appendChild(hit);
+        svg.appendChild(g);
+      });
+
+    acehMapCanvas.insertBefore(svg, acehMapTooltip);
   }
 
   function renderRegions() {
@@ -1192,6 +1609,9 @@ document.addEventListener("DOMContentLoaded", () => {
     allItems.forEach((item) => {
       counts[item.daerah] = (counts[item.daerah] || 0) + 1;
     });
+
+    renderAcehMap(counts);
+    updateMapPanel(counts);
 
     const allBtn =
       '<button type="button" class="sd-region-chip' +

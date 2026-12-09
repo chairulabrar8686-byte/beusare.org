@@ -1,11 +1,36 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  command = "mkdir -p dist && cp -r index.html tulisan.html aspirasi.html admin.html styles.css script.js assets data dist/"
+  command = "mkdir -p dist && cp -r index.html tulisan.html aspirasi.html admin.html link.html 404.html robots.txt sitemap.xml styles.css script.js assets data dist/"
   publish = "dist"
 
 [functions]
   node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/daftar"
+  to = "https://forms.gle/jn5SShsekhTY79Jr7"
+  status = 302
+
+[[redirects]]
+  from = "/link"
+  to = "/link.html"
+  status = 200
+
+[[redirects]]
+  from = "/tulisan"
+  to = "/tulisan.html"
+  status = 200
+
+[[redirects]]
+  from = "/aspirasi"
+  to = "/aspirasi.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
 
 [[headers]]
   for = "/admin*"
