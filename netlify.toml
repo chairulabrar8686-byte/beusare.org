@@ -1,7 +1,7 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  command = "mkdir -p dist && cp -r index.html tulisan.html aspirasi.html admin.html link.html 404.html robots.txt sitemap.xml styles.css script.js assets data dist/"
+  command = "mkdir -p dist && cp -r index.html tulisan.html aspirasi.html admin.html link.html 404.html robots.txt sitemap.xml _redirects styles.css script.js assets data dist/"
   publish = "dist"
 
 [functions]
