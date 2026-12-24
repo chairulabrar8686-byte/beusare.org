@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beusare Global Class — Portofolio Program Beusare Cerdas | beusare.org</title>
+  <meta name="description" content="Portofolio resmi Beusare Global Class Batch 1 (Pilar Beusare Cerdas): daftar 30 peserta terpilih, kurikulum speaking & wawasan global 100% gratis, serta lini masa pelaksanaan.">
+  <link rel="canonical" href="https://beusare.org/global-class">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="beusare.org">
+  <meta property="og:url" content="https://beusare.org/global-class">
+  <meta property="og:title" content="Beusare Global Class — Batch 1 | Portofolio Beusare Cerdas">
+  <meta property="og:description" content="30 Peserta Terpilih Beusare Global Class Batch 1: program Bahasa Inggris aktif & wawasan global 100% gratis dari beusare.org.">
+  <meta property="og:image" content="https://beusare.org/assets/og-beusare.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .bgc-hero {
+      background:
+        radial-gradient(circle at 86% 14%, rgba(27, 122, 84, 0.34) 0%, rgba(14, 33, 54, 0) 48%),
+        radial-gradient(circle at 12% 88%, rgba(217, 162, 67, 0.20) 0%, rgba(14, 33, 54, 0) 45%),
+        linear-gradient(155deg, #0E2136 0%, #152F4B 62%, #123648 100%);
+      color: #FFFFFF;
+      padding: 52px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bgc-crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 18px;
+    }
+    .bgc-crumb a { color: #F6D58F; text-decoration: none; }
+    .bgc-crumb a:hover { text-decoration: underline; }
+    .bgc-hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .bgc-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .bgc-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .bgc-badge--emerald { background: rgba(27, 122, 84, 0.32); border: 1px solid rgba(110, 231, 183, 0.45); color: #86EFAC; }
+    .bgc-badge--gold { background: rgba(217, 162, 67, 0.22); border: 1px solid rgba(246, 213, 143, 0.45); color: #F6D58F; }
+    .bgc-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+    .bgc-hero h1 span { color: #F6D58F; }
+    .bgc-hero p {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+    .bgc-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn--gold {
+      background: linear-gradient(135deg, #D9A243 0%, #E7BA64 100%);
+      color: #0E2136;
+      border: 1.5px solid #F6D58F;
+      font-weight: 800;
+    }
+    .btn--gold:hover { background: linear-gradient(135deg, #E2AE50 0%, #F0C673 100%); color: #0E2136; }
+
+    .bgc-mascot-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .bgc-mascot-pair {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+    }
+    .bgc-mascot-pair img {
+      height: 205px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.42));
+    }
+    .bgc-mascot-cap {
+      margin-top: 10px;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Compact Horizontal Timeline Strip */
+    .tl-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .tl-step {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+      position: relative;
+    }
+    .tl-step--done { border-top: 4px solid var(--emerald); }
+    .tl-step--now {
+      border-top: 4px solid var(--gold);
+      background: #FFFDF8;
+      box-shadow: 0 10px 26px rgba(21, 47, 75, 0.08);
+    }
+    .tl-step--next { border-top: 4px solid var(--navy); }
+    .tl-date {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .tl-step--now .tl-date { color: #B47B17; }
+    .tl-step h3 {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .tl-step p {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* 4-Card Curriculum Highlights */
+    .curr-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .curr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .curr-num {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--emerald);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .curr-card h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .curr-card p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.52; }
+
+    /* 30 Selected Participants Interactive Roster */
+    .roster-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .roster-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      width: 100%;
+      max-width: 360px;
+    }
+    .roster-search:focus-within { border-color: var(--emerald); }
+    .roster-search input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--navy);
+      background: transparent;
+    }
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 32px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 24px;
+    }
+    .roster-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 4px;
+      border-bottom: 1px solid #E7EEF5;
+    }
+    .roster-item.is-hidden { display: none; }
+    .roster-no {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--emerald);
+      width: 28px;
+      flex-shrink: 0;
+    }
+    .roster-name {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      flex: 1;
+    }
+    .roster-area {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #A67216;
+      text-align: right;
+    }
+    .roster-empty {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+    .roster-empty.is-visible { display: block; }
+
+    .warm-note {
+      margin-top: 24px;
+      background: linear-gradient(135deg, #0E2136 0%, #152F4B 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .warm-note h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #F6D58F;
+      margin-bottom: 8px;
+    }
+    .warm-note p {
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .warm-note-cta { display: flex; flex-direction: column; gap: 10px; }
+
+    @media (max-width: 960px) {
+      .bgc-hero-grid, .warm-note { grid-template-columns: 1fr; }
+      .tl-strip, .curr-grid { grid-template-columns: repeat(2, 1fr); }
+      .roster-grid { grid-template-columns: 1fr; padding: 8px 18px; }
+    }
+    @media (max-width: 600px) {
+      .tl-strip, .curr-grid { grid-template-columns: 1fr; }
+      .bgc-mascot-pair img { height: 155px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" aria-label="Beranda beusare">
+        <img src="assets/logo-horizontal.svg" alt="beusare.org" class="brand-logo">
+      </a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#tentang">Tentang</a></li>
+          <li><a href="index.html#program">Program</a></li>
+          <li><a href="global-class.html" style="color: var(--emerald); font-weight: 800;">Global Class</a></li>
+          <li><a href="tulisan.html">Ruang Beusare</a></li>
+          <li><a href="aspirasi.html">Suara 23 Daerah</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html#kontak" class="btn btn--primary btn--sm">Hubungi Kami</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO PORTOFOLIO -->
+    <section class="bgc-hero">
+      <div class="container">
+        <div class="bgc-crumb">
+          <a href="index.html">Beranda</a> / <a href="index.html#program">Beusare Cerdas</a> / <span>Beusare Global Class</span>
+        </div>
+        <div class="bgc-hero-grid">
+          <div>
+            <div class="bgc-badges">
+              <span class="bgc-badge bgc-badge--emerald">Portofolio Pilar Beusare Cerdas</span>
+              <span class="bgc-badge bgc-badge--gold">Batch 1 · 30 Peserta Terpilih</span>
+            </div>
+            <h1>Beusare Global Class <span>Batch 1</span></h1>
+            <p>
+              Program beasiswa penuh (100% gratis) kelas Bahasa Inggris aktif &amp; wawasan global bagi pemuda Aceh. Seluruh rangkaian seleksi Batch 1 telah rampung dan 30 peserta terpilih resmi diumumkan pada 25 Desember 2026.
+            </p>
+            <div class="bgc-hero-actions">
+              <a href="#daftar-peserta" class="btn btn--gold">Lihat 30 Peserta Terpilih &darr;</a>
+              <a href="https://www.instagram.com/beusare_org/" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light">Pantau Batch 2 di @beusare_org</a>
+            </div>
+          </div>
+
+          <div class="bgc-mascot-box">
+            <div class="bgc-mascot-pair">
+              <img src="assets/mascots/po-meurah.png" alt="Po Meurah — Maskot Beusare">
+              <img src="assets/mascots/cicem.png" alt="Cicem Pala Kuneng — Maskot Beusare">
+            </div>
+            <div class="bgc-mascot-cap">Po Meurah &amp; Cicem Pala Kuneng · Dari Aceh untuk Dunia</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINI MASA RINGKAS (HORIZONTAL) & RINGKASAN PROGRAM -->
+    <section class="section">
+      <div class="container">
+        <div class="kicker">Rekam Jejak &amp; Struktur Program</div>
+        <h2 class="section-title" style="margin-bottom: 6px;">Lini Masa &amp; Kurikulum Batch 1</h2>
+        <p class="section-lead" style="margin-bottom: 0;">
+          Dirancang intensif selama 1 bulan secara daring via Zoom untuk melatih keberanian berbicara Bahasa Inggris dan membuka wawasan global generasi muda Aceh.
+        </p>
+
+        <div class="tl-strip">
+          <div class="tl-step tl-step--done">
+            <span class="tl-date">3 – 17 Des 2026 · Selesai</span>
+            <h3>Pendaftaran Online</h3>
+            <p>Pendaftaran terbuka bagi pemuda Aceh usia 15–25 tahun (100% gratis).</p>
+          </div>
+          <div class="tl-step tl-step--done">
+            <span class="tl-date">22 Des 2026 · Selesai</span>
+            <h3>Wawancara &amp; FGD</h3>
+            <p>Seleksi komitmen, motivasi belajar, serta Pre-Test Speaking kelompok.</p>
+          </div>
+          <div class="tl-step tl-step--now">
+            <span class="tl-date">25 Des 2026 · Resmi</span>
+            <h3>Pengumuman 30 Peserta</h3>
+            <p>30 peserta terpilih Batch 1 resmi diumumkan di website &amp; @beusare_org.</p>
+          </div>
+          <div class="tl-step tl-step--next">
+            <span class="tl-date">Tahap Selanjutnya</span>
+            <h3>Pelaksanaan Kelas Batch 1</h3>
+            <p>Informasi teknis &amp; jadwal kelas diinfokan langsung oleh panitia via WA resmi.</p>
+          </div>
+        </div>
+
+        <div class="curr-grid">
+          <div class="curr-card">
+            <div class="curr-num">01 · Speaking</div>
+            <h3>8&times; Kelas Praktik Aktif</h3>
+            <p>Intensif bersama tutor Kampung Inggris Pare, fokus berani bicara tanpa takut salah.</p>
+          </div>
+          <div class="curr-card">
+            <div class="curr-num">02 · Wawasan Global</div>
+            <h3>4&times; Sesi Global Sharing</h3>
+            <p>Berbagi pengalaman langsung bersama 4 pemateri diaspora Indonesia lintas benua.</p>
+          </div>
+          <div class="curr-card">
+            <div class="curr-num">03 · Evaluasi</div>
+            <h3>FGD &amp; Showcase 1 Menit</h3>
+            <p>Pemantauan progres berbicara dari awal hingga presentasi akhir berbahasa Inggris.</p>
+          </div>
+          <div class="curr-card">
+            <div class="curr-num">04 · Apresiasi</div>
+            <h3>E-Sertifikat &amp; Modul</h3>
+            <p>Peserta yang menuntaskan program memperoleh modul belajar &amp; e-sertifikat resmi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAFTAR 30 PESERTA TERPILIH BATCH 1 -->
+    <section class="section section--surface" id="daftar-peserta">
+      <div class="container">
+        <div class="roster-head">
+          <div>
+            <div class="kicker">Pengumuman Resmi · 25 Desember 2026</div>
+            <h2 class="section-title" style="margin-bottom: 4px;">30 Peserta Terpilih Batch 1</h2>
+            <p style="font-size: 0.94rem; color: var(--text-muted);">
+              Selamat bergabung bersama angkatan perdana Beusare Global Class!
+            </p>
+          </div>
+
+          <label class="roster-search" aria-label="Cari nama peserta atau asal daerah">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="rosterSearch" placeholder="Cari nama atau asal daerah...">
+          </label>
+        </div>
+
+        <div class="roster-grid" id="rosterGrid"></div>
+        <div class="roster-empty" id="rosterEmpty">Nama tidak ditemukan di daftar Batch 1. Terima kasih sudah mendaftar — kamu tetap bagian dari keluarga besar Beusare!</div>
+
+        <div class="warm-note">
+          <div>
+            <h3>Terima Kasih untuk Semua Pendaftar!</h3>
+            <p>
+              <strong>Untuk 30 peserta terpilih:</strong> pastikan WhatsApp aktif, info selanjutnya akan segera diinfokan langsung oleh panitia. <strong>Belum lolos di Batch 1?</strong> Nggak apa-apa banget! Kalian semua sudah menjadi bagian dari keluarga besar Beusare — sampai jumpa di program-program Beusare lainnya!
+            </p>
+          </div>
+          <div class="warm-note-cta">
+            <a href="tulisan.html" class="btn btn--gold">Tulis di Ruang Beusare &rarr;</a>
+            <a href="aspirasi.html" class="btn btn--outline-light">Suara 23 Daerah</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="assets/logo-horizontal-white.svg" alt="beusare.org" class="footer-logo">
+          <div class="footer-tagline">Dari Kita, Oleh Kita, Untuk Aceh.</div>
+          <p class="footer-desc">Gerakan kolektif masyarakat Aceh yang independen, inklusif, dan berorientasi pada manfaat nyata.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#program">Lima Pilar &amp; Program</a></li>
+            <li><a href="global-class.html">Portofolio Global Class</a></li>
+            <li><a href="tulisan.html">Ruang Beusare (Tulisan)</a></li>
+            <li><a href="aspirasi.html">Suara 23 Daerah</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak Resmi</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:halo@beusare.org">halo@beusare.org</a></li>
+            <li><a href="https://wa.me/6285297766778" target="_blank" rel="noopener noreferrer">WA +62 852-9776-6778</a></li>
+            <li><a href="https://www.instagram.com/beusare_org/" target="_blank" rel="noopener noreferrer">Instagram @beusare_org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 beusare.org · Gerakan Kolektif Masyarakat Aceh.</span>
+        <div class="footer-swatches">
+          <span style="background:#FFFFFF;"></span>
+          <span style="background:#1B7A54;"></span>
+          <span style="background:#D9A243;"></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PESERTA_BATCH_1 = [
+      ['Ananda Khairunnisa', 'Pidie Jaya'],
+      ['Andi Maulana', 'Bireuen'],
+      ['Arsy Namuria', 'Aceh Selatan'],
+      ['Aura Nuran Fajr', 'Lhokseumawe'],
+      ['Eka Safitri', 'Aceh Timur'],
+      ['Fayyadh Nuriman', 'Banda Aceh'],
+      ['Ghina Arifa', 'Aceh Barat'],
+      ['Inayatu Ziizzati', 'Pidie Jaya'],
+      ['Karizza Az Zahra Manik', 'Aceh Tenggara'],
+      ['Marlina Ariga Yanti', 'Aceh Tenggara'],
+      ['Muhammad Shauqi', 'Bireuen'],
+      ['Muhammad Syafi', 'Aceh Besar'],
+      ['Mutiara Patmasari', 'Aceh Timur'],
+      ['Nayyara Azkadina', 'Aceh Besar'],
+      ['Niswatul Ula', 'Pidie Jaya'],
+      ['Putri Azzuhra', 'Aceh Utara'],
+      ['Putri Dinda Alya', 'Sabang'],
+      ['Putri Hayati Parna', 'Aceh Tenggara'],
+      ['Putri Reva', 'Pidie Jaya'],
+      ['Renni Sukma Annisa', 'Aceh Selatan'],
+      ['Rizka Ananda', 'Aceh Utara'],
+      ['Rizka Maulidi', 'Bireuen'],
+      ['Sarah Nadia', 'Pidie Jaya'],
+      ['Shabira', 'Pidie'],
+      ['Siti Sarah', 'Pidie Jaya'],
+      ['Taufiq Purmawan Manik', 'Aceh Tenggara'],
+      ['Wahyu Nadi', 'Pidie'],
+      ['Zahara Rizkiah', 'Aceh Timur'],
+      ['Zaharatul Ameliza', 'Aceh Utara'],
+      ['Zulfa Mutia', 'Pidie Jaya']
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const navToggle = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+          const open = navLinks.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      const grid = document.getElementById('rosterGrid');
+      const search = document.getElementById('rosterSearch');
+      const empty = document.getElementById('rosterEmpty');
+
+      if (grid) {
+        grid.innerHTML = PESERTA_BATCH_1.map(([nama, daerah], idx) => `
+          <div class="roster-item" data-q="${(nama + ' ' + daerah).toLowerCase()}">
+            <span class="roster-no">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="roster-name">${nama}</span>
+            <span class="roster-area">${daerah}</span>
+          </div>
+        `).join('');
+
+        if (search) {
+          search.addEventListener('input', () => {
+            const q = search.value.trim().toLowerCase();
+            let visible = 0;
+            grid.querySelectorAll('.roster-item').forEach(el => {
+              const ok = !q || el.dataset.q.includes(q);
+              el.classList.toggle('is-hidden', !ok);
+              if (ok) visible++;
+            });
+            if (empty) empty.classList.toggle('is-visible', visible === 0);
+          });
+        }
+      }
+    });
+  </script>
+  <script src="assets/beusare-ai-widget.js" defer></script>
+</body>
+</html>

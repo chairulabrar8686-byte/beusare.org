@@ -1,5 +1,8 @@
-/daftar    /#global-class                         302!
-/link      /link.html                             200
-/tulisan   /tulisan.html                          200
-/aspirasi  /aspirasi.html                         200
-/admin     /admin.html                            200
+/daftar        /global-class       302!
+/pengumuman    /global-class.html  200
+/global-class  /global-class.html  200
+/bgc           /global-class.html  200
+/link          /link.html          200
+/tulisan       /tulisan.html       200
+/aspirasi      /aspirasi.html      200
+/admin         /admin.html         200
