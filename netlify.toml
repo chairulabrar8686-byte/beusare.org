@@ -8,6 +8,11 @@
   node_bundler = "esbuild"
 
 [[redirects]]
+  from = "/og/cover/:file/preview.jpg"
+  to = "/.netlify/images?url=/api/media/cover/:file&w=1200&h=630&fit=cover&fm=jpg&q=78"
+  status = 200
+
+[[redirects]]
   from = "/daftar"
   to = "/global-class"
   status = 302

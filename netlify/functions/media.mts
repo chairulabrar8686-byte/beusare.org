@@ -4,12 +4,13 @@ import { getBeusareStore } from "./_shared/utils.mts";
 const SAFE_KEY_RE = /^cover\/[a-zA-Z0-9._-]+$/;
 
 export default async (req: Request, context: Context): Promise<Response> => {
-  if (req.method !== "GET") {
+  if (req.method !== "GET" && req.method !== "HEAD") {
     return new Response("Method not allowed", { status: 405 });
   }
 
   const url = new URL(req.url);
-  const key = (url.searchParams.get("key") || "").trim();
+  const pathFile = typeof context.params?.file === "string" ? context.params.file.trim() : "";
+  const key = pathFile ? `cover/${pathFile}` : (url.searchParams.get("key") || "").trim();
 
   if (!SAFE_KEY_RE.test(key)) {
     return new Response("Not found", { status: 404 });
@@ -29,13 +30,16 @@ export default async (req: Request, context: Context): Promise<Response> => {
         ? rawType
         : "image/jpeg";
 
-    return new Response(entry.data, {
+    const headers: Record<string, string> = {
+      "Content-Type": allowedType,
+      "Content-Length": String(entry.data.byteLength),
+      "Cache-Control": "public, max-age=31536000, immutable",
+      "X-Content-Type-Options": "nosniff",
+    };
+
+    return new Response(req.method === "HEAD" ? null : entry.data, {
       status: 200,
-      headers: {
-        "Content-Type": allowedType,
-        "Cache-Control": "public, max-age=31536000, immutable",
-        "X-Content-Type-Options": "nosniff",
-      },
+      headers,
     });
   } catch (err) {
     console.error("GET /api/media error:", err);
@@ -44,6 +48,6 @@ export default async (req: Request, context: Context): Promise<Response> => {
 };
 
 export const config: Config = {
-  path: "/api/media",
-  method: ["GET"],
+  path: ["/api/media", "/api/media/cover/:file"],
+  method: ["GET", "HEAD"],
 };

@@ -1,3 +1,4 @@
+/og/cover/:file/preview.jpg  /.netlify/images?url=/api/media/cover/:file&w=1200&h=630&fit=cover&fm=jpg&q=78  200
 /daftar        /global-class       302!
 /pengumuman    /global-class.html  200
 /global-class  /global-class.html  200
