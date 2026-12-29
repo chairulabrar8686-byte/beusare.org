@@ -49,5 +49,4 @@ export default async (req: Request, context: Context): Promise<Response> => {
 
 export const config: Config = {
   path: ["/api/media", "/api/media/cover/:file"],
-  method: ["GET", "HEAD"],
 };

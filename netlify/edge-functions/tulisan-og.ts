@@ -177,6 +177,10 @@ function buildMetaBlock(article: ArticleMeta, requestUrl: URL, siteOrigin: strin
 }
 
 export default async (request: Request, context: Context): Promise<Response | undefined> => {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return;
+  }
+
   const url = new URL(request.url);
   const slug = (url.searchParams.get("slug") || "").trim();
 
@@ -224,6 +228,5 @@ export default async (request: Request, context: Context): Promise<Response | un
 
 export const config: Config = {
   path: ["/tulisan", "/tulisan.html"],
-  method: ["GET", "HEAD"],
   onError: "bypass",
 };
